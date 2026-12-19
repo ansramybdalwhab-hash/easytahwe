@@ -1,0 +1,1993 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>شركة إيزي بنك للاستثمار</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Tahoma, Arial, sans-serif; }
+    html { font-size: 18px; height: 100%; background: #e2e8f0; color: #020617; }
+    html.font-large { font-size: 22px; }
+    html.font-small { font-size: 15px; }
+    body { min-height: 100%; background: inherit; color: inherit; font-size: 1rem; font-weight: 700; }
+    .shell { max-width: 460px; margin: 0 auto; min-height: 100vh; background: #f8fafc; display: flex; flex-direction: column; position: relative; }
+    .page-bg { background: #fff; flex: 1; }
+    .hidden { display: none !important; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .col { display: flex; flex-direction: column; gap: 12px; }
+    .p4 { padding: 16px; }
+    .hdr { background: #022c22; color: #fff; padding: 16px 18px 20px; border-radius: 0 0 22px 22px; }
+    .bal-card { background: linear-gradient(135deg, #065f46, #0d9488); border-radius: 16px; padding: 14px; margin-top: 12px; display: flex; align-items: center; justify-content: space-between; }
+    .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 18px; padding: 16px; color: #020617; }
+    .soft { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; }
+    .green-box { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 12px; padding: 12px; color: #065f46; }
+    .warn-box { background: #fef3c7; border: 1px solid #fcd34d; color: #92400e; border-radius: 10px; padding: 10px; font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; line-height: 1.5; }
+    .lbl { display: block; font-size: 0.96rem; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
+    .inp { width: 100%; padding: 14px 15px; border: 1.8px solid #94a3b8; border-radius: 14px; font-size: 1.06rem; font-weight: 800; outline: none; background: #fff; color: #020617; min-height: 52px; }
+    .inp:focus { border-color: #047857; }
+    .inp[readonly] { background: #f1f5f9; font-weight: 700; }
+    .pin { text-align: center; letter-spacing: 10px; font-size: 1.45rem; font-weight: 800; }
+    .btn { width: 100%; padding: 14px 16px; border: none; border-radius: 14px; font-size: 1.04rem; font-weight: 800; cursor: pointer; min-height: 52px; }
+    .btn-g { background: #047857; color: #fff; }
+    .btn-d { background: #0f172a; color: #fff; }
+    .btn-l { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
+    .btn-r { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
+    .btn-sm { width: auto; padding: 9px 14px; font-size: 0.88rem; min-height: 40px; }
+    .ibtn { width: 44px; height: 44px; border-radius: 12px; border: none; background: rgba(255,255,255,0.16); color: #fff; font-size: 1.25rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #fff; padding: 5px; border-radius: 14px; border: 1px solid #e2e8f0; }
+    .seg button { padding: 12px; border: none; border-radius: 12px; font-size: 0.98rem; font-weight: 800; cursor: pointer; background: transparent; color: #475569; }
+    .seg button.on { background: #047857; color: #fff; }
+    .up { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 14px; border: 2px dashed #6ee7b7; background: #ecfdf5; border-radius: 14px; cursor: pointer; font-size: 0.95rem; font-weight: 800; color: #065f46; text-align: right; }
+    .prev { width: 100%; max-height: 120px; object-fit: cover; border-radius: 10px; margin-top: 6px; }
+    .nav { position: sticky; bottom: 0; background: #fff; border-top: 1px solid #e2e8f0; display: grid; grid-template-columns: repeat(4,1fr); padding: 6px; gap: 4px; }
+    #chatFab {
+      position: fixed; left: 10px; top: 55%; z-index: 55;
+      width: 56px; height: 56px; border-radius: 50%;
+      background: #fff; border: 2px solid #047857;
+      box-shadow: 0 8px 22px rgba(2,44,34,0.28);
+      display: flex; align-items: center; justify-content: center;
+      cursor: grab; touch-action: none; user-select: none;
+    }
+    #chatFab:active { cursor: grabbing; transform: scale(0.96); }
+    html.dark #chatFab { background: #1e293b; border-color: #10b981; }
+    #chatFull {
+      position: fixed; inset: 0; z-index: 75;
+      background: #fff; color: #020617;
+      display: flex; flex-direction: column;
+      max-width: 460px; margin: 0 auto;
+    }
+    html.dark #chatFull { background: #0f172a; color: #f1f5f9; }
+    .cf-hdr {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 16px; border-bottom: 1px solid #e2e8f0;
+      background: #fff;
+    }
+    html.dark .cf-hdr { background: #1e293b; border-bottom-color: #334155; }
+    .cf-body { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .cf-foot { padding: 10px 12px 14px; border-top: 1px solid #e2e8f0; background: #fff; display: flex; flex-direction: column; gap: 8px; }
+    html.dark .cf-foot { background: #1e293b; border-top-color: #334155; }
+    .bot-ava { width: 32px; height: 32px; border-radius: 50%; background: #fff; border: 1.5px solid #047857; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    html.dark .bot-ava { background: #0f172a; border-color: #10b981; }
+    .chat-box { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 12px; min-height: 46vh; max-height: 58vh; overflow-y: auto; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 14px; }
+    .msg { max-width: 88%; padding: 11px 14px; border-radius: 16px; font-size: 0.98rem; line-height: 1.55; word-break: break-word; }
+    .msg-u { align-self: flex-start; background: #047857; color: #fff; border-bottom-right-radius: 4px; }
+    .msg-b { align-self: flex-end; background: #fff; color: #020617; border: 1px solid #cbd5e1; border-bottom-left-radius: 4px; }
+    .msg-a { align-self: flex-end; background: #dbeafe; color: #0f172a; border: 1px solid #93c5fd; border-bottom-left-radius: 4px; }
+    .msg-s { align-self: center; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; font-size: 0.8rem; text-align: center; padding: 6px 10px; border-radius: 10px; max-width: 96%; }
+    .msg-meta { font-size: 0.7rem; opacity: 0.75; margin-top: 3px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .typing-dots { display: inline-flex; align-items: center; gap: 5px; padding: 4px 2px; }
+    .typing-dots span { width: 8px; height: 8px; border-radius: 50%; background: #047857; animation: dotBounce 1.1s infinite ease-in-out; }
+    .typing-dots span:nth-child(2) { animation-delay: 0.18s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.36s; }
+    html.dark .typing-dots span { background: #6ee7b7; }
+    @keyframes dotBounce { 0%, 80%, 100% { transform: translateY(0); opacity: 0.4; } 40% { transform: translateY(-5px); opacity: 1; } }
+    .chip { background: #ecfdf5; color: #065f46; border: 1px solid #6ee7b7; border-radius: 999px; padding: 6px 10px; font-size: 0.78rem; font-weight: 800; cursor: pointer; }
+    html.dark .chat-box { background: #020617; border-color: #334155; }
+    html.dark .msg-b { background: #1e293b; color: #f1f5f9; border-color: #334155; }
+    html.dark .msg-a { background: #1e3a8a; color: #eff6ff; border-color: #3b82f6; }
+    html.dark .msg-s { background: #451a03; color: #fde68a; border-color: #b45309; }
+    html.dark .chip { background: #064e3b; color: #a7f3d0; border-color: #059669; }
+    .nav button { border: none; background: transparent; padding: 9px 4px; border-radius: 10px; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 0.84rem; font-weight: 800; color: #1e293b; cursor: pointer; }
+    .nav button.on { background: #ecfdf5; color: #047857; }
+    .kv { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed #cbd5e1; font-size: 0.98rem; font-weight: 700; color: #020617; } .kv b { font-weight: 800; }
+    .kv:last-child { border-bottom: none; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; }
+    .st-p { background: #fef3c7; color: #b45309; }
+    .st-s { background: #d1fae5; color: #047857; }
+    .st-f { background: #ffe4e6; color: #be123c; }
+    .muted-txt { color: #1e293b; font-weight: 700; }
+    #toast { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 95; padding: 10px 16px; border-radius: 10px; color: #fff; font-size: 0.86rem; font-weight: 700; max-width: 90%; text-align: center; }
+    #loader { position: fixed; top: 0; left: 0; right: 0; z-index: 88; display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+    #loader .bar-track { width: 100%; height: 4px; background: rgba(16,185,129,0.2); overflow: hidden; }
+    #loader .bar-fill { width: 40%; height: 100%; background: linear-gradient(90deg,#047857,#10b981,#f59e0b); border-radius: 999px; animation: ebBar 1.1s infinite ease-in-out; }
+    #loader .loader-pill { margin-top: 10px; display: inline-flex; align-items: center; gap: 8px; background: rgba(15,23,42,0.92); color: #fff; padding: 7px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; box-shadow: 0 8px 20px rgba(0,0,0,0.22); }
+    #loader .spin { width: 14px; height: 14px; border-radius: 50%; border: 2.5px solid rgba(255,255,255,0.3); border-top-color: #10b981; animation: ebSpin 0.7s linear infinite; }
+    @keyframes ebSpin { to { transform: rotate(360deg); } }
+    @keyframes ebBar { 0% { transform: translateX(-100%); } 100% { transform: translateX(350%); } }
+    #modal { position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 82; display: flex; align-items: center; justify-content: center; padding: 14px; }
+    #modalBox { background: #fff; color: #0f172a; width: 100%; max-width: 420px; border-radius: 20px; padding: 18px; max-height: 90vh; overflow-y: auto; }
+    .mono { font-family: monospace; }
+
+    /* الوضع الداكن */
+    html.dark { background: #020617; color: #f1f5f9; }
+    html.dark .shell, html.dark .page-bg { background: #0f172a; color: #f1f5f9; }
+    html.dark .card, html.dark #modalBox { background: #1e293b; border-color: #334155; color: #f1f5f9; }
+    html.dark .soft { background: #0f172a; border-color: #334155; color: #f1f5f9; }
+    html.dark .green-box { background: #064e3b; border-color: #059669; color: #ecfdf5; }
+    html.dark .warn-box { background: #451a03; border-color: #b45309; color: #fde68a; }
+    html.dark .lbl { color: #cbd5e1; }
+    html.dark .inp { background: #0f172a; border-color: #475569; color: #f1f5f9; }
+    html.dark .inp[readonly] { background: #1e293b; color: #cbd5e1; }
+    html.dark .btn-l { background: #334155; color: #f1f5f9; border-color: #475569; }
+    html.dark .btn-d { background: #020617; color: #f1f5f9; border: 1px solid #334155; }
+    html.dark .btn-r { background: #4c0519; color: #fda4af; border-color: #881337; }
+    html.dark .seg { background: #1e293b; border-color: #334155; }
+    html.dark .seg button { color: #cbd5e1; }
+    html.dark .seg button.on { background: #059669; color: #fff; }
+    html.dark .up { background: #064e3b; border-color: #10b981; color: #d1fae5; }
+    html.dark .nav { background: #1e293b; border-color: #334155; }
+    html.dark .nav button { color: #94a3b8; }
+    html.dark .nav button.on { background: #064e3b; color: #6ee7b7; }
+    html.dark .kv { border-bottom-color: #334155; }
+    html.dark .muted-txt { color: #94a3b8; }
+
+    /* شاشة تفاصيل صندوق إيزي بنك للاستثمار */
+    #fundDetail {
+      position: fixed; inset: 0; z-index: 70;
+      display: flex; flex-direction: column;
+      max-width: 480px; margin: 0 auto;
+      background: #f8fafc; color: #020617;
+    }
+    html.dark #fundDetail { background: #0f172a; color: #f1f5f9; }
+    .fd-hdr {
+      background: #020617; color: #fff;
+      padding: 16px 18px 20px;
+      border-radius: 0 0 22px 22px;
+    }
+    .fd-back {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: rgba(255,255,255,0.12); color: #fff;
+      border: none; font-size: 1.5rem; line-height: 1;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .fd-logo {
+      width: 50px; height: 50px; border-radius: 50%;
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #fff; font-weight: 900; font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      border: 2px solid #34d399; flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(16,185,129,0.35);
+    }
+    .fd-price { font-size: 1.95rem; font-weight: 900; letter-spacing: -0.5px; color: #fff; line-height: 1.15; }
+    .fd-gain { color: #22c55e; font-size: 0.9rem; font-weight: 800; margin-top: 4px; }
+    .fd-body { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 14px 16px 24px; }
+    .fd-chart-card {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 20px;
+      padding: 14px 12px 12px; box-shadow: 0 6px 20px rgba(15,23,42,0.06);
+    }
+    html.dark .fd-chart-card { background: #1e293b; border-color: #334155; }
+    .fd-tf-row { display: flex; justify-content: space-between; gap: 6px; margin-top: 10px; }
+    .fd-tf {
+      flex: 1; padding: 9px 6px; border-radius: 999px;
+      border: 1px solid #e2e8f0; background: #fff; color: #0f172a;
+      font-size: 0.86rem; font-weight: 800; cursor: pointer;
+    }
+    .fd-tf.on { background: #020617; color: #fff; border-color: #020617; }
+    html.dark .fd-tf { background: #0f172a; color: #cbd5e1; border-color: #334155; }
+    html.dark .fd-tf.on { background: #10b981; color: #022c22; border-color: #10b981; }
+    .fd-foot {
+      padding: 12px 16px 16px;
+      background: #fff; border-top: 1px solid #e2e8f0;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+    html.dark .fd-foot { background: #1e293b; border-top-color: #334155; }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <div id="toast" class="hidden"></div>
+  <div id="loader" class="hidden"><div class="bar-track"><div class="bar-fill"></div></div><div class="loader-pill"><span class="spin"></span><span>جاري التحميل...</span></div></div>
+  <main id="main" style="flex:1;display:flex;flex-direction:column">
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:24px;background:linear-gradient(180deg,#022c22,#064e3b);color:#fff">
+      <div style="text-align:center;padding-top:20px"><div style="font-size:36px">🏦</div><h1 style="font-size:1.3rem;font-weight:800;margin-top:8px">شركة إيزي بنك للاستثمار</h1></div>
+      <form onsubmit="doLogin(event)" class="card col">
+        <h2 style="text-align:center;font-size:1.1rem">تسجيل الدخول</h2>
+        <div><label class="lbl">اسم المستخدم</label><input id="lUser" class="inp" required /><div style="text-align:right;margin-top:6px"><button type="button" onclick="startForgotFlow()" style="background:none;border:none;color:#059669;font-weight:700;font-size:.88rem;cursor:pointer;padding:0;text-decoration:underline">نسيت اسم المستخدم أو كلمة السر</button></div></div>
+        <div><label class="lbl">الرقم السري (4 أرقام)</label><input id="lPin" type="password" inputmode="numeric" maxlength="4" class="inp pin" required placeholder="••••" /></div>
+        <button type="submit" class="btn btn-g">دخول</button>
+      </form>
+      <button type="button" onclick="S.screen='reg1';render()" class="btn" style="background:rgba(255,255,255,0.14);color:#fff;border:1px solid rgba(255,255,255,0.25)">تسجيل حساب جديد</button>
+    </div>
+  </main>
+  <nav id="nav" class="nav hidden">
+    <button type="button" onclick="goTab('deposit')" class="on"><span>⇄</span><span>الإيداع والسحب</span></button>
+    <button type="button" onclick="goTab('invest')"><span>📈</span><span>الاستثمار</span></button>
+    <button type="button" onclick="goTab('transactions')"><span>☰</span><span>العمليات</span></button>
+    <button type="button" onclick="goTab('account')"><span>👤</span><span>الحساب</span></button>
+  </nav>
+  <button id="chatFab" type="button" class="hidden" aria-label="الدعم الفني">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+  </button>
+  <div id="chatFull" class="hidden"></div>
+  <div id="fundDetail" class="hidden"></div>
+  <div id="modal" class="hidden"><div id="modalBox"></div></div>
+</div>
+
+<script>
+window.onerror = function (msg) {
+  var m = document.getElementById("main");
+  if (m) m.innerHTML = '<div style="padding:20px;color:#be123c;background:#fff1f2;margin:16px;border-radius:12px">خطأ: ' + msg + '</div>';
+};
+
+var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyUsw0iMHEqb7InJhFtf7M7XznjFF3Igb8Nuf4vOeXJnEXHvN_ylJy1o7PpNn_6Apv7/exec";
+
+var S = {
+  screen: "login",
+  tab: "deposit",
+  balVis: false,
+  fontSize: "medium",
+  theme: "light",
+  user: null,
+  settings: {
+    annualYield: 18.20,
+    instapayNumber: "01031138436",
+    walletNumber: "01500189587",
+    depositFeePercent: 1.5
+  },
+  txs: [],
+  logs: [],
+  reg: { fullName: "", nationalId: "", birthDate: "", phone: "", job: "", idFrontBase64: "", idFrontName: "", idBackBase64: "", idBackName: "", selfieBase64: "", selfieName: "", accountNumber: "" },
+  txType: "deposit",
+  method: "instapay",
+  rcptB64: "",
+  rcptName: "",
+  chat: {
+    chatId: "",
+    status: "bot",
+    agentName: "",
+    rating: "",
+    typing: false,
+    open: false,
+    msgs: [
+      { sender: "bot", senderName: "إيزي بوت المساعد الذكي لشركة إيزي بنك للاستثمار", text: "أهلاً بك في خدمة عملاء إيزي بنك للاستثمار 👋\nتقدر تسألني عن الإيداع أو السحب أو شكاوى السحب أو إشعارات تيليجرام أو صندوق إيزي بنك للاستثمار أو العائد اليومي، أو تطلب التحويل لموظف خدمة العملاء." }
+    ]
+  }
+};
+var _camStream = null;
+
+function applyPrefs() {
+  var h = document.documentElement;
+  h.classList.remove("font-large", "font-small", "dark");
+  if (S.fontSize === "large") h.classList.add("font-large");
+  else if (S.fontSize === "small") h.classList.add("font-small");
+  if (S.theme === "dark") h.classList.add("dark");
+}
+function setFontSize(sz) {
+  S.fontSize = sz;
+  try { localStorage.setItem("eb_font", sz); } catch (e) {}
+  applyPrefs();
+}
+function setTheme(th) {
+  S.theme = th;
+  try { localStorage.setItem("eb_theme", th); } catch (e) {}
+  applyPrefs();
+}
+function toggleTheme() {
+  setTheme(S.theme === "dark" ? "light" : "dark");
+  render();
+}
+try {
+  var sf = localStorage.getItem("eb_font");
+  if (sf === "large" || sf === "medium" || sf === "small") S.fontSize = sf;
+  var st = localStorage.getItem("eb_theme");
+  if (st === "dark" || st === "light") S.theme = st;
+} catch (e) {}
+applyPrefs();
+
+function genAcc() {
+  var a = "404";
+  for (var i = 0; i < 13; i++) a += Math.floor(Math.random() * 10);
+  return a;
+}
+function maskPh(p) {
+  var s = String(p || "");
+  return s.length <= 4 ? s : s.slice(0, 2) + "*******" + s.slice(-2);
+}
+function fmt(n) { return (Number(n) || 0).toFixed(2); }
+function reservedBal() {
+  var sum = 0;
+  for (var i = 0; i < S.txs.length; i++) {
+    var t = S.txs[i];
+    if (t && t.type === "سحب" && t.status === "قيد التنفيذ") {
+      sum += Number(t.baseAmount) || 0;
+    }
+  }
+  return sum;
+}
+function availBal() {
+  if (!S.user) return 0;
+  return Math.max(0, (Number(S.user.currentBalance) || 0) - reservedBal());
+}
+function fmtDt(v) {
+  var d = v ? new Date(v) : new Date();
+  if (isNaN(d.getTime())) return String(v);
+  try { return d.toLocaleString("ar-EG", { timeZone: "Africa/Cairo" }); }
+  catch (e) { return d.toLocaleString("ar-EG"); }
+}
+function fmtBirth(v) {
+  if (!v) return "";
+  var s = String(v).trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+    var p = s.split("-");
+    return p[2] + "/" + p[1] + "/" + p[0];
+  }
+  var d = new Date(s);
+  if (isNaN(d.getTime())) return s;
+  try { return d.toLocaleDateString("ar-EG", { timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit" }); }
+  catch (e) { return d.toLocaleDateString("ar-EG"); }
+}
+function stMeta(st) {
+  if (st === "ناجحة") return { lbl: "ناجحة", sym: "✓", cls: "st-s", hdr: "#065f46", c: "#047857", bg: "#d1fae5" };
+  if (st === "فاشلة") return { lbl: "فاشلة", sym: "✗", cls: "st-f", hdr: "#881337", c: "#be123c", bg: "#ffe4e6" };
+  return { lbl: "قيد التنفيذ", sym: "!", cls: "st-p", hdr: "#022c22", c: "#b45309", bg: "#fef3c7" };
+}
+function toast(m, err) {
+  var el = document.getElementById("toast");
+  el.textContent = m;
+  el.style.background = err ? "#be123c" : "#047857";
+  el.classList.remove("hidden");
+  clearTimeout(window._tt);
+  window._tt = setTimeout(function () { el.classList.add("hidden"); }, 3000);
+}
+function loading(on) { document.getElementById("loader").classList.toggle("hidden", !on); }
+function fallbackCopy(t) {
+  var ta = document.createElement("textarea");
+  ta.value = t;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "fixed";
+  ta.style.top = "0";
+  ta.style.left = "-9999px";
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try { ta.setSelectionRange(0, t.length); } catch (e) {}
+  var ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) {}
+  document.body.removeChild(ta);
+  if (ok) toast("تم النسخ: " + t);
+  else toast("اضغط مطولاً على الرقم للنسخ: " + t, true);
+}
+function copyTxt(t) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(t).then(function () {
+      toast("تم النسخ: " + t);
+    }).catch(function () {
+      fallbackCopy(t);
+    });
+  } else {
+    fallbackCopy(t);
+  }
+}
+function readImg(file, cb) {
+  var r = new FileReader();
+  r.onload = function (e) {
+    var img = new Image();
+    img.onload = function () {
+      var sc = Math.min(1, 600 / img.width);
+      var c = document.createElement("canvas");
+      c.width = img.width * sc; c.height = img.height * sc;
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      cb(c.toDataURL("image/jpeg", 0.65));
+    };
+    img.onerror = function () { cb(e.target.result); };
+    img.src = e.target.result;
+  };
+  r.readAsDataURL(file);
+}
+
+function api(action, payload) {
+  var body = { action: action };
+  if (payload) {
+    for (var k in payload) body[k] = payload[k];
+  }
+  return fetch(APPS_SCRIPT_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(body)
+  })
+  .then(function (res) { return res.json(); })
+  .then(function (d) {
+    if (!d || !d.ok) throw new Error((d && d.error) ? d.error : "حدث خطأ في الاتصال بالخادم");
+    return d;
+  });
+}
+
+function stopCam() {
+  if (_camStream) {
+    try {
+      var tracks = _camStream.getTracks();
+      for (var i = 0; i < tracks.length; i++) tracks[i].stop();
+    } catch (e) {}
+    _camStream = null;
+  }
+}
+function openModal(h) { document.getElementById("modalBox").innerHTML = h; document.getElementById("modal").classList.remove("hidden"); }
+function closeModal() { stopCam(); document.getElementById("modal").classList.add("hidden"); }
+document.getElementById("modal").onclick = function (e) { if (e.target.id === "modal") closeModal(); };
+
+function themeIcon() { return S.theme === "dark" ? "☀️" : "🌙"; }
+
+
+function bioSupported() {
+  try {
+    return !!(window.PublicKeyCredential && navigator.credentials && navigator.credentials.create && navigator.credentials.get && location.protocol === "https:");
+  } catch (e) { return false; }
+}
+function getBioData() {
+  try {
+    var raw = localStorage.getItem("eb_bio");
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) { return null; }
+}
+function saveBioData(obj) {
+  try { localStorage.setItem("eb_bio", JSON.stringify(obj)); return true; } catch (e) { return false; }
+}
+function clearBioData() {
+  try { localStorage.removeItem("eb_bio"); } catch (e) {}
+}
+function bufToB64u(buf) {
+  var bytes = new Uint8Array(buf), bin = "";
+  for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function b64uToBuf(str) {
+  var pad = str.replace(/-/g, "+").replace(/_/g, "/");
+  while (pad.length % 4) pad += "=";
+  var bin = atob(pad), bytes = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes.buffer;
+}
+function bioRandBytes(n) {
+  var a = new Uint8Array(n);
+  crypto.getRandomValues(a);
+  return a;
+}
+function bioVerifyAssertion(bio) {
+  return navigator.credentials.get({
+    publicKey: {
+      challenge: bioRandBytes(32),
+      allowCredentials: [{ id: b64uToBuf(bio.credId), type: "public-key", transports: ["internal"] }],
+      userVerification: "required",
+      timeout: 60000
+    }
+  });
+}
+function doBioLogin() {
+  if (!bioSupported()) return toast("البصمة غير مدعومة في هذا المتصفح، افتح الرابط من كروم", true);
+  var bio = getBioData();
+  if (!bio || !bio.credId || !bio.username || !bio.pin) return toast("فعّل البصمة الأول من صفحة الحساب", true);
+  bioVerifyAssertion(bio).then(function () {
+    loading(true);
+    return api("login", { username: bio.username, pin: bio.pin }).then(function (r) {
+      S.user = r.user;
+      if (r.settings) S.settings = r.settings;
+      S.txs = r.transactions || [];
+      S.logs = r.investLogs || [];
+      S.balVis = false; S.screen = "app"; S.tab = "deposit"; render();
+    }).catch(function (err) {
+      toast("بيانات الدخول اتغيرت أو فشل الاتصال: " + err.message, true);
+    }).finally(function () { loading(false); });
+  }).catch(function (err) {
+    if (err && err.name === "NotAllowedError") return toast("تم إلغاء البصمة", true);
+    toast("تعذّر التحقق بالبصمة، ادخل بالرقم السري", true);
+  });
+}
+function chkBalBio() {
+  var bio = getBioData();
+  if (!bio || !bioSupported()) return toast("البصمة غير مفعلة على هذا الجهاز", true);
+  bioVerifyAssertion(bio).then(function () {
+    S.balVis = true; closeModal(); render();
+    api("notifyBalance", { accountNumber: S.user.accountNumber }).catch(function () {});
+  }).catch(function (err) {
+    if (err && err.name === "NotAllowedError") return;
+    toast("فشل التحقق بالبصمة، استخدم الرقم السري", true);
+  });
+}
+function openBioModal() {
+  var bio = getBioData();
+  var isOn = !!(bio && S.user && bio.username === S.user.username);
+  if (!bioSupported()) {
+    return openModal(
+      '<div class="col">' +
+      '  <h3>👆 الدخول بالبصمة</h3>' +
+      '  <div class="soft" style="line-height:1.8">خاصية البصمة تحتاج فتح الرابط مباشرة من متصفح <b>كروم (Chrome)</b> أو Safari على رابط <b>https</b> (ولا تعمل داخل AppCreator24 أو النوافذ المدمجة).</div>' +
+      '  <button type="button" onclick="closeModal()" class="btn btn-g">فهمت</button>' +
+      '</div>'
+    );
+  }
+  if (isOn) {
+    return openModal(
+      '<div class="col">' +
+      '  <h3>✅ البصمة مفعلة</h3>' +
+      '  <div class="soft" style="line-height:1.8">البصمة مرتبطة بحساب <b>' + escHtml(bio.fullName || bio.username) + '</b> على هذا الجهاز لتسجيل الدخول وإظهار الرصيد.</div>' +
+      '  <div class="grid2">' +
+      '    <button type="button" onclick="closeModal()" class="btn btn-l">إغلاق</button>' +
+      '    <button type="button" onclick="disableBio()" class="btn btn-r">إلغاء التفعيل</button>' +
+      '  </div>' +
+      '</div>'
+    );
+  }
+  openModal(
+    '<form onsubmit="enableBio(event)" class="col">' +
+    '  <h3>👆 تفعيل الدخول بالبصمة</h3>' +
+    '  <div class="soft" style="line-height:1.8">أدخل رقمك السري للتأكيد، وبعدها هيطلب منك الموبايل لمس البصمة أو تأكيد قفل الشاشة لربطها بحسابك.</div>' +
+    '  <div><label class="lbl">الرقم السري (4 أرقام)</label><input id="bioPinInp" type="password" inputmode="numeric" maxlength="4" class="inp pin" required placeholder="••••"/></div>' +
+    '  <div class="grid2">' +
+    '    <button type="button" onclick="closeModal()" class="btn btn-l">إلغاء</button>' +
+    '    <button type="submit" class="btn btn-g">تفعيل البصمة</button>' +
+    '  </div>' +
+    '</form>'
+  );
+}
+function enableBio(e) {
+  e.preventDefault();
+  var pin = document.getElementById("bioPinInp").value.trim();
+  if (!S.user || pin !== String(S.user.pin)) return toast("الرقم السري غير صحيح", true);
+  if (!window.PublicKeyCredential || !navigator.credentials) return toast("المتصفح لا يدعم البصمة", true);
+  var userIdBytes = new TextEncoder().encode(String(S.user.accountNumber || S.user.username));
+  navigator.credentials.create({
+    publicKey: {
+      challenge: bioRandBytes(32),
+      rp: { name: "شركة إيزي بنك للاستثمار" },
+      user: { id: userIdBytes, name: String(S.user.username), displayName: String(S.user.fullName || S.user.username) },
+      pubKeyCredParams: [{ alg: -7, type: "public-key" }, { alg: -257, type: "public-key" }],
+      authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required", residentKey: "preferred" },
+      timeout: 60000
+    }
+  }).then(function (cred) {
+    var ok = saveBioData({
+      credId: bufToB64u(cred.rawId),
+      username: String(S.user.username),
+      pin: String(S.user.pin),
+      fullName: String(S.user.fullName || S.user.username),
+      enabledAt: new Date().toISOString()
+    });
+    if (!ok) return toast("تعذّر حفظ بيانات البصمة على المتصفح", true);
+    closeModal();
+    toast("تم تفعيل الدخول بالبصمة بنجاح");
+    render();
+  }).catch(function (err) {
+    if (err && err.name === "NotAllowedError") return toast("تم إلغاء تفعيل البصمة", true);
+    toast("تعذّر تفعيل البصمة على هذا الجهاز", true);
+  });
+}
+function disableBio() {
+  clearBioData();
+  closeModal();
+  toast("تم إلغاء تفعيل البصمة");
+  render();
+}
+
+function renderLogin() {
+  return '<div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:24px;background:linear-gradient(180deg,#022c22,#064e3b);color:#fff">' +
+    '<div class="row" style="justify-content:flex-end"><button type="button" onclick="toggleTheme()" class="ibtn" title="داكن / فاتح">' + themeIcon() + '</button><button type="button" onclick="openAppearanceModal()" class="ibtn" title="حجم الخط">أ</button></div>' +
+    '<div style="text-align:center"><div style="font-size:36px">🏦</div><h1 style="font-size:1.3rem;font-weight:800;margin-top:8px">شركة إيزي بنك للاستثمار</h1></div>' +
+    '<form onsubmit="doLogin(event)" class="card col">' +
+    '  <h2 style="text-align:center;font-size:1.1rem">تسجيل الدخول</h2>' +
+    '  <div><label class="lbl">اسم المستخدم</label><input id="lUser" class="inp" required />' +
+    '<div style="text-align:right;margin-top:8px"><button type="button" onclick="startForgotFlow()" style="background:none;border:none;color:#059669;font-weight:800;font-size:.92rem;cursor:pointer;padding:2px 0;text-decoration:underline">نسيت اسم المستخدم أو كلمة السر</button></div></div>' +
+    '  <div><label class="lbl">الرقم السري (4 أرقام)</label><input id="lPin" type="password" inputmode="numeric" maxlength="4" class="inp pin" required placeholder="••••" /></div>' +
+    '  <button type="submit" class="btn btn-g">دخول</button>' +
+    ((getBioData() && bioSupported()) ? '  <button type="button" onclick="doBioLogin()" class="btn" style="background:#ecfdf5;color:#047857;border:2px solid #059669;font-weight:800">👆 الدخول بالبصمة</button>' : '') +
+    '</form>' +
+    '<div class="col" style="gap:8px">' +
+    '  <button type="button" onclick="S.screen=\'reg1\';render()" class="btn" style="background:rgba(255,255,255,0.14);color:#fff;border:1px solid rgba(255,255,255,0.25)">تسجيل حساب جديد</button>' +
+    '</div>' +
+  '</div>';
+}
+
+function doLogin(e) {
+  e.preventDefault();
+  var u = document.getElementById("lUser").value.trim();
+  var p = document.getElementById("lPin").value.trim();
+  if (!/^\d{4}$/.test(p)) return toast("أدخل 4 أرقام للرقم السري", true);
+  loading(true);
+  api("login", { username: u, pin: p }).then(function (r) {
+    S.user = r.user;
+    if (r.settings) S.settings = r.settings;
+    S.txs = r.transactions || [];
+    S.logs = r.investLogs || [];
+    S.balVis = false; S.screen = "app"; S.tab = "deposit"; render();
+  }).catch(function (err) { toast(err.message, true); }).finally(function () { loading(false); });
+}
+
+
+var _forgotTimer = null;
+function ensureForgotState() {
+  if (!S.forgot) S.forgot = { fullName: "", nationalId: "", accountNumber: "", code: "", sec: 0 };
+  return S.forgot;
+}
+function stopForgotTimer() {
+  if (_forgotTimer) { clearInterval(_forgotTimer); _forgotTimer = null; }
+}
+function startForgotCountdown(seconds) {
+  var fg = ensureForgotState();
+  stopForgotTimer();
+  fg.sec = seconds;
+  updateForgotResendBtn();
+  _forgotTimer = setInterval(function () {
+    fg.sec--;
+    if (fg.sec <= 0) {
+      fg.sec = 0;
+      stopForgotTimer();
+    }
+    updateForgotResendBtn();
+  }, 1000);
+}
+function updateForgotResendBtn() {
+  var btn = document.getElementById("fgResendBtn");
+  if (!btn) return;
+  var fg = ensureForgotState();
+  if (fg.sec > 0) {
+    btn.disabled = true;
+    btn.style.opacity = "0.6";
+    btn.textContent = "إرسال الكود مرة أخرى (" + fg.sec + " ثانية)";
+  } else {
+    btn.disabled = false;
+    btn.style.opacity = "1";
+    btn.textContent = "إرسال الكود مرة أخرى";
+  }
+}
+function startForgotFlow() {
+  stopForgotTimer();
+  S.forgot = { fullName: "", nationalId: "", accountNumber: "", code: "", sec: 0 };
+  S.screen = "forgot1";
+  render();
+}
+function cancelForgotFlow() {
+  stopForgotTimer();
+  S.screen = "login";
+  render();
+}
+function renderForgotHeader(title, stepTxt) {
+  return '<div class="hdr row">' +
+    '<div class="row" style="gap:8px"><button type="button" onclick="cancelForgotFlow()" class="ibtn">←</button><h1 style="font-size:1.1rem">' + title + '</h1></div>' +
+    '<span class="badge st-p">' + stepTxt + '</span>' +
+    '</div>';
+}
+function renderForgot1() {
+  var fg = ensureForgotState();
+  return '<div style="flex:1;display:flex;flex-direction:column;background:var(--bg)">' +
+    renderForgotHeader("استعادة الحساب", "خطوة 1 / 3") +
+    '<form onsubmit="submitForgotStep1(event)" class="p4 col" style="flex:1">' +
+    '  <div class="card col">' +
+    '    <p style="font-size:.92rem;color:var(--mut);line-height:1.6">اكتب بياناتك المطابقة للبطاقة عشان نتأكد من هويتك ونبعتلك كود التأكيد تلقائياً على تيليجرام.</p>' +
+    '    <div><label class="lbl">الاسم رباعي كما هو مسجل بالبطاقة</label><input id="fgName" class="inp" required value="' + escHtml(fg.fullName) + '" placeholder="مثال: محمد أحمد علي حسن"/></div>' +
+    '    <div><label class="lbl">الرقم القومي المكون من 14 رقماً</label><input id="fgNid" class="inp mono" inputmode="numeric" maxlength="14" required value="' + escHtml(fg.nationalId) + '" placeholder="14 رقماً"/></div>' +
+    '    <button type="submit" class="btn btn-g">متابعة وإرسال الكود</button>' +
+    '  </div>' +
+    '</form></div>';
+}
+function submitForgotStep1(e) {
+  e.preventDefault();
+  var name = document.getElementById("fgName").value.trim();
+  var nid = document.getElementById("fgNid").value.trim();
+  if (name.split(/\s+/).length < 3) return toast("اكتب الاسم رباعي كما هو مسجل بالبطاقة", true);
+  if (!/^\d{14}$/.test(nid)) return toast("الرقم القومي لازم يكون 14 رقماً بالظبط", true);
+  var fg = ensureForgotState();
+  fg.fullName = name; fg.nationalId = nid;
+  loading(true);
+  api("forgotSendOtp", { fullName: name, nationalId: nid }).then(function (r) {
+    fg.accountNumber = r.accountNumber || "";
+    fg.code = "";
+    S.screen = "forgot2";
+    render();
+    startForgotCountdown(59);
+    toast("تم إرسال كود التأكيد على حسابك في تيليجرام ✓");
+  }).catch(function (err) {
+    toast(err.message || "البيانات غير مطابقة", true);
+  }).finally(function () { loading(false); });
+}
+function resendForgotOtp() {
+  var fg = ensureForgotState();
+  if (fg.sec > 0) return;
+  loading(true);
+  api("forgotSendOtp", { fullName: fg.fullName, nationalId: fg.nationalId }).then(function (r) {
+    fg.accountNumber = r.accountNumber || fg.accountNumber;
+    startForgotCountdown(59);
+    toast("تم إرسال كود جديد على تيليجرام ✓");
+  }).catch(function (err) {
+    toast(err.message || "تعذر إعادة إرسال الكود", true);
+  }).finally(function () { loading(false); });
+}
+function renderForgot2() {
+  var boxes = "";
+  for (var i = 0; i < 6; i++) {
+    boxes += '<input id="otp_' + i + '" class="inp mono" type="text" inputmode="numeric" maxlength="1" ' +
+      'style="width:46px;height:54px;text-align:center;font-size:1.45rem;font-weight:800;padding:0" ' +
+      'oninput="otpInput(this,' + i + ')" onkeydown="otpKey(event,' + i + ')" onpaste="otpPaste(event)"/>';
+  }
+  return '<div style="flex:1;display:flex;flex-direction:column;background:var(--bg)">' +
+    renderForgotHeader("تأكيد الهوية", "خطوة 2 / 3") +
+    '<form onsubmit="submitForgotStep2(event)" class="p4 col" style="flex:1">' +
+    '  <div class="card col" style="text-align:center">' +
+    '    <h2 style="font-size:1.02rem;line-height:1.6">ادخل كود التأكيد المكون من 6 ارقام اللي راح علي حسابك علي تليجرام</h2>' +
+    '    <div dir="ltr" style="display:flex;gap:8px;justify-content:center;margin:10px 0">' + boxes + '</div>' +
+    '    <button type="submit" class="btn btn-g">تحقق من الكود</button>' +
+    '    <button id="fgResendBtn" type="button" onclick="resendForgotOtp()" class="btn btn-l" style="margin-top:4px">إرسال الكود مرة أخرى</button>' +
+    '  </div>' +
+    '</form></div>';
+}
+function otpInput(el, idx) {
+  var v = el.value.replace(/\D/g, "");
+  el.value = v ? v.charAt(0) : "";
+  if (el.value && idx < 5) {
+    var nx = document.getElementById("otp_" + (idx + 1));
+    if (nx) nx.focus();
+  }
+}
+function otpKey(e, idx) {
+  if (e.key === "Backspace" && !e.target.value && idx > 0) {
+    var pr = document.getElementById("otp_" + (idx - 1));
+    if (pr) { pr.focus(); pr.value = ""; }
+  }
+}
+function otpPaste(e) {
+  var txt = ((e.clipboardData || window.clipboardData).getData("text") || "").replace(/\D/g, "");
+  if (txt.length >= 6) {
+    e.preventDefault();
+    for (var i = 0; i < 6; i++) {
+      var box = document.getElementById("otp_" + i);
+      if (box) box.value = txt.charAt(i);
+    }
+    var last = document.getElementById("otp_5");
+    if (last) last.focus();
+  }
+}
+function readOtpCode() {
+  var out = "";
+  for (var i = 0; i < 6; i++) {
+    var b = document.getElementById("otp_" + i);
+    out += b ? b.value.replace(/\D/g, "") : "";
+  }
+  return out;
+}
+function submitForgotStep2(e) {
+  e.preventDefault();
+  var code = readOtpCode();
+  if (!/^\d{6}$/.test(code)) return toast("أدخل الـ 6 أرقام كاملة", true);
+  var fg = ensureForgotState();
+  loading(true);
+  api("forgotVerifyOtp", { accountNumber: fg.accountNumber, code: code }).then(function () {
+    fg.code = code;
+    stopForgotTimer();
+    S.screen = "forgot3";
+    render();
+    toast("تم التأكيد بنجاح ✓");
+  }).catch(function (err) {
+    toast(err.message || "كود التأكيد غير صحيح", true);
+  }).finally(function () { loading(false); });
+}
+function togFgPwd(id) { var i = document.getElementById(id); if (i) i.type = i.type === "password" ? "text" : "password"; }
+function renderForgot3() {
+  return '<div style="flex:1;display:flex;flex-direction:column;background:var(--bg)">' +
+    renderForgotHeader("بيانات الدخول الجديدة", "خطوة 3 / 3") +
+    '<form onsubmit="submitForgotStep3(event)" class="p4 col" style="flex:1">' +
+    '  <div class="card col">' +
+    '    <div><label class="lbl">اسم المستخدم الجديد</label><input id="fgNewUser" class="inp" required minlength="3" placeholder="اكتب اسم المستخدم الجديد"/></div>' +
+    '    <div><label class="lbl">الرقم السري الجديد (4 أرقام - لا يبدأ بصفر)</label><div class="pwd-wrap"><input id="fgNewPin" type="password" inputmode="numeric" maxlength="4" class="inp pin" required placeholder="••••"/><button type="button" class="pwd-eye" onclick="togFgPwd(\'fgNewPin\')">👁</button></div></div>' +
+    '    <div><label class="lbl">تأكيد الرقم السري (4 أرقام)</label><div class="pwd-wrap"><input id="fgNewPin2" type="password" inputmode="numeric" maxlength="4" class="inp pin" required placeholder="••••"/><button type="button" class="pwd-eye" onclick="togFgPwd(\'fgNewPin2\')">👁</button></div></div>' +
+    '    <button type="submit" class="btn btn-g">تأكيد</button>' +
+    '  </div>' +
+    '</form></div>';
+}
+function submitForgotStep3(e) {
+  e.preventDefault();
+  var u = document.getElementById("fgNewUser").value.trim();
+  var p1 = document.getElementById("fgNewPin").value.trim();
+  var p2 = document.getElementById("fgNewPin2").value.trim();
+  if (u.length < 3) return toast("اسم المستخدم لازم يكون 3 حروف على الأقل", true);
+  if (!/^\d{4}$/.test(p1)) return toast("الرقم السري لازم يكون 4 أرقام", true);
+  if (p1.charAt(0) === "0") return toast("ممنوع وضع صفر في أول رقم من الرقم السري", true);
+  if (p1 !== p2) return toast("الرقمان السريان غير متطابقين", true);
+  var fg = ensureForgotState();
+  loading(true);
+  api("forgotResetCredentials", {
+    accountNumber: fg.accountNumber,
+    code: fg.code,
+    newUsername: u,
+    newPin: p1
+  }).then(function () {
+    S.forgot = null;
+    S.screen = "login";
+    render();
+    toast("تم تحديث اسم المستخدم والرقم السري بنجاح ✓ يمكنك الدخول الآن");
+  }).catch(function (err) {
+    toast(err.message || "تعذر تحديث البيانات", true);
+  }).finally(function () { loading(false); });
+}
+
+function saveReg1Draft() {
+  var el;
+  if ((el = document.getElementById("rName"))) S.reg.fullName = el.value;
+  if ((el = document.getElementById("rNid"))) S.reg.nationalId = el.value;
+  if ((el = document.getElementById("rDob"))) S.reg.birthDate = el.value;
+  if ((el = document.getElementById("rPh"))) S.reg.phone = el.value;
+  if ((el = document.getElementById("rJob"))) S.reg.job = el.value;
+}
+
+function renderReg1() {
+  var d = S.reg;
+  return '<div class="page-bg">' +
+    '<div class="hdr row" style="border-radius:0"><button type="button" onclick="S.screen=\'login\';render()" class="ibtn">→</button><div style="flex:1;font-weight:800">تسجيل حساب جديد (1 / 2)</div><button type="button" onclick="toggleTheme()" class="ibtn">' + themeIcon() + '</button></div>' +
+    '<form onsubmit="doReg1(event)" class="p4 col">' +
+    '  <div><label class="lbl">اسم العميل رباعي</label><input id="rName" class="inp" required value="' + d.fullName + '" /></div>' +
+    '  <div><label class="lbl">الرقم القومي (14 رقم)</label><input id="rNid" class="inp mono" maxlength="14" inputmode="numeric" required value="' + d.nationalId + '" /></div>' +
+    '  <div><label class="lbl">تاريخ الميلاد</label><input id="rDob" type="date" class="inp" required value="' + d.birthDate + '" /></div>' +
+    '  <div><label class="lbl">رقم الهاتف</label><input id="rPh" type="tel" class="inp mono" maxlength="11" inputmode="numeric" required value="' + d.phone + '" /></div>' +
+    '  <div><label class="lbl">المهنة</label><input id="rJob" class="inp" required value="' + d.job + '" /></div>' +
+    '  <div><label class="lbl">صورة البطاقة الأمامية (الكاميرا فقط)</label><button type="button" class="up" onclick="openCam(\'f\')"><span>📷 ' + (d.idFrontName || 'فتح الكاميرا لتصوير الوجه الأمامي') + '</span><span>كاميرا</span></button><input id="camIn_f" type="file" accept="image/*" capture="environment" class="hidden" onchange="capId(event,\'f\')" />' + (d.idFrontBase64 ? '<img src="' + d.idFrontBase64 + '" class="prev"/>' : '') + '</div>' +
+    '  <div><label class="lbl">صورة البطاقة الخلفية (الكاميرا فقط)</label><button type="button" class="up" onclick="openCam(\'b\')"><span>📷 ' + (d.idBackName || 'فتح الكاميرا لتصوير الوجه الخلفي') + '</span><span>كاميرا</span></button><input id="camIn_b" type="file" accept="image/*" capture="environment" class="hidden" onchange="capId(event,\'b\')" />' + (d.idBackBase64 ? '<img src="' + d.idBackBase64 + '" class="prev"/>' : '') + '</div>' +
+    '  <div><div class="warn-box">⚠️ تنبيه هام: يجب أن تكون صورة العميل بالبطاقة نفس الشخص الذي يوجد في الصورة لمنع إغلاق الحساب من قبل النظام.</div><label class="lbl">صورة سيلفي للعميل (الكاميرا الأمامية)</label><button type="button" class="up" onclick="openCam(\'s\')"><span>🤳 ' + (d.selfieName || 'فتح الكاميرا لالتقاط صورة سيلفي') + '</span><span>سيلفي</span></button><input id="camIn_s" type="file" accept="image/*" capture="user" class="hidden" onchange="capId(event,\'s\')" />' + (d.selfieBase64 ? '<img src="' + d.selfieBase64 + '" class="prev"/>' : '') + '</div>' +
+    '  <button type="submit" class="btn btn-g">تم</button>' +
+    '</form></div>';
+}
+
+function openCam(side) {
+  saveReg1Draft();
+  var isSelfie = side === "s";
+  var title = side === "f" ? "تصوير البطاقة (الأمام)" : (side === "b" ? "تصوير البطاقة (الخلف)" : "التقاط صورة سيلفي");
+  var facing = isSelfie ? "user" : "environment";
+  if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+    openModal('<div class="col" style="text-align:center"><h3>' + title + '</h3><video id="camVid" autoplay playsinline style="width:100%;border-radius:12px;background:#000;max-height:300px;object-fit:cover"></video><div class="grid2"><button type="button" onclick="closeModal()" class="btn btn-l">إلغاء</button><button type="button" onclick="takeSnap(\'' + side + '\')" class="btn btn-g">التقاط الصورة</button></div></div>');
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: facing } }, audio: false }).then(function (stream) {
+      _camStream = stream;
+      var v = document.getElementById("camVid");
+      if (v) v.srcObject = stream;
+    }).catch(function () {
+      closeModal();
+      var inp = document.getElementById("camIn_" + side);
+      if (inp) inp.click();
+    });
+  } else {
+    var inp2 = document.getElementById("camIn_" + side);
+    if (inp2) inp2.click();
+  }
+}
+
+function takeSnap(side) {
+  var v = document.getElementById("camVid");
+  if (!v || !v.videoWidth) return toast("انتظر تشغيل الكاميرا", true);
+  var sc = Math.min(1, 600 / v.videoWidth);
+  var c = document.createElement("canvas");
+  c.width = v.videoWidth * sc; c.height = v.videoHeight * sc;
+  c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+  var b64 = c.toDataURL("image/jpeg", 0.65);
+  if (side === "f") { S.reg.idFrontBase64 = b64; S.reg.idFrontName = "تم تصوير الوجه الأمامي ✓"; }
+  else if (side === "b") { S.reg.idBackBase64 = b64; S.reg.idBackName = "تم تصوير الوجه الخلفي ✓"; }
+  else { S.reg.selfieBase64 = b64; S.reg.selfieName = "تم التقاط السيلفي ✓"; }
+  closeModal(); render();
+}
+
+function capId(e, side) {
+  var f = e.target.files && e.target.files[0]; if (!f) return;
+  readImg(f, function (b64) {
+    if (side === "f") { S.reg.idFrontBase64 = b64; S.reg.idFrontName = "تم تصوير الوجه الأمامي ✓"; }
+    else if (side === "b") { S.reg.idBackBase64 = b64; S.reg.idBackName = "تم تصوير الوجه الخلفي ✓"; }
+    else { S.reg.selfieBase64 = b64; S.reg.selfieName = "تم التقاط السيلفي ✓"; }
+    render();
+  });
+}
+
+function doReg1(e) {
+  e.preventDefault();
+  S.reg.fullName = document.getElementById("rName").value.trim();
+  S.reg.nationalId = document.getElementById("rNid").value.trim();
+  S.reg.birthDate = document.getElementById("rDob").value;
+  S.reg.phone = document.getElementById("rPh").value.trim();
+  S.reg.job = document.getElementById("rJob").value.trim();
+  if (!/^\d{14}$/.test(S.reg.nationalId)) return toast("الرقم القومي 14 رقماً", true);
+  if (!/^01\d{9}$/.test(S.reg.phone)) return toast("رقم الهاتف يبدأ بـ 01 ومكون من 11 رقماً", true);
+  if (!S.reg.idFrontBase64 || !S.reg.idBackBase64) return toast("يرجى تصوير البطاقة من الجهتين", true);
+  if (!S.reg.selfieBase64) return toast("يرجى التقاط صورة سيلفي", true);
+  S.reg.accountNumber = genAcc();
+  S.screen = "reg2"; render();
+}
+
+function renderReg2() {
+  return '<div class="page-bg">' +
+    '<div class="hdr row" style="border-radius:0"><button type="button" onclick="S.screen=\'reg1\';render()" class="ibtn">→</button><div style="flex:1;font-weight:800">بيانات الدخول (2 / 2)</div><button type="button" onclick="toggleTheme()" class="ibtn">' + themeIcon() + '</button></div>' +
+    '<form onsubmit="doReg2(event)" class="p4 col">' +
+    '  <div class="green-box" style="text-align:center"><div style="font-size:0.8rem;font-weight:700">رقم الحساب التلقائي (16 رقم)</div><div class="mono" style="font-size:1.3rem;font-weight:800;margin:4px 0">' + S.reg.accountNumber + '</div></div>' +
+    '  <div><label class="lbl">اسم المستخدم</label><input id="rUsr" class="inp" required /></div>' +
+    '  <div><label class="lbl">الرقم السري (4 أرقام)</label><input id="rP1" type="password" inputmode="numeric" maxlength="4" class="inp pin" required placeholder="••••" /></div>' +
+    '  <div><label class="lbl">تأكيد الرقم السري</label><input id="rP2" type="password" inputmode="numeric" maxlength="4" class="inp pin" required placeholder="••••" /></div>' +
+    '  <button type="submit" class="btn btn-g">تنفيذ</button>' +
+    '</form></div>';
+}
+
+function doReg2(e) {
+  e.preventDefault();
+  var u = document.getElementById("rUsr").value.trim();
+  var p1 = document.getElementById("rP1").value.trim();
+  var p2 = document.getElementById("rP2").value.trim();
+  if (!/^\d{4}$/.test(p1)) return toast("الرقم السري 4 أرقام", true);
+  if (p1 !== p2) return toast("الرقم السري غير متطابق", true);
+  loading(true);
+  var payload = {
+    accountNumber: S.reg.accountNumber,
+    fullName: S.reg.fullName,
+    nationalId: S.reg.nationalId,
+    birthDate: S.reg.birthDate,
+    phone: S.reg.phone,
+    job: S.reg.job,
+    idFrontBase64: S.reg.idFrontBase64,
+    idBackBase64: S.reg.idBackBase64,
+    selfieBase64: S.reg.selfieBase64,
+    username: u,
+    pin: p1
+  };
+  api("register", payload).then(function () {
+    S.reg = { fullName: "", nationalId: "", birthDate: "", phone: "", job: "", idFrontBase64: "", idFrontName: "", idBackBase64: "", idBackName: "", selfieBase64: "", selfieName: "", accountNumber: "" };
+    toast("تم التسجيل بنجاح! سجل دخولك");
+    S.screen = "login"; render();
+  }).catch(function (err) { toast(err.message, true); }).finally(function () { loading(false); });
+}
+
+function hdrHtml() {
+  var u = S.user;
+  var resv = reservedBal();
+  var bal = S.balVis ? fmt(availBal()) + " جنيه مصري" : "•••••• جنيه مصري";
+  var resvTxt = S.balVis ? fmt(resv) + " ج.م" : "•••• ج.م";
+  var resvClick = S.balVis ? "toast(\'الرصيد المحجوز لطلبات السحب قيد التنفيذ: " + fmt(resv) + " ج.م\')" : "askBalPin()";
+  return '<div class="hdr">' +
+    '<div class="row"><span style="font-size:0.88rem;font-weight:800;color:#a7f3d0">🏦 شركة إيزي بنك للاستثمار</span><div class="row" style="gap:6px"><button type="button" onclick="toggleTheme()" class="ibtn" title="داكن / فاتح">' + themeIcon() + '</button><button type="button" onclick="refreshData()" class="ibtn" title="تحديث">↻</button></div></div>' +
+    '<div style="font-size:0.8rem;color:#a7f3d0;margin-top:6px">أهلاً بك،</div>' +
+    '<div style="font-size:1.05rem;font-weight:800">' + u.fullName + '</div>' +
+    '<div class="mono" style="font-size:0.74rem;color:#6ee7b7">@' + u.username + ' • ' + u.accountNumber + '</div>' +
+    '<div class="bal-card">' +
+    '  <div style="flex:1"><div style="font-size:0.8rem;color:#d1fae5">الحساب الجاري</div><div style="font-size:1.2rem;font-weight:800;margin-top:3px">' + bal + '</div></div>' +
+    '  <div style="display:flex;align-items:center;gap:8px">' +
+    '    <button type="button" onclick="' + resvClick + '" style="background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);border-radius:10px;padding:6px 10px;color:#fef3c7;text-align:center;cursor:pointer">' +
+    '      <div style="font-size:0.68rem;font-weight:700">🔒 الرصيد المحجوز</div>' +
+    '      <div style="font-size:0.85rem;font-weight:800;margin-top:2px">' + resvTxt + '</div>' +
+    '    </button>' +
+    '    <button type="button" onclick="askBalPin()" class="ibtn">👁</button>' +
+    '  </div>' +
+    '</div></div>';
+}
+
+function askBalPin() {
+  if (S.balVis) { S.balVis = false; return render(); }
+  var _bio = getBioData();
+  var _bioBtn = (_bio && bioSupported() && S.user && _bio.username === S.user.username)
+    ? '<button type="button" onclick="chkBalBio()" class="btn" style="background:#ecfdf5;color:#047857;border:2px solid #059669;font-weight:800">👆 فتح بالبصمة</button>'
+    : '';
+  openModal('<div class="col" style="text-align:center"><h3>أدخل الرقم السري لإظهار الرصيد</h3><input id="bPin" type="password" inputmode="numeric" maxlength="4" class="inp pin" placeholder="••••"/>' + _bioBtn + '<div class="grid2"><button type="button" onclick="closeModal()" class="btn btn-l">إلغاء</button><button type="button" onclick="chkBalPin()" class="btn btn-g">تأكيد</button></div></div>');
+}
+function chkBalPin() {
+  if (document.getElementById("bPin").value === S.user.pin) {
+    S.balVis = true; closeModal(); render();
+    api("notifyBalance", { accountNumber: S.user.accountNumber }).catch(function () {});
+  } else toast("الرقم السري غير صحيح", true);
+}
+function refreshData() {
+  loading(true);
+  api("getUserData", { accountNumber: S.user.accountNumber }).then(function (r) {
+    S.user = r.user;
+    if (r.settings) S.settings = r.settings;
+    S.txs = r.transactions || [];
+    S.logs = r.investLogs || [];
+    toast("تم التحديث"); render();
+  }).catch(function (e) { toast(e.message, true); }).finally(function () { loading(false); });
+}
+
+function renderDeposit() {
+  var isD = S.txType === "deposit";
+  var num = S.method === "instapay" ? S.settings.instapayNumber : S.settings.walletNumber;
+  return hdrHtml() + '<div class="p4 col">' +
+    '<div class="seg"><button type="button" class="' + (isD ? 'on' : '') + '" onclick="S.txType=\'deposit\';render()">إيداع</button><button type="button" class="' + (!isD ? 'on' : '') + '" onclick="S.txType=\'withdraw\';render()">سحب</button></div>' +
+    '<form onsubmit="doTx(event)" class="card col">' +
+    '  <div><label class="lbl">اسم العميل</label><input class="inp" readonly value="' + S.user.fullName + '" /></div>' +
+    '  <div><label class="lbl">المبلغ (جنيه مصري)</label><input id="txAmt" type="number" min="1" step="0.01" class="inp" required oninput="calcFee()" /></div>' +
+    '  <div class="soft"><div class="kv"><span>المبلغ</span><b id="cB">0.00 ج.م</b></div><div class="kv"><span>' + (isD ? 'الرسوم (' + S.settings.depositFeePercent + '%)' : 'الرسوم (0%)') + '</span><b id="cF" style="color:#be123c">0.00 ج.م</b></div><div class="kv"><span>الصافي</span><b id="cN" style="color:#047857">0.00 ج.م</b></div></div>' +
+    '  <div class="grid2"><button type="button" onclick="S.method=\'instapay\';render()" class="btn btn-sm ' + (S.method === 'instapay' ? 'btn-g' : 'btn-l') + '">إنستاباي</button><button type="button" onclick="S.method=\'wallet\';render()" class="btn btn-sm ' + (S.method === 'wallet' ? 'btn-g' : 'btn-l') + '">محفظة إلكترونية</button></div>' +
+    (isD ? '<div class="green-box row"><div><div style="font-size:0.74rem;font-weight:700">حول على رقم:</div><b class="mono">' + num + '</b></div><button type="button" onclick="copyTxt(\'' + num + '\')" class="btn btn-g btn-sm">نسخ</button></div>' : '') +
+    '  <div><label class="lbl">' + (isD ? 'رقم المحول منه' : 'رقم المستلم') + '</label><input id="txPh" type="tel" maxlength="11" inputmode="numeric" class="inp mono" required /></div>' +
+    (isD ? '<div><label class="lbl">إرفاق الإيصال (من المعرض)</label><label class="up"><span>🖼 ' + (S.rcptName || 'اختر صورة الإيصال من المعرض') + '</span><span>المعرض</span><input type="file" accept="image/*" class="hidden" onchange="upRcpt(event)" /></label>' + (S.rcptB64 ? '<img src="' + S.rcptB64 + '" class="prev"/>' : '') + '</div>' : '') +
+    '  <button type="submit" class="btn btn-g">إرسال</button>' +
+    '</form></div>';
+}
+function calcFee() {
+  var v = parseFloat(document.getElementById("txAmt").value) || 0;
+  var f = S.txType === "deposit" ? v * (S.settings.depositFeePercent / 100) : 0;
+  document.getElementById("cB").textContent = fmt(v) + " ج.م";
+  document.getElementById("cF").textContent = fmt(f) + " ج.م";
+  document.getElementById("cN").textContent = fmt(v - f) + " ج.م";
+}
+function upRcpt(e) {
+  var f = e.target.files && e.target.files[0]; if (!f) return;
+  readImg(f, function (b) { S.rcptB64 = b; S.rcptName = f.name; render(); });
+}
+function doTx(e) {
+  e.preventDefault();
+  var amt = parseFloat(document.getElementById("txAmt").value);
+  var ph = document.getElementById("txPh").value.trim();
+  if (!/^01\d{9}$/.test(ph)) return toast("أدخل رقم هاتف صحيح", true);
+  if (S.txType === "withdraw" && amt > availBal()) return toast("الرصيد الجاري المتاح غير كافٍ للسحب", true);
+  if (S.txType === "deposit" && !S.rcptB64) return toast("أرفق صورة الإيصال", true);
+  loading(true);
+  api("submitTransaction", {
+    accountNumber: S.user.accountNumber,
+    type: S.txType,
+    baseAmount: amt,
+    method: S.method,
+    senderPhone: ph,
+    receiptBase64: S.rcptB64
+  }).then(function (r) {
+    S.txs.unshift(r.transaction); S.rcptB64 = ""; S.rcptName = "";
+    render(); showRcpt(r.transaction);
+  }).catch(function (err) { toast(err.message, true); }).finally(function () { loading(false); });
+}
+
+function showRcpt(tx) {
+  var m = stMeta(tx.status);
+  window._rcpt = tx;
+  openModal('<div style="border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;background:#fff;color:#0f172a">' +
+    '<div style="background:' + m.hdr + ';color:#fff;padding:14px;text-align:center"><div style="font-size:0.8rem">شركة إيزي بنك للاستثمار</div><div style="font-size:1.1rem;font-weight:800">إيصال ' + tx.type + '</div><span class="badge ' + m.cls + '" style="margin-top:6px">' + m.sym + ' ' + m.lbl + '</span></div>' +
+    '<div class="p4"><div class="kv"><span>رقم العملية</span><b class="mono">#' + tx.txId + '</b></div><div class="kv"><span>التاريخ</span><b>' + fmtDt(tx.createdAt) + '</b></div><div class="kv"><span>العميل</span><b>' + tx.clientName + '</b></div><div class="kv"><span>المبلغ</span><b>' + fmt(tx.baseAmount) + ' ج.م</b></div><div class="kv"><span>الرسوم</span><b>' + fmt(tx.fee) + ' ج.م</b></div><div class="kv"><span>الصافي</span><b style="color:#047857">' + fmt(tx.netAmount) + ' ج.م</b></div></div>' +
+    '<div class="row" style="background:#f8fafc;padding:10px 14px"><span style="font-size:0.74rem;color:#64748b">ختم إلكتروني</span><b style="font-size:0.8rem;color:#065f46">EasyPay | إيزي باي</b></div></div>' +
+    '<div class="grid2" style="margin-top:12px"><button type="button" onclick="shareRcpt()" class="btn btn-l">مشاركة</button><button type="button" onclick="saveRcpt()" class="btn btn-g">حفظ على الهاتف</button></div>' +
+    (tx.type === "سحب" ? '<button type="button" onclick="openWithdrawComplaint(\'' + tx.txId + '\')" class="btn btn-r" style="margin-top:8px">⚠️ الإبلاغ عن شكوى</button>' : '') +
+    '<button type="button" onclick="closeModal()" class="btn btn-l" style="margin-top:8px">إغلاق</button>');
+}
+function saveRcpt() {
+  var tx = window._rcpt, m = stMeta(tx.status), c = document.createElement("canvas");
+  c.width = 600; c.height = 700; var x = c.getContext("2d");
+  x.fillStyle = "#fff"; x.fillRect(0, 0, 600, 700); x.fillStyle = "#064e3b"; x.fillRect(0, 0, 600, 130);
+  x.fillStyle = "#fff"; x.font = "bold 24px Arial"; x.textAlign = "center"; x.fillText("شركة إيزي بنك للاستثمار - EasyPay", 300, 50);
+  x.fillStyle = m.bg; x.fillRect(180, 75, 240, 36); x.fillStyle = m.c; x.font = "bold 18px Arial"; x.fillText(m.sym + " " + m.lbl, 300, 100);
+  var rows = [["رقم العملية", "#" + tx.txId], ["العميل", tx.clientName], ["النوع", tx.type], ["المبلغ", fmt(tx.baseAmount) + " ج.م"], ["الصافي", fmt(tx.netAmount) + " ج.م"], ["التاريخ", fmtDt(tx.createdAt)]];
+  var y = 190;
+  rows.forEach(function (r) { x.textAlign = "right"; x.fillStyle = "#64748b"; x.fillText(r[0], 550, y); x.textAlign = "left"; x.fillStyle = "#0f172a"; x.fillText(String(r[1]), 50, y); y += 65; });
+  var a = document.createElement("a"); a.download = "EasyBank-" + tx.txId + ".png"; a.href = c.toDataURL("image/png"); a.click();
+  toast("تم حفظ الإيصال");
+}
+function shareRcpt() {
+  var tx = window._rcpt, m = stMeta(tx.status);
+  var t = "إيزي بنك - EasyPay\nإيصال #" + tx.txId + "\nالحالة: " + m.sym + " " + m.lbl + "\nالمبلغ: " + fmt(tx.baseAmount) + " ج.م";
+  if (navigator.share) navigator.share({ text: t }).catch(function () { copyTxt(t); }); else copyTxt(t);
+}
+
+
+function openWithdrawComplaint(txId) {
+  var tx = S.txs.filter(function (x) { return x.txId === txId; })[0];
+  if (!tx) return toast("العملية غير موجودة", true);
+  var opt1 = "هل تم خصم المبلغ من حسابك ولم ينعكس في حسابك البنكي / المحفظة";
+  var opt2 = "هل تم خصم المبلغ من حسابك البنكي / المحفظة مرتين وانعكس في حسابك البنكي / المحفظة مرة واحدة فقط";
+  openModal(
+    '<form onsubmit="submitWithdrawComplaint(event,\'' + escHtml(tx.txId) + '\')" class="col">' +
+    '  <div style="text-align:center"><div style="font-size:2rem">⚠️</div><h3 style="margin-top:4px">الإبلاغ عن شكوى</h3><div class="muted-txt" style="font-size:0.84rem">عملية سحب #' + escHtml(tx.txId) + ' • ' + fmt(tx.baseAmount) + ' ج.م</div></div>' +
+    '  <label class="soft row" style="justify-content:flex-start;align-items:flex-start;gap:10px;cursor:pointer;line-height:1.5">' +
+    '    <input type="radio" name="cmpReason" value="' + escHtml(opt1) + '" required style="margin-top:5px;width:20px;height:20px;flex-shrink:0" />' +
+    '    <span style="font-size:0.92rem;font-weight:800">' + opt1 + '</span>' +
+    '  </label>' +
+    '  <label class="soft row" style="justify-content:flex-start;align-items:flex-start;gap:10px;cursor:pointer;line-height:1.5">' +
+    '    <input type="radio" name="cmpReason" value="' + escHtml(opt2) + '" required style="margin-top:5px;width:20px;height:20px;flex-shrink:0" />' +
+    '    <span style="font-size:0.92rem;font-weight:800">' + opt2 + '</span>' +
+    '  </label>' +
+    '  <div class="grid2">' +
+    '    <button type="button" onclick="closeModal()" class="btn btn-l">إلغاء</button>' +
+    '    <button type="submit" class="btn btn-r">تقديم شكوى</button>' +
+    '  </div>' +
+    '</form>'
+  );
+}
+function submitWithdrawComplaint(e, txId) {
+  e.preventDefault();
+  var chosen = document.querySelector('input[name="cmpReason"]:checked');
+  if (!chosen) return toast("اختر سبب الشكوى أولاً", true);
+  var tx = S.txs.filter(function (x) { return x.txId === txId; })[0];
+  if (!tx) return;
+  loading(true);
+  api("submitComplaint", {
+    accountNumber: S.user.accountNumber,
+    clientName: S.user.fullName,
+    txId: tx.txId,
+    amount: tx.baseAmount,
+    reason: chosen.value
+  }).then(function (r) {
+    var cid = (r && r.complaintId) ? r.complaintId : "—";
+    openModal(
+      '<div class="col" style="text-align:center">' +
+      '  <div style="font-size:2.6rem">✅</div>' +
+      '  <h3>تم تسجيل شكواك بنجاح</h3>' +
+      '  <div class="green-box" style="padding:14px;border-radius:14px">' +
+      '    <div style="font-size:0.84rem">رقم الشكوى</div>' +
+      '    <div class="mono" style="font-size:1.35rem;font-weight:900;margin-top:4px">' + escHtml(cid) + '</div>' +
+      '  </div>' +
+      '  <p style="font-size:0.95rem;font-weight:800;line-height:1.6">سيتم الرد عليك من 2 يوم إلى 4 أيام عمل.</p>' +
+      '  <p class="muted-txt" style="font-size:0.84rem">تم إرسال تفاصيل الشكوى ورقمها عبر إشعارات تيليجرام (في حال تفعيلها).</p>' +
+      '  <button type="button" onclick="closeModal()" class="btn btn-g">حسناً</button>' +
+      '</div>'
+    );
+  }).catch(function (err) { toast(err.message, true); }).finally(function () { loading(false); });
+}
+
+var _fdTf = "1y";
+function openFundDetail(tf) {
+  if (tf) _fdTf = tf;
+  var el = document.getElementById("fundDetail");
+  if (!el) return;
+  el.classList.remove("hidden");
+  renderFundDetail();
+}
+function closeFundDetail() {
+  var el = document.getElementById("fundDetail");
+  if (el) el.classList.add("hidden");
+}
+function buildRisingFundChartSvg(days, annualYield) {
+  // Always-rising smooth upward curve based on annualYield (zero dips below trend)
+  var pts = 28;
+  var baseVal = 100;
+  var totalFactor = Math.pow(1 + ((Number(annualYield) || 18.2) / 100), days / 365);
+  var endVal = baseVal * totalFactor;
+  var W = 320, H = 165, padL = 12, padR = 12, padT = 22, padB = 22;
+  var values = [];
+  for (var i = 0; i < pts; i++) {
+    var t = i / (pts - 1);
+    // Monotonically rising gentle ease + subtle upward wave micro-steps
+    var progress = t;
+    var val = baseVal + (endVal - baseVal) * progress;
+    if (i > 0 && val <= values[i - 1]) val = values[i - 1] + 0.01;
+    values.push(val);
+  }
+  var minV = baseVal, maxV = endVal;
+  var span = Math.max(maxV - minV, 0.01);
+  var coords = [];
+  for (var j = 0; j < pts; j++) {
+    var x = padL + (j / (pts - 1)) * (W - padL - padR);
+    // Small upward-only curve shape (no downward drop)
+    var yNorm = (values[j] - minV) / span;
+    var jitter = (j === 0 || j === pts - 1) ? 0 : Math.sin(j * 0.85) * 2.2;
+    var y = (H - padB) - yNorm * (H - padT - padB) - Math.abs(jitter) * 0.35;
+    if (j > 0 && y > coords[j - 1][1]) y = coords[j - 1][1] - 0.6;
+    coords.push([x, y]);
+  }
+  var pathD = coords.map(function (p, idx) {
+    return (idx === 0 ? "M" : "L") + p[0].toFixed(1) + "," + p[1].toFixed(1);
+  }).join(" ");
+  var areaD = pathD + " L" + coords[pts - 1][0].toFixed(1) + "," + (H - padB) + " L" + coords[0][0].toFixed(1) + "," + (H - padB) + " Z";
+  var lastPt = coords[pts - 1];
+  return {
+    endVal: endVal,
+    gainPct: (totalFactor - 1) * 100,
+    gainAbs: endVal - baseVal,
+    svg: '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block" aria-label="مخطط نمو الصندوق">' +
+      '<defs><linearGradient id="fdGrad" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0%" stop-color="#22c55e" stop-opacity="0.28"/>' +
+      '<stop offset="100%" stop-color="#22c55e" stop-opacity="0.01"/>' +
+      '</linearGradient></defs>' +
+      '<line x1="' + padL + '" y1="' + (H - padB) + '" x2="' + (W - padR) + '" y2="' + (H - padB) + '" stroke="#cbd5e1" stroke-dasharray="4 4" stroke-width="1"/>' +
+      '<text x="' + padL + '" y="' + (H - 6) + '" font-size="11" font-weight="800" fill="#64748b">' + baseVal.toFixed(2) + '</text>' +
+      '<text x="' + (W - padR) + '" y="14" text-anchor="end" font-size="11.5" font-weight="900" fill="#16a34a">' + endVal.toFixed(2) + ' ↗</text>' +
+      '<path d="' + areaD + '" fill="url(#fdGrad)"/>' +
+      '<path d="' + pathD + '" fill="none" stroke="#22c55e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<circle cx="' + lastPt[0].toFixed(1) + '" cy="' + lastPt[1].toFixed(1) + '" r="5" fill="#16a34a" stroke="#fff" stroke-width="2"/>' +
+      '</svg>'
+  };
+}
+function renderFundDetail() {
+  var el = document.getElementById("fundDetail");
+  if (!el || el.classList.contains("hidden") || !S.user) return;
+  var ann = Number(S.settings.annualYield) || 18.20;
+  var dly = (S.user.fundBalance * (ann / 100)) / 365;
+  var tfs = [
+    { id: "1w", lbl: "أسبوع", days: 7, txt: "خلال أسبوع" },
+    { id: "1m", lbl: "شهر", days: 30, txt: "خلال شهر" },
+    { id: "6m", lbl: "6 شهر", days: 182, txt: "خلال 6 أشهر" },
+    { id: "1y", lbl: "سنة", days: 365, txt: "خلال سنة" },
+    { id: "5y", lbl: "5 سنة", days: 1825, txt: "خلال 5 سنوات" }
+  ];
+  var activeTf = tfs[3];
+  for (var i = 0; i < tfs.length; i++) if (tfs[i].id === _fdTf) { activeTf = tfs[i]; break; }
+  var ch = buildRisingFundChartSvg(activeTf.days, ann);
+  var tfBtns = tfs.map(function (t) {
+    return '<button type="button" onclick="openFundDetail(\'' + t.id + '\')" class="fd-tf' + (t.id === activeTf.id ? ' on' : '') + '">' + t.lbl + '</button>';
+  }).join("");
+
+  el.innerHTML =
+    '<div class="fd-hdr">' +
+    '  <div class="row">' +
+    '    <div style="text-align:right"><div style="font-size:0.78rem;color:#94a3b8;font-weight:700">EB • صندوق ادخار واستثمار</div><h2 style="font-size:1.18rem;font-weight:900;margin-top:2px">صندوق إيزي بنك للاستثمار</h2></div>' +
+    '    <button type="button" onclick="closeFundDetail()" class="fd-back" title="رجوع">›</button>' +
+    '  </div>' +
+    '  <div class="row" style="margin-top:16px;align-items:center">' +
+    '    <div class="fd-logo">EB</div>' +
+    '    <div style="text-align:left;flex:1">' +
+    '      <div style="font-size:0.75rem;color:#94a3b8;font-weight:700">العائد السنوي الحالي</div>' +
+    '      <div class="fd-price">' + ann.toFixed(2) + '%</div>' +
+    '      <div class="fd-gain">↗ +' + ch.gainPct.toFixed(2) + '% (' + activeTf.txt + ')</div>' +
+    '    </div>' +
+    '  </div>' +
+    '</div>' +
+    '<div class="fd-body col">' +
+    '  <div class="fd-chart-card">' +
+    '    <div class="row" style="margin-bottom:6px"><b style="font-size:0.88rem">مؤشر أداء الصندوق</b><span class="badge st-s">في ارتفاع مستمر ↗</span></div>' +
+         ch.svg +
+    '    <div class="fd-tf-row">' + tfBtns + '</div>' +
+    '  </div>' +
+    '  <div class="card col">' +
+    '    <h3 style="font-size:1rem;font-weight:900">نبذة عن الصندوق</h3>' +
+    '    <p style="font-size:0.94rem;line-height:1.75;font-weight:700">يستثمر في أدوات الدخل الثابت و السندات الحكومية آمن وموثوق وبدون مخاطرة عالية</p>' +
+    '    <div class="soft" style="margin-top:4px">' +
+    '      <div class="kv"><span>رصيدك الحالي بالصندوق</span><b style="color:#047857">' + fmt(S.user.fundBalance) + ' ج.م</b></div>' +
+    '      <div class="kv"><span>العائد اليومي (10 ص)</span><b style="color:#047857">+' + fmt(dly) + ' ج.م</b></div>' +
+    '      <div class="kv"><span>العائد السنوي المتوقع</span><b>' + ann.toFixed(2) + '%</b></div>' +
+    '      <div class="kv"><span>درجة المخاطرة</span><span class="badge st-s">آمن • منخفضة جداً</span></div>' +
+    '    </div>' +
+    '  </div>' +
+    '</div>' +
+    '<div class="fd-foot">' +
+    '  <button type="button" onclick="invModal(\'buyFund\')" class="btn btn-g">شراء</button>' +
+    '  <button type="button" onclick="invModal(\'sellFund\')" class="btn btn-d">بيع</button>' +
+    '</div>';
+}
+
+function renderInvest() {
+  var ann = S.settings.annualYield, dly = (S.user.fundBalance * (ann / 100)) / 365;
+  return '<div class="hdr row"><h1 style="font-size:1.25rem">الاستثمار</h1><div class="row" style="gap:6px"><button type="button" onclick="toggleTheme()" class="ibtn">' + themeIcon() + '</button><button type="button" onclick="refreshData()" class="ibtn">↻</button></div></div><div class="p4 col">' +
+    '<div class="card col" onclick="openFundDetail()" style="cursor:pointer">' +
+    '  <div class="row"><b>صندوق إيزي بنك للاستثمار</b><span class="badge st-s">' + ann.toFixed(2) + '% سنوياً ↗</span></div>' +
+    '  <div class="grid2 soft"><div><div class="muted-txt" style="font-size:0.74rem">رصيد الصندوق</div><b>' + fmt(S.user.fundBalance) + ' ج.م</b></div><div><div class="muted-txt" style="font-size:0.74rem">العائد اليومي (10 ص)</div><b style="color:#047857">+' + fmt(dly) + ' ج.م</b></div></div>' +
+    '  <div style="text-align:center;font-size:0.82rem;font-weight:800;color:#047857">اضغط لعرض التفاصيل والمخطط ←</div>' +
+    '  <div class="grid2" onclick="event.stopPropagation()"><button type="button" onclick="invModal(\'buyFund\')" class="btn btn-g">شراء</button><button type="button" onclick="invModal(\'sellFund\')" class="btn btn-d">بيع</button></div>' +
+    '</div></div>';
+}
+function invModal(act) {
+  var isB = act === "buyFund";
+  openModal('<form onsubmit="doInv(event,\'' + act + '\')" class="col"><h3>' + (isB ? 'شراء في الصندوق' : 'بيع من الصندوق') + '</h3><input id="iAmt" type="number" min="1" step="0.01" class="inp" required placeholder="المبلغ بالجنيه"/><button type="submit" class="btn btn-g">تنفيذ</button></form>');
+}
+function doInv(e, act) {
+  e.preventDefault();
+  var amt = parseFloat(document.getElementById("iAmt").value);
+  if (act === "buyFund" && amt > availBal()) {
+    if (reservedBal() > 0) return toast("مرفوض: الرصيد محجوز لطلب سحب قيد التنفيذ", true);
+    return toast("الرصيد الجاري المتاح غير كافٍ للشراء", true);
+  }
+  loading(true);
+  api(act, { accountNumber: S.user.accountNumber, amount: amt }).then(function (r) {
+    S.user = r.user; S.logs = r.investLogs || []; closeModal(); toast("تمت العملية بنجاح"); render(); renderFundDetail();
+  }).catch(function (err) { toast(err.message, true); }).finally(function () { loading(false); });
+}
+
+function renderTxs() {
+  var h = S.txs.length === 0 ? '<div class="card" style="text-align:center">لا توجد عمليات</div>' : S.txs.map(function (t) {
+    var m = stMeta(t.status);
+    return '<button type="button" onclick="txDet(\'' + t.txId + '\')" class="card row" style="width:100%;text-align:right"><div><b>' + t.type + ' #' + t.txId + '</b><div class="muted-txt" style="font-size:0.74rem">' + fmtDt(t.createdAt) + '</div></div><div><b>' + fmt(t.baseAmount) + ' ج.م</b><div class="badge ' + m.cls + '">' + m.sym + ' ' + m.lbl + '</div></div></button>';
+  }).join("");
+  return '<div class="hdr row"><h1 style="font-size:1.25rem">العمليات</h1><div class="row" style="gap:6px"><button type="button" onclick="toggleTheme()" class="ibtn">' + themeIcon() + '</button><button type="button" onclick="refreshData()" class="ibtn">↻</button></div></div><div class="p4 col">' + h + '</div>';
+}
+function txDet(id) {
+  var t = S.txs.filter(function (x) { return x.txId === id; })[0], m = stMeta(t.status);
+  openModal('<div style="text-align:center"><div class="badge ' + m.cls + '" style="font-size:1rem;padding:8px 16px">' + m.sym + ' ' + m.lbl + '</div></div><div class="soft" style="margin-top:10px"><div class="kv"><span>رقم العملية</span><b>#' + t.txId + '</b></div><div class="kv"><span>المبلغ</span><b>' + fmt(t.baseAmount) + ' ج.م</b></div><div class="kv"><span>الصافي</span><b>' + fmt(t.netAmount) + ' ج.م</b></div></div><div class="grid2" style="margin-top:12px"><button type="button" onclick="showRcpt(S.txs.filter(function(x){return x.txId===\'' + id + '\'})[0])" class="btn btn-g">الإيصال</button><button type="button" onclick="closeModal()" class="btn btn-d">إغلاق</button></div>');
+}
+
+function renderAcc() {
+  var u = S.user;
+  return '<div class="hdr row"><h1 style="font-size:1.25rem">الحساب</h1><div class="row" style="gap:6px"><button type="button" onclick="toggleTheme()" class="ibtn">' + themeIcon() + '</button><button type="button" onclick="openSet()" class="ibtn">⚙</button></div></div><div class="p4 col">' +
+    '<div class="card"><div class="kv"><span>الاسم</span><b>' + u.fullName + '</b></div><div class="kv"><span>رقم الحساب</span><b class="mono">' + u.accountNumber + '</b></div><div class="kv"><span>الرقم القومي</span><b class="mono">' + u.nationalId + '</b></div><div class="kv"><span>تاريخ الميلاد</span><b>' + fmtBirth(u.birthDate) + '</b></div><div class="kv"><span>الهاتف</span><b class="mono" dir="ltr">' + maskPh(u.phone) + '</b></div><div class="kv"><span>المهنة</span><b>' + u.job + '</b></div></div>' +
+    '<button type="button" onclick="openTelegramModal()" class="btn btn-g">🔔 تفعيل إشعارات تيليجرام</button>' +
+    (function(){ var b = getBioData(); var on = (b && S.user && b.username === S.user.username); return '<button type="button" onclick="openBioModal()" class="btn btn-l">' + (on ? '✅ البصمة مفعلة (إدارة / إلغاء)' : '👆 تفعيل الدخول بالبصمة') + '</button>'; })() +
+    '<button type="button" onclick="openSet()" class="btn btn-l">⚙ الإعدادات (الخط والمظهر والرقم السري)</button>' +
+    '<button type="button" onclick="S.user=null;S.screen=\'login\';render()" class="btn btn-r">تسجيل الخروج</button></div>';
+}
+
+
+function openTelegramModal() {
+  var cur = (S.user && S.user.telegramChatId) ? String(S.user.telegramChatId) : "";
+  openModal(
+    '<form onsubmit="saveTelegramId(event)" class="col">' +
+    '  <h3>🔔 تفعيل إشعارات تيليجرام</h3>' +
+    '  <div class="soft" style="line-height:1.8">' +
+    '    <div>1) افتح بوت <a href="https://t.me/EasyNotify26_bot" target="_blank" style="color:#059669;font-weight:700">@EasyNotify26_bot</a> واضغط <b>Start (ابدأ)</b>.</div>' +
+    '    <div>2) افتح <a href="https://t.me/userinfobot" target="_blank" style="color:#059669;font-weight:700">@userinfobot</a> وانسخ رقم <b>Id</b> بتاعك.</div>' +
+    '    <div>3) الصق الرقم تحت واضغط حفظ وربط.</div>' +
+    '  </div>' +
+    '  <div><label class="lbl">رقم تيليجرام (Chat ID)</label><input id="tgChatInp" class="inp mono" inputmode="numeric" required placeholder="مثال: 929600964" value="' + escHtml(cur) + '"/></div>' +
+    '  <div class="grid2"><button type="button" onclick="closeModal()" class="btn btn-l">إلغاء</button><button type="submit" class="btn btn-g">حفظ وربط</button></div>' +
+    '</form>'
+  );
+}
+function saveTelegramId(e) {
+  e.preventDefault();
+  var chatId = document.getElementById("tgChatInp").value.trim();
+  if (!/^\d{5,}$/.test(chatId)) return toast("اكتب رقم تيليجرام صحيح (أرقام فقط)", true);
+  loading(true);
+  api("saveTelegramId", { accountNumber: S.user.accountNumber, telegramChatId: chatId }).then(function () {
+    S.user.telegramChatId = chatId;
+    closeModal();
+    toast("تم ربط إشعارات تيليجرام بنجاح ✓");
+  }).catch(function (err) {
+    toast(err.message || "تعذر حفظ رقم تيليجرام", true);
+  }).finally(function () { loading(false); });
+}
+
+function appearanceControlsHtml() {
+  return '<div><label class="lbl">حجم الخط</label><div class="grid3">' +
+    '<button type="button" onclick="setFontSize(\'large\');openAppearanceRefresh()" class="btn btn-sm ' + (S.fontSize === 'large' ? 'btn-g' : 'btn-l') + '">كبير</button>' +
+    '<button type="button" onclick="setFontSize(\'medium\');openAppearanceRefresh()" class="btn btn-sm ' + (S.fontSize === 'medium' ? 'btn-g' : 'btn-l') + '">متوسط</button>' +
+    '<button type="button" onclick="setFontSize(\'small\');openAppearanceRefresh()" class="btn btn-sm ' + (S.fontSize === 'small' ? 'btn-g' : 'btn-l') + '">صغير</button>' +
+    '</div></div>' +
+    '<div><label class="lbl">المظهر</label><div class="grid2">' +
+    '<button type="button" onclick="setTheme(\'light\');openAppearanceRefresh()" class="btn btn-sm ' + (S.theme === 'light' ? 'btn-g' : 'btn-l') + '">☀️ فاتح</button>' +
+    '<button type="button" onclick="setTheme(\'dark\');openAppearanceRefresh()" class="btn btn-sm ' + (S.theme === 'dark' ? 'btn-g' : 'btn-l') + '">🌙 داكن</button>' +
+    '</div></div>';
+}
+var _modalMode = "set";
+function openAppearanceRefresh() {
+  render();
+  if (_modalMode === "appearance") openAppearanceModal();
+  else openSet();
+}
+function openAppearanceModal() {
+  _modalMode = "appearance";
+  openModal('<div class="col"><h3>المظهر وحجم الخط</h3>' + appearanceControlsHtml() + '<button type="button" onclick="closeModal()" class="btn btn-d">إغلاق</button></div>');
+}
+function openSet() {
+  _modalMode = "set";
+  openModal('<div class="col"><h3>الإعدادات</h3>' + appearanceControlsHtml() +
+    '<form onsubmit="doPin(event)" class="col"><label class="lbl">تغيير الرقم السري</label><input id="oP" type="password" maxlength="4" inputmode="numeric" class="inp pin" placeholder="القديم" required/><input id="nP" type="password" maxlength="4" inputmode="numeric" class="inp pin" placeholder="الجديد" required/><input id="cP" type="password" maxlength="4" inputmode="numeric" class="inp pin" placeholder="تأكيد" required/><button type="submit" class="btn btn-g">تغيير الرقم السري</button></form>' +
+    '<button type="button" onclick="closeModal()" class="btn btn-l">إغلاق</button></div>');
+}
+function doPin(e) {
+  e.preventDefault();
+  var o = document.getElementById("oP").value, n = document.getElementById("nP").value, c = document.getElementById("cP").value;
+  if (!/^\d{4}$/.test(n) || n !== c) return toast("تأكد من الرقم السري الجديد", true);
+  loading(true);
+  api("changePin", { accountNumber: S.user.accountNumber, oldPin: o, newPin: n }).then(function () {
+    S.user.pin = n; closeModal(); toast("تم التغيير بنجاح");
+  }).catch(function (err) { toast(err.message, true); }).finally(function () { loading(false); });
+}
+
+function escHtml(s) {
+  return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function normAr(s) {
+  return String(s || "")
+    .toLowerCase()
+    .replace(/[\u064B-\u065F\u0670]/g, "")
+    .replace(/[أإآٱ]/g, "ا")
+    .replace(/ة/g, "ه")
+    .replace(/ى/g, "ي")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+function normDateInput(s) {
+  var v = String(s || "").trim().replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); });
+  var m1 = v.match(/^(\d{4})[\-\/\.](\d{1,2})[\-\/\.](\d{1,2})$/);
+  if (m1) return m1[1] + "-" + ("0" + m1[2]).slice(-2) + "-" + ("0" + m1[3]).slice(-2);
+  var m2 = v.match(/^(\d{1,2})[\-\/\.](\d{1,2})[\-\/\.](\d{4})$/);
+  if (m2) return m2[3] + "-" + ("0" + m2[2]).slice(-2) + "-" + ("0" + m2[1]).slice(-2);
+  var d = new Date(v);
+  if (!isNaN(d.getTime())) {
+    try {
+      var p = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(d);
+      var mp = {};
+      for (var i = 0; i < p.length; i++) mp[p[i].type] = p[i].value;
+      return mp.year + "-" + mp.month + "-" + mp.day;
+    } catch (e) {}
+  }
+  return v;
+}
+function toEnDigits(s) {
+  return String(s || "").replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }).replace(/\D/g, "");
+}
+function detectSensitiveIntent(t) {
+  if (/رصيد|فلوسي|حسابي|معايا كام|كم معايا|الحساب الجاري|المحجوز كام|الصندوق كام|رصيد الصندوق/.test(t)) return "balance";
+  if (/بياناتي|معلوماتي|ملفي|رقم حسابي|رقمي القومي|تاريخ ميلادي|مهنتي|رقم هاتفي|تليفوني|اسمي/.test(t)) return "profile";
+  if (/اخر عملي|اخر حرك|عملياتي|سجل عملياتي|طلباتي|حاله الطلب|حالة طلبي/.test(t)) return "txs";
+  return "";
+}
+function formatVerifiedResponse(intent) {
+  var u = S.user;
+  var resv = reservedBal();
+  var avail = availBal();
+  var ann = Number(S.settings.annualYield || 18.2);
+  var dly = (Number(u.fundBalance || 0) * (ann / 100)) / 365;
+  var header = "✓ تم التحقق من هويتك بنجاح.\n";
+  if (intent === "balance") {
+    return header +
+      "• الحساب الجاري المتاح: " + fmt(avail) + " ج.م\n" +
+      "• الرصيد المحجوز (سحب معلق): " + fmt(resv) + " ج.م\n" +
+      "• رصيد صندوق إيزي تحويش: " + fmt(u.fundBalance) + " ج.م\n" +
+      "• العائد اليومي المتوقع (10 ص): +" + fmt(dly) + " ج.م";
+  }
+  if (intent === "txs") {
+    if (!S.txs.length) return header + "لا توجد عمليات إيداع أو سحب مسجلة على حسابك حالياً.";
+    var lines = S.txs.slice(0, 3).map(function (tx) {
+      return "• " + tx.type + " #" + tx.txId + " — " + fmt(tx.baseAmount) + " ج.م (" + tx.status + ")";
+    });
+    return header + "آخر عملياتك:\n" + lines.join("\n");
+  }
+  return header +
+    "• الاسم: " + u.fullName + "\n" +
+    "• رقم الحساب: " + u.accountNumber + "\n" +
+    "• اسم المستخدم: @" + u.username + "\n" +
+    "• رقم الهاتف: " + maskPh(u.phone) + "\n" +
+    "• تاريخ الميلاد: " + fmtBirth(u.birthDate) + "\n" +
+    "• المهنة: " + u.job + "\n" +
+    "• الرقم السري: مشفر تماماً ولا يمكن لأي شخص رؤيته غيرك.";
+}
+function botAnswer(q) {
+  var t = normAr(q);
+
+  /* Active 4-step strict verification */
+  if (S.chat.verify && S.chat.verify.step) {
+    if (/الغاء|إلغاء|كنسل|توقف|رجوع/.test(t)) {
+      S.chat.verify = null;
+      return "تم إلغاء عملية التحقق.";
+    }
+    var v = S.chat.verify;
+    if (v.step === 1) {
+      v.fullName = q.trim();
+      v.step = 2;
+      return "تمام، الخطوة (2 من 4):\nاكتب آخر 7 أرقام من ناحية اليمين من الرقم القومي.";
+    }
+    if (v.step === 2) {
+      v.last7 = toEnDigits(q);
+      v.step = 3;
+      return "الخطوة (3 من 4):\nاكتب اسم المستخدم (Username).";
+    }
+    if (v.step === 3) {
+      v.username = q.trim();
+      v.step = 4;
+      return "الخطوة الأخيرة (4 من 4):\nاكتب تاريخ الميلاد (مثال: 15/05/2000 أو 2000-05-15).";
+    }
+    if (v.step === 4) {
+      v.birthDate = q.trim();
+      var u = S.user;
+      var okName = normAr(v.fullName) === normAr(u.fullName);
+      var okLast7 = v.last7.length === 7 && String(u.nationalId || "").slice(-7) === v.last7;
+      var okUser = v.username.toLowerCase() === String(u.username || "").trim().toLowerCase();
+      var okDob = normDateInput(v.birthDate) === normDateInput(u.birthDate);
+      var intent = v.intent;
+      S.chat.verify = null;
+      if (!okName || !okLast7 || !okUser || !okDob) {
+        return "❌ خطأ في البيانات المدخلة!\nواحدة أو أكثر من البيانات غير مطابقة للسجل. تم إلغاء الطلب ولن يتم عرض أي بيانات لحماية حسابك.";
+      }
+      return formatVerifiedResponse(intent);
+    }
+  }
+
+  /* Transfer to human agent */
+  if (/موظف|خدمه العملاء|بشري|انسان|تحويل|اكلم حد|ممثل|دعم بشري|مدير/.test(t)) return "__AGENT__";
+
+  /* Strict PIN refusal — BEFORE any other rule */
+  if (/(رقم|كلمه|رمز).*(سري|المرور|الباسورد|pin)|باسورد|password|نسيت.*سري|عايز.*سري|اعرف.*سري/.test(t) && !/تغيير|اغير|تعديل/.test(t)) {
+    return "🔒 الرقم السري مشفر تماماً، ولا أقدر أنا ولا أحد من خدمة العملاء أو الإدارة رؤيته أو معرفته غيرك.\n\n• لو فاكر الرقم السري القديم تقدر تغيّره من (الحساب ← الإعدادات).\n• لو نسيت اسم المستخدم أو الرقم السري، تقدر تستعيدهم بنفسك فوراً بدون انتظار الإدارة:\n  1) من شاشة تسجيل الدخول اضغط (نسيت اسم المستخدم أو كلمة السر) تحت خانة اسم المستخدم.\n  2) اكتب الاسم الرباعي + الرقم القومي (14 رقماً).\n  3) هيوصلك كود تأكيد من 6 أرقام تلقائياً على تيليجرام (@EasyNotify26_bot).\n  4) اكتب الكود في الـ 6 مربعات (وممكن تعيد إرساله بعد 59 ثانية).\n  5) اختار اسم مستخدم جديد ورقم سري جديد (4 أرقام، ممنوع يبدأ بصفر) واضغط تأكيد، وهيرجعك لشاشة الدخول فوراً.\n\n• ولو حسابك مش مربوط بتيليجرام، اضغط (التحدث مع موظف خدمة العملاء) تحت للمساعدة.";
+  }
+
+  /* Pending deposit or withdrawal inquiry */
+  if (/(معلق|متعلق|متاخر|تاخر|لسه منزلش|لسه مجاش|مانزلش|قيد التنفيذ|ماتنفذش|مرفوض|استفسار.*(ايداع|سحب|عملي))/.test(t)) {
+    return "بخصوص أي مشكلة في عملية سحب:\nادخل على (العمليات ← اختر العملية ← الإيصال ← ⚠️ الإبلاغ عن شكوى) واختر سبب الشكوى، وهيوصلك رقم الشكوى فوراً وهيترد عليك من 2 إلى 4 أيام عمل.\n\nوكمان تقدر تدوس (التحدث مع موظف خدمة العملاء) تحت للمتابعة المباشرة.";
+  }
+
+  /* Personal info / balance lookup requires strict 4-field verification */
+  var sens = detectSensitiveIntent(t);
+  if (sens) {
+    S.chat.verify = { step: 1, intent: sens, fullName: "", last7: "", username: "", birthDate: "" };
+    return "لحماية حسابك، لازم أتحقق من هويتك الأول (4 بيانات — لو واحدة غلط هيتلغي الطلب بالكامل).\n\nالخطوة (1 من 4):\nاكتب الاسم الرباعي بالكامل.";
+  }
+
+  /* General app knowledge — understands natural questions */
+  if (/ايداع|اشحن|رسوم|انستاباي|محفظه|احول ازاي|ابعت فلوس/.test(t)) {
+    return "لعمل إيداع:\n1) ادخل على تبويب (الإيداع) ← اختر (إيداع)\n2) اكتب المبلغ وهتظهر لك الرسوم (" + S.settings.depositFeePercent + "%) والصافي\n3) حوّل على:\n   • إنستاباي: " + S.settings.instapayNumber + "\n   • محفظة إلكترونية: " + S.settings.walletNumber + "\n4) ارفع صورة الإيصال من المعرض ودوس إرسال.";
+  }
+  if (/سحب|اسحب|محجوز|فلوسي فين/.test(t)) {
+    return "لعمل سحب: ادخل على (الإيداع) ← اختر (سحب) بدون أي رسوم (0%).\nأول ما تطلب سحب، مبلغه بيتنقل تلقائياً للرصيد المحجوز 🔒 لحد ما الفريق يؤكده أو يرفضه عشان ما يتصرفش قبل تنفيذ الطلب.";
+  }
+  if (/صندوق|تحويش|استثمار|فايد|عائد|نسبه|ربح|10/.test(t)) {
+    return "صندوق إيزي بنك للاستثمار بعائد سنوي " + Number(S.settings.annualYield || 18.2).toFixed(2) + "%، يستثمر في أدوات الدخل الثابت والسندات الحكومية آمن وموثوق وبدون مخاطرة عالية.\n\n• العائد بيتحسب ويُضاف يومياً الساعة 10:00 صباحاً بتوقيت مصر.\n• اضغط على كارت الصندوق من تبويب (الاستثمار) لفتح صفحة التفاصيل الكاملة ومتابعة الرسم البياني (أسبوع / شهر / 6 شهر / سنة / 5 سنة) والشراء والبيع في أي وقت.";
+  }
+  if (/تغيير.*سري|اغير.*سري|حجم الخط|كبير|صغير|داكن|فاتح|مظهر|اعدادات/.test(t)) {
+    return "من تبويب (الحساب ← الإعدادات) تقدر:\n• تغيّر الرقم السري (4 أرقام)\n• تختار حجم الخط (كبير / متوسط / صغير)\n• تبدّل بين الوضع الفاتح والداكن.";
+  }
+  if (/شكو[ىي]|بلاغ|اتخصم|مرتين|لم ينعكس|اعتراض|تقديم شكوى/.test(t)) {
+    return "لتقديم شكوى على عملية سحب:\n1) ادخل على تبويب (العمليات) ← اضغط على عملية السحب لفتح الإيصال.\n2) اضغط على زرار (⚠️ الإبلاغ عن شكوى).\n3) اختر سبب الشكوى:\n   • هل تم خصم المبلغ من حسابك ولم ينعكس في حسابك البنكي / المحفظة\n   • هل تم خصم المبلغ من حسابك البنكي / المحفظة مرتين وانعكس مرة واحدة فقط\n\nهيظهرلك رقم الشكوى فوراً (CMP...) وهيتم الرد عليك من 2 يوم إلى 4 أيام عمل (وكمان هيوصلك الرد على تيليجرام لو مفعّل الإشعارات).\n\nولأي شكوى عامة تقدر تدوس (التحدث مع موظف خدمة العملاء) تحت.";
+  }
+  if (/تيليجرام|تليجرام|تلجرام|اشعار|تنبيه|رسائل|رسايل|بوت الاشعارات|easynotify/.test(t)) {
+    return "إشعارات تيليجرام عبر بوت (إشعارات إيزي / EasyNotify26_bot) بتوصلك تلقائياً على موبايلك عند:\n• قبول أو رفض أو تحديث حالة عملية الإيداع أو السحب.\n• تسجيل شكوى جديدة (مع رقم الشكوى ومدة الرد من 2 لـ 4 أيام عمل).\n• وصول رد الإدارة على شكواك.\n• كشف رصيدك من أيقونة العين 👁.\n• تنبيه أمني فوري عند كل تسجيل دخول (باليوم والساعة بتوقيت مصر) لحماية حسابك.\n• استلام كود التأكيد (6 أرقام) لو نسيت اسم المستخدم أو الرقم السري.\n\nلتفعيل الإشعارات: ادخل على (الحساب ← 🔔 تفعيل إشعارات تيليجرام) واضغط Start في @EasyNotify26_bot.";
+  }
+  if (/نسي[تة]|استعاد|فقدت|نسيت.*مستخدم|نسيت.*باسورد|نسيت.*رقم|كود التاكيد|otp|تغيير.*اسم المستخدم|اختراق|امان|تنبيه.*دخول/.test(t)) {
+    return "تقدر تستعيد اسم المستخدم أو الرقم السري بنفسك فوراً (بدون انتظار الإدارة):\n1) من شاشة تسجيل الدخول اضغط على (نسيت اسم المستخدم أو كلمة السر) تحت خانة اسم المستخدم.\n2) اكتب الاسم الرباعي كما هو مسجل بالبطاقة + الرقم القومي (14 رقماً).\n3) هيوصلك تلقائياً كود تأكيد من 6 أرقام على حسابك في تيليجرام (@EasyNotify26_bot).\n4) أدخل الكود في الـ 6 مربعات (وممكن تطلب إرسال الكود مرة أخرى بعد 59 ثانية).\n5) اكتب اسم المستخدم الجديد والرقم السري الجديد (4 أرقام — وممنوع يبدأ بصفر) وأكّده ثم اضغط (تأكيد).\n\nوكمان للحماية: أول ما أي حد يسجل دخول لحسابك، بيوصلك تنبيه أمني فوري على تيليجرام باليوم والساعة بتوقيت مصر.";
+  }
+  if (/عين|اظهار الرصيد|اخفاء الرصيد|اكشف الرصيد|الرصيد مخفي/.test(t)) {
+    return "لإظهار أو إخفاء رصيدك (الحساب الجاري + الرصيد المحجوز 🔒):\nاضغط على أيقونة العين (👁) في كارت الرصيد بالصفحة الرئيسية وأدخل الرقم السري المكوّن من 4 أرقام.";
+  }
+  if (/تواصل|واتساب|موقع|زور|لينك|رابط/.test(t)) {
+    return "تقدر تتواصل معانا عبر واتساب على الرقم: " + S.settings.walletNumber + "\nأو مباشرة من داخل التطبيق عبر (التحدث مع موظف خدمة العملاء) أو تقديم شكوى من داخل إيصال أي عملية سحب.";
+  }
+  if (/مواعيد|ساعات العمل|شغالين امتي|شغالين امتى|مفتوح امتي|مفتوح امتى|وقت العمل/.test(t)) {
+    return "المواعيد الرسمية لخدمة العملاء يومياً من الساعة 9 صباحاً وحتى 12 منتصف الليل بتوقيت مصر.";
+  }
+  if (/سلام|اهلا|مرحبا|ازيك|صباح|مساء|هاي|hello|hi/.test(t)) {
+    return "أهلاً بك يا فندم في إيزي بنك للاستثمار 😊\nاسألني أي سؤال عن التطبيق أو حسابك (زي: رصيدي كام، إزاي أعمل إيداع، أو معلومات صندوق تحويش) وهجاوبك فوراً!";
+  }
+  if (/شكر|تسلم|ممتاز|تمام/.test(t)) {
+    return "العفو! تحت أمرك في أي وقت مع إيزي بنك للاستثمار 💚";
+  }
+
+  return "فهمت سؤالك، وأقدر أساعدك مباشرة لو كتبتلي مثلاً:\n• رصيدي كام؟ (بعد التحقق من هويتك)\n• إزاي أعمل إيداع أو سحب؟\n• إزاي أقدم شكوى سحب؟\n• نسيت اسم المستخدم أو الرقم السري؟\n• إزاي بتشتغل إشعارات تيليجرام؟\n• تفاصيل صندوق إيزي بنك للاستثمار\n• عايز أكلم موظف خدمة العملاء";
+}
+function playChatTone(kind) {
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!window._chatAC) window._chatAC = new AC();
+    var ctx = window._chatAC;
+    if (ctx.state === "suspended") ctx.resume().catch(function () {});
+    var now = ctx.currentTime;
+    var osc = ctx.createOscillator();
+    var gain = ctx.createGain();
+    if (kind === "out") {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(660, now);
+      osc.frequency.exponentialRampToValueAtTime(920, now + 0.09);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.38, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(now); osc.stop(now + 0.15);
+    } else {
+      // Loud & crisp incoming "تن!" chime
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(1046, now);
+      osc.frequency.setValueAtTime(1396, now + 0.085);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.60, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(now); osc.stop(now + 0.36);
+
+      var osc2 = ctx.createOscillator();
+      var g2 = ctx.createGain();
+      osc2.type = "sine";
+      osc2.frequency.setValueAtTime(2092, now + 0.085);
+      g2.gain.setValueAtTime(0.001, now + 0.085);
+      g2.gain.linearRampToValueAtTime(0.24, now + 0.10);
+      g2.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+      osc2.connect(g2); g2.connect(ctx.destination);
+      osc2.start(now + 0.085); osc2.stop(now + 0.36);
+    }
+  } catch (e) {}
+}
+function scrollChatBottom() {
+  var b = document.getElementById("chatScroll");
+  if (b) b.scrollTop = b.scrollHeight;
+}
+function buildClientChatMsgsHtml() {
+  var c = S.chat;
+  var headIcon = '<span class="bot-ava"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></span>';
+  var msgsHtml = c.msgs.map(function (m) {
+    if (m.sender === "system") {
+      return '<div class="msg msg-s">' + escHtml(m.text) + '</div>';
+    }
+    if (m.sender === "client") {
+      return '<div class="msg msg-u"><div style="white-space:pre-line">' + escHtml(m.text) + '</div>' +
+        '<div class="msg-meta">أنت' + (m.createdAt ? ' • ' + fmtDt(m.createdAt) : '') + '</div></div>';
+    }
+    var cls = m.sender === "agent" ? "msg-a" : "msg-b";
+    var who = escHtml(m.senderName || (m.sender === "agent" ? "خدمة العملاء" : "إيزي بوت المساعد الذكي لشركة إيزي بنك للاستثمار"));
+    return '<div style="display:flex;align-items:flex-end;gap:8px;align-self:flex-end;max-width:92%">' +
+      '<div class="msg ' + cls + '" style="max-width:100%"><div style="white-space:pre-line">' + escHtml(m.text) + '</div>' +
+      '<div class="msg-meta">' + who + (m.createdAt ? ' • ' + fmtDt(m.createdAt) : '') + '</div></div>' + headIcon + '</div>';
+  }).join("");
+  var typingHtml = c.typing
+    ? '<div style="display:flex;align-items:center;gap:8px;align-self:flex-end">' +
+      '<div class="msg msg-b" style="padding:10px 14px"><div class="typing-dots"><span></span><span></span><span></span></div></div>' +
+      headIcon + '</div>'
+    : '';
+  return msgsHtml + typingHtml;
+}
+
+function loadClientChat(silent) {
+  if (!S.user) return;
+  api("chatStartOrGet", { accountNumber: S.user.accountNumber }).then(function (r) {
+    if (!r || !r.chat) return;
+    var prevStatus = S.chat.status;
+    var prevAgent = S.chat.agentName;
+    var prevRating = S.chat.rating;
+    var prevCount = (S.chat.msgs || []).length;
+    var prevLast = prevCount ? (S.chat.msgs[prevCount - 1].text || "") : "";
+
+    var newMsgs = r.messages || [];
+    var newCount = newMsgs.length;
+    var newLast = newCount ? (newMsgs[newCount - 1].text || "") : "";
+
+    S.chat.chatId = r.chat.chatId;
+    S.chat.status = r.chat.status;
+    S.chat.agentName = r.chat.agentName || "";
+    S.chat.rating = r.chat.rating || "";
+    var pendingLocal = (S.chat.msgs || []).filter(function (m) { return m._pending; });
+    S.chat.msgs = newMsgs.concat(pendingLocal);
+
+    if (!S.chat.open) return;
+
+    var statusChanged = (prevStatus !== S.chat.status) || (prevAgent !== S.chat.agentName) || (prevRating !== S.chat.rating);
+    var msgsChanged = (prevCount !== newCount) || (prevLast !== newLast);
+    if (silent && prevCount > 0 && newCount > prevCount) {
+      var newest = newMsgs[newCount - 1];
+      if (newest && newest.sender !== "client") playChatTone("in");
+    }
+
+    if (silent && !statusChanged) {
+      if (!msgsChanged) return; // Nothing changed — never touch DOM or keyboard!
+      var scrollEl = document.getElementById("chatScroll");
+      if (scrollEl) {
+        scrollEl.innerHTML = buildClientChatMsgsHtml();
+        scrollChatBottom();
+        return; // Updated messages ONLY — #chatInp and keyboard stay untouched!
+      }
+    }
+
+    var inp = document.getElementById("chatInp");
+    var savedVal = inp ? inp.value : "";
+    var wasFocused = inp && document.activeElement === inp;
+    renderChatFull();
+    scrollChatBottom();
+    if (savedVal) {
+      var inp2 = document.getElementById("chatInp");
+      if (inp2) {
+        inp2.value = savedVal;
+        if (wasFocused) inp2.focus();
+      }
+    }
+  }).catch(function () {});
+}
+function openChatFull() {
+  S.chat.open = true;
+  document.getElementById("chatFull").classList.remove("hidden");
+  document.getElementById("chatFab").classList.add("hidden");
+  renderChatFull();
+  loadClientChat(true);
+  scrollChatBottom();
+}
+function closeChatFull() {
+  S.chat.open = false;
+  document.getElementById("chatFull").classList.add("hidden");
+  if (S.screen === "app") document.getElementById("chatFab").classList.remove("hidden");
+}
+function renderChat() { return ""; }
+function renderChatFull() {
+  var box = document.getElementById("chatFull");
+  if (!box || !S.chat.open) return;
+  var c = S.chat;
+  var stBadge = "";
+  if (c.status === "قيد الانتظار") stBadge = '<span class="badge st-p">⏳ قيد الانتظار</span>';
+  else if (c.status === "مفتوحة") stBadge = '<span class="badge st-s">● متصل بـ ' + escHtml(c.agentName || "موظف الدعم") + '</span>';
+  else if (c.status === "بانتظار التقييم") stBadge = '<span class="badge st-p">⭐ بانتظار التقييم</span>';
+  else if (c.status === "مغلقة") stBadge = '<span class="badge st-f">مغلقة</span>';
+  else stBadge = '<span class="badge st-s">🤖 إيزي بوت</span>';
+
+  var headIcon = '<span class="bot-ava"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></span>';
+
+  var msgsHtml = c.msgs.map(function (m) {
+    if (m.sender === "system") {
+      return '<div class="msg msg-s">' + escHtml(m.text) + '</div>';
+    }
+    if (m.sender === "client") {
+      return '<div class="msg msg-u"><div style="white-space:pre-line">' + escHtml(m.text) + '</div>' +
+        '<div class="msg-meta">أنت' + (m.createdAt ? ' • ' + fmtDt(m.createdAt) : '') + '</div></div>';
+    }
+    var cls = m.sender === "agent" ? "msg-a" : "msg-b";
+    var who = escHtml(m.senderName || (m.sender === "agent" ? "خدمة العملاء" : "إيزي بوت المساعد الذكي لشركة إيزي بنك للاستثمار"));
+    return '<div style="display:flex;align-items:flex-end;gap:8px;align-self:flex-end;max-width:92%">' +
+      '<div class="msg ' + cls + '" style="max-width:100%"><div style="white-space:pre-line">' + escHtml(m.text) + '</div>' +
+      '<div class="msg-meta">' + who + (m.createdAt ? ' • ' + fmtDt(m.createdAt) : '') + '</div></div>' + headIcon + '</div>';
+  }).join("");
+
+  var typingHtml = c.typing
+    ? '<div style="display:flex;align-items:center;gap:8px;align-self:flex-end">' +
+      '<div class="msg msg-b" style="padding:10px 14px"><div class="typing-dots"><span></span><span></span><span></span></div></div>' +
+      headIcon + '</div>'
+    : '';
+
+  var foot = "";
+  if (c.status === "بانتظار التقييم") {
+    foot = '<div style="text-align:center;font-size:0.92rem;font-weight:800">كيف كانت تجربتك مع خدمة العملاء؟</div>' +
+      '<div class="grid2"><button type="button" onclick="rateChat(\'جيد\')" class="btn btn-g">👍 جيد</button><button type="button" onclick="rateChat(\'غير جيد\')" class="btn btn-r">👎 غير جيد</button></div>';
+  } else if (c.status === "مغلقة") {
+    foot = '<button type="button" onclick="resetNewChat()" class="btn btn-g">💬 بدء محادثة جديدة</button>';
+  } else {
+    foot = (c.status === "bot"
+        ? '<button type="button" onclick="requestAgent()" class="btn btn-d btn-sm" style="width:100%">👨‍💼 التحدث مع موظف خدمة العملاء</button>'
+        : '<button type="button" onclick="endChatByClient()" class="btn btn-r btn-sm" style="width:100%">إنهاء المحادثة</button>') +
+      '<form onsubmit="sendChatMsg(event)" style="display:flex;align-items:center;gap:8px">' +
+      '<input id="chatInp" class="inp" style="flex:1;border-radius:999px" placeholder="اكتب رسالتك هنا..." required autocomplete="off" />' +
+      '<button type="submit" class="btn btn-g btn-sm" style="width:46px;height:46px;border-radius:50%;padding:0;font-size:1.1rem">➤</button></form>';
+  }
+
+  box.innerHTML =
+    '<div class="cf-hdr">' +
+    '  <div style="display:flex;align-items:center;gap:10px"><button type="button" onclick="closeChatFull()" style="border:none;background:transparent;font-size:1.2rem;font-weight:900;cursor:pointer;color:inherit">› رجوع</button>' + stBadge + '</div>' +
+    '  <div style="display:flex;align-items:center;gap:10px">' +
+    '    <button type="button" onclick="clearClientChat()" style="border:none;background:transparent;font-size:1.15rem;cursor:pointer;color:#be123c" title="حذف الشات">🗑️</button>' +
+    '    <button type="button" onclick="closeChatFull()" style="border:none;background:transparent;font-size:1.3rem;cursor:pointer;color:inherit" title="إغلاق">✕</button>' +
+    '  </div>' +
+    '</div>' +
+    '<div id="chatScroll" class="cf-body">' + msgsHtml + typingHtml + '</div>' +
+    '<div class="cf-foot">' + foot + '</div>';
+}
+function sendQuickChat(txt) {
+  var inp = document.getElementById("chatInp");
+  if (inp) { inp.value = txt; sendChatMsg({ preventDefault: function () {} }); }
+}
+function sendChatMsg(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  var inp = document.getElementById("chatInp");
+  var text = inp ? inp.value.trim() : "";
+  if (!text) return;
+  inp.value = "";
+  var c = S.chat;
+  if (c.status === "bot") {
+    if (c.typing) return;
+    c.msgs.push({ sender: "client", senderName: S.user.fullName, text: text, createdAt: new Date().toISOString() });
+    var ans = botAnswer(text);
+    c.typing = true;
+    render(); scrollChatBottom();
+    setTimeout(function () {
+      c.typing = false;
+      if (ans === "__AGENT__") {
+        render(); scrollChatBottom();
+        requestAgent();
+        return;
+      }
+      c.msgs.push({ sender: "bot", senderName: "إيزي بوت المساعد الذكي لشركة إيزي بنك للاستثمار", text: ans, createdAt: new Date().toISOString() });
+      playChatTone("in");
+      render(); scrollChatBottom();
+    }, 900);
+    return;
+  }
+  // Optimistic instant display — update messages ONLY so keyboard never closes!
+  playChatTone("out");
+  var tmpId = "TMP_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+  c.msgs.push({ msgId: tmpId, _pending: true, sender: "client", senderName: S.user.fullName, text: text, createdAt: new Date().toISOString() });
+  var scNow = document.getElementById("chatScroll");
+  if (scNow) {
+    scNow.innerHTML = buildClientChatMsgsHtml();
+    scrollChatBottom();
+  } else {
+    renderChatFull(); scrollChatBottom();
+  }
+  api("chatSend", {
+    accountNumber: S.user.accountNumber,
+    clientName: S.user.fullName,
+    chatId: c.chatId,
+    text: text
+  }).then(function (r) {
+    var prevSt = c.status;
+    if (r.chat) { c.chatId = r.chat.chatId; c.status = r.chat.status; }
+    if (r.messages) {
+      // Keep any OTHER messages still in-flight so fast back-to-back typing never loses them
+      var stillPending = c.msgs.filter(function (m) { return m._pending && m.msgId !== tmpId; });
+      c.msgs = r.messages.concat(stillPending);
+    }
+    var sc = document.getElementById("chatScroll");
+    if (sc && prevSt === c.status) {
+      sc.innerHTML = buildClientChatMsgsHtml();
+      scrollChatBottom();
+    } else if (S.chat.open) {
+      var ci = document.getElementById("chatInp");
+      var sv = ci ? ci.value : "";
+      var wf = ci && document.activeElement === ci;
+      renderChatFull(); scrollChatBottom();
+      if (sv) { var ci2 = document.getElementById("chatInp"); if (ci2) { ci2.value = sv; if (wf) ci2.focus(); } }
+    }
+  }).catch(function (err) { toast(err.message, true); });
+}
+function isWithinWorkHours() {
+  try {
+    var parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Africa/Cairo", hour: "2-digit", hour12: false
+    }).formatToParts(new Date());
+    var hh = 0;
+    for (var i = 0; i < parts.length; i++) if (parts[i].type === "hour") hh = parseInt(parts[i].value, 10);
+    if (hh === 24) hh = 0;
+    return hh >= 9;
+  } catch (e) { return true; }
+}
+function requestAgent() {
+  if (!isWithinWorkHours()) {
+    S.chat.msgs.push({
+      sender: "bot",
+      senderName: "إيزي بوت المساعد الذكي لشركة إيزي بنك للاستثمار",
+      text: "نأسف، المواعيد الرسمية يومياً من الساعة 9 صباحاً وحتى 12 منتصف الليل.",
+      createdAt: new Date().toISOString()
+    });
+    render(); scrollChatBottom();
+    return;
+  }
+  toast("جاري تحويلك لخدمة العملاء...");
+  api("chatRequestAgent", {
+    accountNumber: S.user.accountNumber,
+    clientName: S.user.fullName,
+    chatId: S.chat.chatId
+  }).then(function (r) {
+    S.chat.chatId = r.chat.chatId;
+    S.chat.status = r.chat.status;
+    S.chat.agentName = r.chat.agentName || "";
+    S.chat.msgs = r.messages || [];
+    toast("تم تحويلك لقائمة الانتظار، سيرد عليك أحد موظفينا قريباً");
+    render(); scrollChatBottom();
+  }).catch(function (err) { toast(err.message, true); });
+}
+function endChatByClient() {
+  openModal('<div class="col" style="text-align:center"><h3>إنهاء المحادثة</h3><p class="muted-txt" style="font-size:0.9rem">هل تريد إنهاء المحادثة مع خدمة العملاء الآن؟</p><div class="grid2"><button type="button" onclick="closeModal()" class="btn btn-l">إلغاء</button><button type="button" onclick="doEndChatByClient()" class="btn btn-r">إنهاء</button></div></div>');
+}
+function doEndChatByClient() {
+  closeModal();
+  api("chatEndByClient", {
+    accountNumber: S.user.accountNumber,
+    chatId: S.chat.chatId
+  }).then(function (r) {
+    S.chat.status = "مغلقة";
+    if (r.messages) S.chat.msgs = r.messages;
+    toast("تم إنهاء المحادثة");
+    render(); scrollChatBottom();
+  }).catch(function (err) { toast(err.message, true); });
+}
+function rateChat(rating) {
+  api("chatRate", {
+    accountNumber: S.user.accountNumber,
+    chatId: S.chat.chatId,
+    rating: rating
+  }).then(function (r) {
+    S.chat.status = "مغلقة";
+    S.chat.rating = rating;
+    if (r.messages) S.chat.msgs = r.messages;
+    render(); scrollChatBottom();
+  }).catch(function (err) { toast(err.message, true); });
+}
+function doClearClientChat() {
+  closeModal();
+  if (S.chat.chatId && (S.chat.status === "قيد الانتظار" || S.chat.status === "مفتوحة")) {
+    api("chatEndByClient", { accountNumber: S.user.accountNumber, chatId: S.chat.chatId }).catch(function () {});
+  }
+  S.chat = {
+    chatId: "",
+    status: "bot",
+    agentName: "",
+    rating: "",
+    typing: false,
+    open: true,
+    verify: null,
+    msgs: [
+      { sender: "bot", senderName: "إيزي بوت المساعد الذكي لشركة إيزي بنك للاستثمار", text: "أهلاً بك في خدمة عملاء إيزي بنك للاستثمار 👋\nتقدر تسألني عن أي حاجة في التطبيق أو تطلب التحويل لموظف خدمة العملاء." }
+    ]
+  };
+  toast("تم مسح المحادثة ✓");
+  renderChatFull();
+  scrollChatBottom();
+}
+function clearClientChat() {
+  openModal('<div class="col" style="text-align:center"><h3>حذف المحادثة</h3><p class="muted-txt" style="font-size:0.9rem">هل تريد مسح جميع الرسائل وبدء محادثة جديدة؟</p><div class="grid2"><button type="button" onclick="closeModal()" class="btn btn-l">إلغاء</button><button type="button" onclick="doClearClientChat()" class="btn btn-r">🗑️ حذف</button></div></div>');
+}
+
+function resetNewChat() {
+  S.chat = {
+    chatId: "",
+    status: "bot",
+    agentName: "",
+    rating: "",
+    typing: false,
+    open: true,
+    msgs: [
+      { sender: "bot", senderName: "إيزي بوت المساعد الذكي لشركة إيزي بنك للاستثمار", text: "أهلاً بك من جديد في خدمة عملاء إيزي بنك للاستثمار 👋\nكيف نقدر نساعدك اليوم؟" }
+    ]
+  };
+  render(); scrollChatBottom();
+}
+
+function goTab(t) { S.tab = t; render(); }
+function render() {
+  try {
+    var m = document.getElementById("main"), n = document.getElementById("nav"), fab = document.getElementById("chatFab");
+    if (S.screen === "login") { m.innerHTML = renderLogin(); n.classList.add("hidden"); if (fab) fab.classList.add("hidden"); }
+    else if (S.screen === "reg1") { m.innerHTML = renderReg1(); n.classList.add("hidden"); if (fab) fab.classList.add("hidden"); }
+    else if (S.screen === "reg2") { m.innerHTML = renderReg2(); n.classList.add("hidden"); if (fab) fab.classList.add("hidden"); }
+    else if (S.screen === "forgot1") { m.innerHTML = renderForgot1(); n.classList.add("hidden"); if (fab) fab.classList.add("hidden"); }
+    else if (S.screen === "forgot2") { m.innerHTML = renderForgot2(); n.classList.add("hidden"); if (fab) fab.classList.add("hidden"); updateForgotResendBtn(); }
+    else if (S.screen === "forgot3") { m.innerHTML = renderForgot3(); n.classList.add("hidden"); if (fab) fab.classList.add("hidden"); }
+    else {
+      n.classList.remove("hidden");
+      if (fab) fab.classList.toggle("hidden", !!S.chat.open);
+      if (S.tab === "deposit") m.innerHTML = renderDeposit();
+      else if (S.tab === "invest") m.innerHTML = renderInvest();
+      else if (S.tab === "transactions") m.innerHTML = renderTxs();
+      else m.innerHTML = renderAcc();
+      var btns = n.querySelectorAll("button"), ts = ["deposit", "invest", "transactions", "account"];
+      for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("on", ts[i] === S.tab);
+    }
+    if (S.chat.open) renderChatFull();
+  } catch (err) {
+    document.getElementById("main").innerHTML = '<div style="padding:20px;color:#be123c">خطأ: ' + err.message + '</div>';
+  }
+}
+render();
+
+var _lastYieldSyncDay = "";
+setInterval(function () {
+  if (S.screen !== "app" || !S.user) return;
+  try {
+    var parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Africa/Cairo",
+      year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", hour12: false
+    }).formatToParts(new Date());
+    var mp = {};
+    for (var i = 0; i < parts.length; i++) mp[parts[i].type] = parts[i].value;
+    var today = mp.year + "-" + mp.month + "-" + mp.day;
+    var hh = parseInt(mp.hour, 10);
+    if (hh >= 10 && _lastYieldSyncDay !== today) {
+      _lastYieldSyncDay = today;
+      api("getUserData", { accountNumber: S.user.accountNumber }).then(function (r) {
+        if (r && r.user) S.user = r.user;
+        if (r && r.settings) S.settings = r.settings;
+        if (r && r.transactions) S.txs = r.transactions;
+        if (r && r.investLogs) S.logs = r.investLogs;
+        render();
+      }).catch(function () { _lastYieldSyncDay = ""; });
+    }
+  } catch (e) {}
+}, 10000);
+
+setInterval(function () {
+  if (S.screen !== "app" || !S.user || !S.chat.open) return;
+  if (S.chat.status === "قيد الانتظار" || S.chat.status === "مفتوحة" || S.chat.status === "بانتظار التقييم") {
+    loadClientChat(true);
+  }
+}, 5000);
+
+(function () {
+  var fab = document.getElementById("chatFab");
+  if (!fab) return;
+  var dragging = false, moved = false, sx = 0, sy = 0, ox = 0, oy = 0;
+  function getXY(e) {
+    if (e.touches && e.touches[0]) return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    return { x: e.clientX, y: e.clientY };
+  }
+  function down(e) {
+    var pt = getXY(e), r = fab.getBoundingClientRect();
+    dragging = true; moved = false;
+    sx = pt.x; sy = pt.y; ox = r.left; oy = r.top;
+  }
+  function move(e) {
+    if (!dragging) return;
+    var pt = getXY(e);
+    var dx = pt.x - sx, dy = pt.y - sy;
+    if (Math.abs(dx) > 6 || Math.abs(dy) > 6) moved = true;
+    var nx = Math.max(4, Math.min(window.innerWidth - 60, ox + dx));
+    var ny = Math.max(60, Math.min(window.innerHeight - 80, oy + dy));
+    fab.style.left = nx + "px";
+    fab.style.top = ny + "px";
+    if (e.cancelable) e.preventDefault();
+  }
+  function up() {
+    if (!dragging) return;
+    dragging = false;
+    if (!moved) openChatFull();
+  }
+  fab.addEventListener("mousedown", down);
+  window.addEventListener("mousemove", move);
+  window.addEventListener("mouseup", up);
+  fab.addEventListener("touchstart", down, { passive: true });
+  window.addEventListener("touchmove", move, { passive: false });
+  window.addEventListener("touchend", up);
+})();
+</script>
+</body>
+</html>
