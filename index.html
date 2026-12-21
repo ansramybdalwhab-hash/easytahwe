@@ -281,7 +281,16 @@
       padding: 14px 8px; cursor: pointer; color: var(--text); font-weight: 800; font-size: 0.88rem;
       transition: transform 0.14s, border-color 0.15s;
     }
+    .svc-btn { position: relative; }
     .svc-btn:active { transform: scale(0.96); }
+    .svc-badge {
+      position: absolute; top: 6px; left: 6px;
+      min-width: 21px; height: 21px; padding: 0 6px;
+      border-radius: 999px; background: #dc2626; color: #ffffff;
+      font-size: 0.72rem; font-weight: 900; line-height: 1;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 2px solid var(--surface); box-shadow: 0 2px 6px rgba(220,38,38,0.45);
+    }
     .svc-ico {
       width: 44px; height: 44px; border-radius: 14px;
       display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
@@ -1256,9 +1265,10 @@ function renderDeposit() {
     '      <div class="svc-ico" style="background:#fef3c7;color:#b45309">💸</div>' +
     '      <span>سحب</span>' +
     '    </button>' +
-    '    <button type="button" onclick="S.tab=\'transactions\';render()" class="svc-btn">' +
-    '      <div class="svc-ico" style="background:#e0f2fe;color:#0369a1">🧾</div>' +
-    '      <span>العمليات</span>' +
+    '    <button type="button" onclick="openNewsListModal()" class="svc-btn">' +
+    (function(){ var u = unreadNewsCount(); return u > 0 ? '<span class="svc-badge">' + (u > 99 ? '99+' : u) + '</span>' : ''; })() +
+    '      <div class="svc-ico" style="background:#e0f2fe;color:#0369a1">📰</div>' +
+    '      <span>صندوق الأخبار</span>' +
     '    </button>' +
     '  </div>' +
     '</div>' +
@@ -1533,7 +1543,7 @@ function loadNews(silent) {
   if (!silent) loading(true);
   api("getNews", {}).then(function (r) {
     S.news = (r && r.news) ? r.news : [];
-    if (S.screen === "app" && S.tab === "invest") render();
+    if (S.screen === "app" && (S.tab === "invest" || S.tab === "deposit")) render();
     if (S.pendingNewsId) {
       var pid = S.pendingNewsId;
       S.pendingNewsId = "";
@@ -1584,7 +1594,7 @@ function openNewsPost(newsId) {
     '  <div class="grid2"><button type="button" onclick="openNewsListModal()" class="btn btn-l">كل الأخبار</button><button type="button" onclick="closeModal()" class="btn btn-g">إغلاق</button></div>' +
     '</div>'
   );
-  if (S.screen === "app" && S.tab === "invest") render();
+  if (S.screen === "app" && (S.tab === "invest" || S.tab === "deposit")) render();
 }
 function renderNewsBox() {
   var list = (S.news || []).slice(0, 5);
