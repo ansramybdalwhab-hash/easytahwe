@@ -481,7 +481,50 @@
       0%, 100% { transform: scale(1); }
       50% { transform: scale(1.06); }
     }
-  </style>
+  
+    #ebPushBanner {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      max-width: 440px;
+      margin: 0 auto;
+      z-index: 9999;
+      background: rgba(5, 32, 24, 0.96);
+      backdrop-filter: blur(12px);
+      color: #fff;
+      border: 1.5px solid #c69c46;
+      border-radius: 16px;
+      padding: 12px 14px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      cursor: pointer;
+      transform: translateY(-140%);
+      opacity: 0;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+    #ebPushBanner.show { transform: translateY(0); opacity: 1; }
+    .eb-pb-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #c69c46, #f1d991);
+      color: #042118;
+      font-weight: 900;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .eb-pb-body { flex: 1; min-width: 0; text-align: right; }
+    .eb-pb-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: #f3df9e; font-weight: 700; margin-bottom: 2px; }
+    .eb-pb-title { font-size: 0.9rem; font-weight: 800; color: #fff; line-height: 1.3; }
+    .eb-pb-text { font-size: 0.8rem; color: #d1e7de; margin-top: 2px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+</style>
 </head>
 <body>
 
@@ -804,7 +847,7 @@ function doBioLogin() {
       if (r.settings) S.settings = r.settings;
       S.txs = r.transactions || [];
       S.logs = r.investLogs || [];
-      S.balVis = false; S.screen = "app"; S.tab = "deposit"; render(); loadNews(true);
+      verifyDeviceAndLog("كلمة المرور", function(){ verifyDeviceAndLog("بصمة / دخول سريع", function(){ S.balVis = false; S.screen = "app"; S.tab = "deposit"; render(); loadNews(true); }); });
     }).catch(function (err) {
       toast("بيانات الدخول اتغيرت أو فشل الاتصال: " + err.message, true);
     }).finally(function () { showLoginWave(false); });
@@ -1645,9 +1688,127 @@ function unreadNewsCount() {
   }
   return c;
 }
+
+var _ebLastPush = null;
+var _ebPushTimer = null;
+function getSeenNotifs() {
+  try { return JSON.parse(localStorage.getItem("eb_seen_notifs") || "{}"); } catch (e) { return {}; }
+}
+function markNotifSeen(id) {
+  try {
+    var m = getSeenNotifs();
+    m[String(id)] = 1;
+    localStorage.setItem("eb_seen_notifs", JSON.stringify(m));
+  } catch (e) {}
+}
+function askPushPerm() {
+  if (!("Notification" in window)) return;
+  if (Notification.permission === "default") {
+    try { Notification.requestPermission(); } catch (e) {}
+  }
+}
+function showTopPushBanner(n) {
+  _ebLastPush = n;
+  var el = document.getElementById("ebPushBanner");
+  var t = document.getElementById("ebPbTitle");
+  var b = document.getElementById("ebPbText");
+  if (!el || !t || !b) return;
+  t.textContent = n.title || "إشعار جديد";
+  b.textContent = n.body || "";
+  el.classList.add("show");
+  try { if (navigator.vibrate) navigator.vibrate([120, 60, 120]); } catch (e) {}
+  try {
+    if ("Notification" in window && Notification.permission === "granted") {
+      var sn = new Notification("إيزي بنك للاستثمار — " + (n.title || ""), { body: n.body || "" });
+      sn.onclick = function () { window.focus(); onPushBannerClick(); sn.close(); };
+    }
+  } catch (e) {}
+  clearTimeout(_ebPushTimer);
+  _ebPushTimer = setTimeout(function () { el.classList.remove("show"); }, 7000);
+}
+function onPushBannerClick() {
+  var el = document.getElementById("ebPushBanner");
+  if (el) el.classList.remove("show");
+  if (!_ebLastPush) return;
+  var n = _ebLastPush;
+  markNotifSeen(n.notifId);
+  if (typeof openModal === "function") {
+    openModal(
+      '<div class="col">' +
+      '  <div class="row"><b>🔔 ' + escHtml(n.title || "إشعار") + '</b><span class="badge st-s">إيزي بنك</span></div>' +
+      '  <div class="soft" style="line-height:1.7;white-space:pre-wrap">' + escHtml(n.body || "") + '</div>' +
+      '  <button type="button" onclick="closeModal()" class="btn btn-g btn-full">حسناً</button>' +
+      '</div>'
+    );
+  }
+}
+
+function getEbDeviceId() {
+  try {
+    var id = localStorage.getItem("eb_device_id");
+    if (!id) {
+      id = "DV-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+      localStorage.setItem("eb_device_id", id);
+    }
+    return id;
+  } catch (e) {
+    return "DV-TEMP-" + Date.now().toString(36);
+  }
+}
+function getEbDeviceInfo() {
+  var ua = navigator.userAgent || "";
+  var os = /Android/i.test(ua) ? "Android" : (/iPhone|iPad|iPod/i.test(ua) ? "iPhone/iPad" : (/Windows/i.test(ua) ? "Windows" : (/Mac/i.test(ua) ? "Mac" : "Device")));
+  var br = /Edg/i.test(ua) ? "Edge" : (/Chrome/i.test(ua) ? "Chrome" : (/Safari/i.test(ua) ? "Safari" : (/Firefox/i.test(ua) ? "Firefox" : "Browser")));
+  return os + " • " + br;
+}
+function verifyDeviceAndLog(method, onOk) {
+  if (!S || !S.user || !S.user.accountNumber) { onOk(); return; }
+  var devId = getEbDeviceId();
+  var devInfo = getEbDeviceInfo();
+  api("verifyDeviceLogin", {
+    accountNumber: S.user.accountNumber,
+    fullName: S.user.fullName || "",
+    deviceId: devId,
+    deviceInfo: devInfo,
+    method: method
+  }).then(function (r) {
+    if (r && r.blocked) {
+      S.user = null; S.screen = "login"; render();
+      var msg = r.error || "هذا الحساب مربوط بهاتف آخر. لو غيّرت تليفونك تواصل مع إدارة إيزي بنك لفك الربط.";
+      if (typeof openModal === "function") {
+        openModal('<div class="col" style="text-align:center"><div style="font-size:2.4rem">🔒</div><b style="color:#dc2626;font-size:1.05rem">جهاز غير مصرح به</b><div class="soft" style="line-height:1.7">' + escHtml(msg) + '</div><button type="button" onclick="closeModal()" class="btn btn-g btn-full">حسناً</button></div>');
+      } else {
+        toast(msg, true);
+      }
+      return;
+    }
+    onOk();
+  }).catch(function () {
+    // Allow fallback if backend endpoint isn't deployed yet so app never locks users out accidentally
+    onOk();
+  });
+}
+
+function pollClientNotifs() {
+  if (!S || !S.user || !S.user.accountNumber) return;
+  api("getNotifications", { accountNumber: S.user.accountNumber }).then(function (r) {
+    var list = (r && r.notifs) ? r.notifs : [];
+    var seen = getSeenNotifs();
+    for (var i = 0; i < list.length; i++) {
+      var n = list[i];
+      if (!seen[String(n.notifId)]) {
+        markNotifSeen(n.notifId);
+        showTopPushBanner(n);
+        break;
+      }
+    }
+  }).catch(function () {});
+}
+setInterval(pollClientNotifs, 15000);
+
 function loadNews(silent) {
   if (!silent) loading(true);
-  api("getNews", {}).then(function (r) {
+  askPushPerm(); setTimeout(pollClientNotifs, 1200); api("getNews", {}).then(function (r) {
     S.news = (r && r.news) ? r.news : [];
     if (S.screen === "app" && (S.tab === "invest" || S.tab === "deposit")) render();
     if (S.pendingNewsId) {
@@ -3067,5 +3228,6 @@ function renderTxWiz() {
 }
 </script>
 
+<div id="ebPushBanner" onclick="onPushBannerClick()"><div class="eb-pb-ico">EB</div><div class="eb-pb-body"><div class="eb-pb-top"><span>إيزي بنك للاستثمار</span><span>الآن</span></div><div id="ebPbTitle" class="eb-pb-title"></div><div id="ebPbText" class="eb-pb-text"></div></div></div>
 </body>
 </html>
