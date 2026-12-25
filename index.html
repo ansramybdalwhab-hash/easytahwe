@@ -847,7 +847,7 @@ function doBioLogin() {
       if (r.settings) S.settings = r.settings;
       S.txs = r.transactions || [];
       S.logs = r.investLogs || [];
-      verifyDeviceAndLog("كلمة المرور", function(){ verifyDeviceAndLog("بصمة / دخول سريع", function(){ S.balVis = false; S.screen = "app"; S.tab = "deposit"; render(); loadNews(true); }); });
+      verifyDeviceAndLog("بصمة / دخول سريع", function(){ S.balVis = false; S.screen = "app"; S.tab = "deposit"; render(); loadNews(true); });
     }).catch(function (err) {
       toast("بيانات الدخول اتغيرت أو فشل الاتصال: " + err.message, true);
     }).finally(function () { showLoginWave(false); });
@@ -1009,7 +1009,7 @@ function doLogin(e) {
     if (r.settings) S.settings = r.settings;
     S.txs = r.transactions || [];
     S.logs = r.investLogs || [];
-    S.balVis = false; S.screen = "app"; S.tab = "deposit"; render(); loadNews(true);
+    verifyDeviceAndLog("كلمة المرور", function(){ S.balVis = false; S.screen = "app"; S.tab = "deposit"; render(); loadNews(true); });
   }).catch(function (err) { toast(err.message, true); }).finally(function () { showLoginWave(false); });
 }
 
