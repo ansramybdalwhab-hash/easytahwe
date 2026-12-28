@@ -759,22 +759,356 @@ function readImg(file, cb) {
   r.readAsDataURL(file);
 }
 
-function api(action, payload) {
-  var body = { action: action };
-  if (payload) {
-    for (var k in payload) body[k] = payload[k];
-  }
-  return fetch(APPS_SCRIPT_URL, {
-    method: "POST",
-    headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify(body)
-  })
-  .then(function (res) { return res.json(); })
-  .then(function (d) {
-    if (!d || !d.ok) throw new Error((d && d.error) ? d.error : "حدث خطأ في الاتصال بالخادم");
-    return d;
+var SB_URL = "https://eszbckwtcimyfvpbfzeu.supabase.co";
+var SB_KEY = "sb_publishable_pehUPVidGxrwu1avf_tdfg_O6kjbzrj";
+var SB_BUCKET = "easybank-files";
+
+function sbHeaders(extra) {
+  var h = { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Content-Type": "application/json" };
+  if (extra) for (var k in extra) h[k] = extra[k];
+  return h;
+}
+function sbGet(path) {
+  return fetch(SB_URL + "/rest/v1/" + path, { method: "GET", headers: sbHeaders() })
+    .then(function (r) { if (!r.ok) return r.text().then(function (t) { throw new Error(t || "DB Error"); }); return r.json(); });
+}
+function sbPost(table, body, prefer) {
+  return fetch(SB_URL + "/rest/v1/" + table, { method: "POST", headers: sbHeaders({ "Prefer": prefer || "return=representation" }), body: JSON.stringify(body) })
+    .then(function (r) { if (!r.ok) return r.text().then(function (t) { throw new Error(t || "DB Error"); }); return r.json(); });
+}
+function sbPatch(path, body) {
+  return fetch(SB_URL + "/rest/v1/" + path, { method: "PATCH", headers: sbHeaders({ "Prefer": "return=representation" }), body: JSON.stringify(body) })
+    .then(function (r) { if (!r.ok) return r.text().then(function (t) { throw new Error(t || "DB Error"); }); return r.json(); });
+}
+function sbUploadB64(b64, filename) {
+  if (!b64) return Promise.resolve("");
+  try {
+    var clean = String(b64), mime = "image/jpeg", idx = clean.indexOf("base64,");
+    if (idx !== -1) { var m = clean.substring(0, idx).match(/data:([^;]+);/); if (m) mime = m[1]; clean = clean.substring(idx + 7); }
+    var bin = atob(clean), arr = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    var blob = new Blob([arr], { type: mime });
+    var path = Date.now() + "_" + String(filename || "img.jpg").replace(/[^a-zA-Z0-9._-]/g, "");
+    return fetch(SB_URL + "/storage/v1/object/" + SB_BUCKET + "/" + path, {
+      method: "POST",
+      headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Content-Type": mime, "x-upsert": "true" },
+      body: blob
+    }).then(function (r) {
+      if (!r.ok) return "";
+      return SB_URL + "/storage/v1/object/public/" + SB_BUCKET + "/" + path;
+    }).catch(function () { return ""; });
+  } catch (e) { return Promise.resolve(""); }
+}
+function sbRnd6() { return String(Math.floor(100000 + Math.random() * 900000)); }
+function sbNow() { return new Date().toISOString(); }
+function sbCairo() {
+  try { return new Date().toLocaleString("ar-EG", { timeZone: "Africa/Cairo" }); }
+  catch (e) { return new Date().toISOString(); }
+}
+function mapUser(u) {
+  return {
+    accountNumber: String(u.account_number || ""),
+    fullName: String(u.full_name || ""),
+    nationalId: String(u.national_id || ""),
+    birthDate: String(u.birth_date || ""),
+    phone: String(u.phone || ""),
+    job: String(u.job || ""),
+    username: String(u.username || ""),
+    pin: String(u.pin || ""),
+    currentBalance: Number(u.current_balance) || 0,
+    fundBalance: Number(u.fund_balance) || 0,
+    idFrontUrl: String(u.id_front_url || ""),
+    idBackUrl: String(u.id_back_url || ""),
+    selfieUrl: String(u.selfie_url || ""),
+    telegramChatId: String(u.telegram_chat_id || ""),
+    createdAt: String(u.created_at || "")
+  };
+}
+function mapTx(t) {
+  return {
+    txId: String(t.tx_id || ""),
+    accountNumber: String(t.account_number || ""),
+    clientName: String(t.client_name || ""),
+    type: String(t.type || ""),
+    baseAmount: Number(t.base_amount) || 0,
+    fee: Number(t.fee) || 0,
+    netAmount: Number(t.net_amount) || 0,
+    method: String(t.method || ""),
+    senderPhone: String(t.sender_phone || ""),
+    receiptUrl: String(t.receipt_url || ""),
+    status: String(t.status || ""),
+    createdAt: String(t.created_at || "")
+  };
+}
+function mapInv(x) {
+  return { logId: String(x.log_id || ""), accountNumber: String(x.account_number || ""), actionType: String(x.action_type || ""), amount: Number(x.amount) || 0, createdAt: String(x.created_at || "") };
+}
+function mapSettings(row) {
+  row = row || {};
+  return {
+    annualYield: Number(row.annual_yield) || 18.20,
+    instapayNumber: String(row.instapay_number || ""),
+    walletNumber: String(row.wallet_number || ""),
+    depositFeePercent: (row.deposit_fee_percent === undefined || row.deposit_fee_percent === null) ? 1.5 : Number(row.deposit_fee_percent),
+    telegramBotToken: String(row.telegram_bot_token || "")
+  };
+}
+function mapChat(c) {
+  return { chatId: String(c.chat_id || ""), accountNumber: String(c.account_number || ""), clientName: String(c.client_name || ""), status: String(c.status || ""), agentName: String(c.agent_name || ""), rating: c.rating, updatedAt: String(c.updated_at || ""), createdAt: String(c.created_at || "") };
+}
+function mapMsg(m) {
+  return { msgId: String(m.msg_id || ""), chatId: String(m.chat_id || ""), sender: String(m.sender || ""), senderName: String(m.sender_name || ""), text: String(m.text || ""), createdAt: String(m.created_at || "") };
+}
+function sbGetSettings() {
+  return sbGet("eb_settings?id=eq.1&select=*").then(function (rows) { return mapSettings(rows[0]); });
+}
+function sbSendTG(chatId, text) {
+  if (!chatId) return Promise.resolve(false);
+  return sbGetSettings().then(function (st) {
+    if (!st.telegramBotToken) return false;
+    return fetch("https://api.telegram.org/bot" + st.telegramBotToken + "/sendMessage", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat_id: String(chatId), text: String(text) })
+    }).then(function (r) { return r.ok; }).catch(function () { return false; });
+  }).catch(function () { return false; });
+}
+function sbBuildUserPayload(u) {
+  var acc = encodeURIComponent(u.accountNumber);
+  return Promise.all([
+    sbGetSettings(),
+    sbGet("eb_transactions?account_number=eq." + acc + "&order=created_at.desc"),
+    sbGet("eb_invest_log?account_number=eq." + acc + "&order=created_at.desc")
+  ]).then(function (res) {
+    var st = res[0]; delete st.telegramBotToken;
+    return { ok: true, user: u, settings: st, transactions: res[1].map(mapTx), investLogs: res[2].map(mapInv) };
   });
 }
+function api(action, p) {
+  p = p || {};
+  if (action === "register") {
+    var un = String(p.username || "").trim(), nid = String(p.nationalId || "").trim();
+    if (!un || !p.pin) return Promise.reject(new Error("اسم المستخدم والرقم السري مطلوبان"));
+    return sbGet("eb_users?or=(username.ilike." + encodeURIComponent(un) + (nid ? ",national_id.eq." + encodeURIComponent(nid) : "") + ")&select=account_number").then(function (found) {
+      if (found.length > 0) throw new Error("اسم المستخدم أو الرقم القومي مسجل بالفعل");
+      var acc = String(p.accountNumber || "").trim() || ("404" + String(Math.floor(1000000000 + Math.random() * 9000000000)));
+      return Promise.all([
+        sbUploadB64(p.idFrontBase64, acc + "_front.jpg"),
+        sbUploadB64(p.idBackBase64, acc + "_back.jpg"),
+        sbUploadB64(p.selfieBase64, acc + "_selfie.jpg")
+      ]).then(function (urls) {
+        return sbPost("eb_users", {
+          account_number: acc, full_name: String(p.fullName || "").trim(), national_id: nid,
+          birth_date: String(p.birthDate || "").trim(), phone: String(p.phone || "").trim(),
+          job: String(p.job || "").trim(), username: un, pin: String(p.pin || "").trim(),
+          current_balance: 0, fund_balance: 0, id_front_url: urls[0], id_back_url: urls[1], selfie_url: urls[2]
+        }).then(function () { return { ok: true, accountNumber: acc }; });
+      });
+    });
+  }
+  if (action === "login") {
+    var u0 = String(p.username || "").trim(), p0 = String(p.pin || "").trim();
+    return sbGet("eb_users?username=ilike." + encodeURIComponent(u0) + "&pin=eq." + encodeURIComponent(p0) + "&select=*").then(function (rows) {
+      if (!rows.length) throw new Error("اسم المستخدم أو الرقم السري غير صحيح");
+      return sbBuildUserPayload(mapUser(rows[0]));
+    });
+  }
+  if (action === "getUserData") {
+    return sbGet("eb_users?account_number=eq." + encodeURIComponent(p.accountNumber || "") + "&select=*").then(function (rows) {
+      if (!rows.length) throw new Error("الحساب غير موجود");
+      return sbBuildUserPayload(mapUser(rows[0]));
+    });
+  }
+  if (action === "submitTransaction") {
+    return Promise.all([
+      sbGet("eb_users?account_number=eq." + encodeURIComponent(p.accountNumber || "") + "&select=*"),
+      sbGetSettings()
+    ]).then(function (res) {
+      if (!res[0].length) throw new Error("الحساب غير موجود");
+      var u = mapUser(res[0][0]), st = res[1], base = Number(p.baseAmount) || 0, type = String(p.type || "").trim();
+      if (base <= 0) throw new Error("المبلغ غير صحيح");
+      var fee = (type === "إيداع") ? Math.round(base * st.depositFeePercent / 100 * 100) / 100 : 0;
+      var net = (type === "إيداع") ? Math.round((base - fee) * 100) / 100 : base;
+      var txId = sbRnd6();
+      return sbUploadB64(p.receiptBase64, "rcpt_" + txId + ".jpg").then(function (rcptUrl) {
+        var row = { tx_id: txId, account_number: u.accountNumber, client_name: u.fullName, type: type, base_amount: base, fee: fee, net_amount: net, method: String(p.method || ""), sender_phone: String(p.senderPhone || ""), receipt_url: rcptUrl, status: "قيد التنفيذ" };
+        return sbPost("eb_transactions", row).then(function (ins) {
+          sbSendTG(u.telegramChatId, "تم تسجيل طلب " + type + " #" + txId + "\nالمبلغ: " + base + " ج.م\nالحالة: قيد التنفيذ\nالوقت: " + sbCairo());
+          return { ok: true, transaction: mapTx(ins[0] || row) };
+        });
+      });
+    });
+  }
+  if (action === "buyFund" || action === "sellFund") {
+    return sbGet("eb_users?account_number=eq." + encodeURIComponent(p.accountNumber || "") + "&select=*").then(function (rows) {
+      if (!rows.length) throw new Error("الحساب غير موجود");
+      var u = mapUser(rows[0]), amt = Number(p.amount) || 0, cur = u.currentBalance, fund = u.fundBalance;
+      if (amt <= 0) throw new Error("المبلغ غير صحيح");
+      if (action === "buyFund") { if (amt > cur) throw new Error("الرصيد الجاري غير كافٍ"); cur = Math.round((cur - amt) * 100) / 100; fund = Math.round((fund + amt) * 100) / 100; }
+      else { if (amt > fund) throw new Error("رصيد الصندوق غير كافٍ"); fund = Math.round((fund - amt) * 100) / 100; cur = Math.round((cur + amt) * 100) / 100; }
+      return sbPatch("eb_users?account_number=eq." + encodeURIComponent(u.accountNumber), { current_balance: cur, fund_balance: fund }).then(function (upd) {
+        return sbPost("eb_invest_log", { log_id: sbRnd6(), account_number: u.accountNumber, action_type: action === "buyFund" ? "شراء" : "بيع", amount: amt }).then(function () {
+          return sbBuildUserPayload(mapUser(upd[0]));
+        });
+      });
+    });
+  }
+  if (action === "changePin") {
+    return sbGet("eb_users?account_number=eq." + encodeURIComponent(p.accountNumber || "") + "&select=*").then(function (rows) {
+      if (!rows.length) throw new Error("الحساب غير موجود");
+      var u = mapUser(rows[0]);
+      if (u.pin !== String(p.oldPin || "").trim()) throw new Error("الرقم السري الحالي غير صحيح");
+      var np = String(p.newPin || "").trim();
+      if (!/^\d{4}$/.test(np)) throw new Error("الرقم السري الجديد 4 أرقام");
+      return sbPatch("eb_users?account_number=eq." + encodeURIComponent(u.accountNumber), { pin: np }).then(function () {
+        sbSendTG(u.telegramChatId, "تم تغيير الرقم السري لحسابك رقم " + u.accountNumber + "\nالوقت: " + sbCairo());
+        return { ok: true };
+      });
+    });
+  }
+  if (action === "saveTelegramId") {
+    var cid = String(p.telegramChatId || "").trim();
+    return sbPatch("eb_users?account_number=eq." + encodeURIComponent(p.accountNumber || ""), { telegram_chat_id: cid }).then(function () {
+      sbSendTG(cid, "تم ربط إشعارات إيزي بنك بحسابك رقم " + p.accountNumber + "\nالوقت: " + sbCairo());
+      return { ok: true };
+    });
+  }
+  if (action === "notifyBalance") {
+    return sbGet("eb_users?account_number=eq." + encodeURIComponent(p.accountNumber || "") + "&select=*").then(function (rows) {
+      if (rows.length) { var u = mapUser(rows[0]); sbSendTG(u.telegramChatId, "تم عرض رصيد حسابك رقم " + u.accountNumber + "\nالجاري: " + u.currentBalance + " ج.م\nالصندوق: " + u.fundBalance + " ج.م\nالوقت: " + sbCairo()); }
+      return { ok: true };
+    });
+  }
+  if (action === "verifyDeviceLogin") {
+    var acc = String(p.accountNumber || "").trim(), nm = String(p.fullName || "").trim(), devId = String(p.deviceId || "").trim(), devInfo = String(p.deviceInfo || "").trim(), method = String(p.method || "كلمة المرور");
+    return Promise.all([
+      sbGet("eb_device_locks?account_number=eq." + encodeURIComponent(acc)),
+      sbGet("eb_users?account_number=eq." + encodeURIComponent(acc))
+    ]).then(function (res) {
+      var lockRow = res[0][0], u = res[1][0] ? mapUser(res[1][0]) : null;
+      if (lockRow && lockRow.device_id && lockRow.device_id !== devId) {
+        return sbPost("eb_login_logs", { account_number: acc, full_name: nm, device_id: devId, device_info: devInfo, method: "محاولة مرفوضة" }).then(function () {
+          if (u) sbSendTG(u.telegramChatId, "محاولة دخول مرفوضة لحسابك " + acc + "\nالجهاز: " + devInfo + "\nالوقت: " + sbCairo());
+          return { ok: true, blocked: true, error: "هذا الحساب مربوط بجهاز آخر. تواصل مع الإدارة لفك الربط." };
+        });
+      }
+      var tasks = [sbPost("eb_login_logs", { account_number: acc, full_name: nm, device_id: devId, device_info: devInfo, method: method })];
+      if (!lockRow && devId) tasks.push(sbPost("eb_device_locks", { account_number: acc, full_name: nm, device_id: devId, device_info: devInfo }, "resolution=ignore-duplicates,return=minimal"));
+      return Promise.all(tasks).then(function () {
+        if (u) sbSendTG(u.telegramChatId, "تم تسجيل الدخول إلى حسابك " + acc + "\nالطريقة: " + method + "\nالوقت: " + sbCairo());
+        return { ok: true, blocked: false };
+      });
+    });
+  }
+  if (action === "forgotSendOtp") {
+    return sbGet("eb_users?national_id=eq." + encodeURIComponent(p.nationalId || "") + "&select=*").then(function (rows) {
+      if (!rows.length) throw new Error("البيانات غير مطابقة لأي حساب");
+      var u = mapUser(rows[0]);
+      if (p.fullName && u.fullName !== String(p.fullName).trim()) throw new Error("الاسم غير مطابق للرقم القومي");
+      if (!u.telegramChatId) throw new Error("الحساب غير مربوط بتيليجرام");
+      var code = sbRnd6(), t = Date.now();
+      return sbPost("eb_otp_codes", { account_number: u.accountNumber, code: code, expires_at: t + 300000, created_at: t, used: "no" }).then(function () {
+        sbSendTG(u.telegramChatId, "كود استعادة حسابك في إيزي بنك: " + code + "\nصالح لمدة 5 دقائق.");
+        return { ok: true, accountNumber: u.accountNumber };
+      });
+    });
+  }
+  if (action === "forgotVerifyOtp") {
+    return sbGet("eb_otp_codes?account_number=eq." + encodeURIComponent(p.accountNumber || "") + "&code=eq." + encodeURIComponent(p.code || "") + "&used=eq.no&order=id.desc&limit=1").then(function (rows) {
+      if (!rows.length) throw new Error("كود التأكيد غير صحيح");
+      if (Number(rows[0].expires_at) < Date.now()) throw new Error("انتهت صلاحية الكود");
+      return { ok: true };
+    });
+  }
+  if (action === "forgotResetCredentials") {
+    var nu = String(p.newUsername || "").trim(), np = String(p.newPin || "").trim();
+    if (!nu || !/^\d{4}$/.test(np)) throw new Error("بيانات غير صالحة");
+    return sbGet("eb_otp_codes?account_number=eq." + encodeURIComponent(p.accountNumber || "") + "&code=eq." + encodeURIComponent(p.code || "") + "&used=eq.no&order=id.desc&limit=1").then(function (rows) {
+      if (!rows.length || Number(rows[0].expires_at) < Date.now()) throw new Error("الكود غير صالح أو منتهي");
+      return Promise.all([
+        sbPatch("eb_users?account_number=eq." + encodeURIComponent(p.accountNumber), { username: nu, pin: np }),
+        sbPatch("eb_otp_codes?id=eq." + rows[0].id, { used: "yes" })
+      ]).then(function (res) {
+        if (res[0][0]) sbSendTG(res[0][0].telegram_chat_id, "تم تحديث بيانات دخول حسابك " + p.accountNumber);
+        return { ok: true };
+      });
+    });
+  }
+  if (action === "getNews") {
+    return sbGet("eb_news?order=created_at.desc").then(function (rows) {
+      return { ok: true, news: rows.map(function (x) { return { newsId: x.news_id, title: x.title, body: x.body, imageUrl: x.image_url, createdAt: x.created_at }; }) };
+    });
+  }
+  if (action === "getNotifications") {
+    var a1 = encodeURIComponent(p.accountNumber || "");
+    return sbGet("eb_notifications?or=(target_acc.eq.ALL,target_acc.eq." + a1 + ")&order=created_at.desc").then(function (rows) {
+      return { ok: true, notifs: rows.map(function (x) { return { notifId: x.notif_id, targetAcc: x.target_acc, title: x.title, body: x.body, createdAt: x.created_at }; }) };
+    });
+  }
+  if (action === "submitComplaint") {
+    var cid = "CMP" + sbRnd6();
+    return sbPost("eb_complaints", { complaint_id: cid, account_number: String(p.accountNumber || ""), client_name: String(p.clientName || ""), source: "عملية سحب", tx_id: String(p.txId || ""), reason: String(p.reason || ""), status: "جديدة" }).then(function () {
+      return { ok: true, complaintId: cid };
+    });
+  }
+  if (action === "chatStartOrGet") {
+    return sbGet("eb_chats?account_number=eq." + encodeURIComponent(p.accountNumber || "") + "&order=updated_at.desc&limit=1").then(function (rows) {
+      if (!rows.length) return { ok: true, chat: { chatId: "", accountNumber: p.accountNumber, status: "جديدة", agentName: "", rating: "" }, messages: [] };
+      var ch = mapChat(rows[0]);
+      return sbGet("eb_chat_messages?chat_id=eq." + encodeURIComponent(ch.chatId) + "&order=created_at.asc").then(function (ms) {
+        return { ok: true, chat: ch, messages: ms.map(mapMsg) };
+      });
+    });
+  }
+  if (action === "chatSend") {
+    var ensure = p.chatId
+      ? sbGet("eb_chats?chat_id=eq." + encodeURIComponent(p.chatId))
+      : Promise.resolve([]);
+    return ensure.then(function (rows) {
+      var ch = rows[0] && rows[0].status !== "مغلقة" ? mapChat(rows[0]) : null;
+      var mk = ch
+        ? sbPatch("eb_chats?chat_id=eq." + encodeURIComponent(ch.chatId), { updated_at: sbNow() }).then(function () { return ch; })
+        : sbPost("eb_chats", { chat_id: "C" + sbRnd6(), account_number: String(p.accountNumber || ""), client_name: String(p.clientName || ""), status: "بوت" }).then(function (r) { return mapChat(r[0]); });
+      return mk.then(function (c2) {
+        return sbPost("eb_chat_messages", { msg_id: "M" + sbRnd6(), chat_id: c2.chatId, sender: "client", sender_name: String(p.clientName || ""), text: String(p.text || "") }).then(function () {
+          return sbGet("eb_chat_messages?chat_id=eq." + encodeURIComponent(c2.chatId) + "&order=created_at.asc").then(function (ms) {
+            return { ok: true, chat: c2, messages: ms.map(mapMsg) };
+          });
+        });
+      });
+    });
+  }
+  if (action === "chatRequestAgent") {
+    var ensure2 = p.chatId ? sbGet("eb_chats?chat_id=eq." + encodeURIComponent(p.chatId)) : Promise.resolve([]);
+    return ensure2.then(function (rows) {
+      var mk = rows[0]
+        ? sbPatch("eb_chats?chat_id=eq." + encodeURIComponent(rows[0].chat_id), { status: "انتظار موظف", updated_at: sbNow() }).then(function (r) { return mapChat(r[0]); })
+        : sbPost("eb_chats", { chat_id: "C" + sbRnd6(), account_number: String(p.accountNumber || ""), client_name: String(p.clientName || ""), status: "انتظار موظف" }).then(function (r) { return mapChat(r[0]); });
+      return mk.then(function (c2) {
+        return sbPost("eb_chat_messages", { msg_id: "M" + sbRnd6(), chat_id: c2.chatId, sender: "system", sender_name: "النظام", text: "تم تحويل المحادثة لموظف الدعم، يرجى الانتظار..." }).then(function () {
+          return sbGet("eb_chat_messages?chat_id=eq." + encodeURIComponent(c2.chatId) + "&order=created_at.asc").then(function (ms) {
+            return { ok: true, chat: c2, messages: ms.map(mapMsg) };
+          });
+        });
+      });
+    });
+  }
+  if (action === "chatEndByClient") {
+    return sbPatch("eb_chats?chat_id=eq." + encodeURIComponent(p.chatId || ""), { status: "مغلقة", updated_at: sbNow() }).then(function () {
+      return sbGet("eb_chat_messages?chat_id=eq." + encodeURIComponent(p.chatId || "") + "&order=created_at.asc").then(function (ms) {
+        return { ok: true, messages: ms.map(mapMsg) };
+      });
+    });
+  }
+  if (action === "chatRate") {
+    return sbPatch("eb_chats?chat_id=eq." + encodeURIComponent(p.chatId || ""), { status: "مغلقة", rating: Number(p.rating) || 0, updated_at: sbNow() }).then(function () {
+      return sbGet("eb_chat_messages?chat_id=eq." + encodeURIComponent(p.chatId || "") + "&order=created_at.asc").then(function (ms) {
+        return { ok: true, messages: ms.map(mapMsg) };
+      });
+    });
+  }
+  return Promise.reject(new Error("أمر غير معروف"));
+}
+
 
 function stopCam() {
   if (_camStream) {
