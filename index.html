@@ -821,6 +821,8 @@ function mapUser(u) {
     idBackUrl: String(u.id_back_url || ""),
     selfieUrl: String(u.selfie_url || ""),
     telegramChatId: String(u.telegram_chat_id || ""),
+    statementSubscribed: !!u.statement_subscribed,
+    statementSubscribedAt: String(u.statement_subscribed_at || ""),
     createdAt: String(u.created_at || "")
   };
 }
@@ -970,6 +972,49 @@ function api(action, p) {
     return sbPatch("eb_users?account_number=eq." + encodeURIComponent(p.accountNumber || ""), { telegram_chat_id: cid }).then(function () {
       sbSendTG(cid, "تم ربط إشعارات إيزي بنك بحسابك رقم " + p.accountNumber + "\nالوقت: " + sbCairo());
       return { ok: true };
+    });
+  }
+  if (action === "toggleStatementSub") {
+    var sub = !!p.subscribed;
+    var accSub = String(p.accountNumber || "").trim();
+    return sbGet("eb_users?account_number=eq." + encodeURIComponent(accSub) + "&select=*").then(function (rows) {
+      if (!rows.length) throw new Error("الحساب غير موجود");
+      var u = mapUser(rows[0]);
+      if (sub && !u.telegramChatId) throw new Error("يجب ربط حساب تليجرام أولاً لتصلك كشوف الحساب الشهرية");
+      return sbPatch("eb_users?account_number=eq." + encodeURIComponent(accSub), {
+        statement_subscribed: sub,
+        statement_subscribed_at: sub ? sbNow() : null
+      }).then(function () {
+        if (u.telegramChatId) {
+          sbSendTG(u.telegramChatId, sub
+            ? "✅ تم اشتراكك في خدمة كشف الحساب الشهري (PDF) من إيزي بنك لحسابك رقم " + accSub + ".\nسيصلك كشف حسابك تلقائياً نهاية كل شهر."
+            : "تم إلغاء اشتراكك في خدمة كشف الحساب الشهري لحسابك رقم " + accSub + ".");
+        }
+        return { ok: true, subscribed: sub };
+      });
+    });
+  }
+  if (action === "getStatementData") {
+    var sAcc = String(p.accountNumber || "").trim();
+    var month = String(p.month || "").trim();
+    if (!/^\d{4}-\d{2}$/.test(month)) {
+      var nowD = new Date();
+      month = nowD.getFullYear() + "-" + String(nowD.getMonth() + 1).padStart(2, "0");
+    }
+    return Promise.all([
+      sbGet("eb_users?account_number=eq." + encodeURIComponent(sAcc) + "&select=*"),
+      sbGet("eb_transactions?account_number=eq." + encodeURIComponent(sAcc) + "&order=created_at.asc"),
+      sbGet("eb_invest_log?account_number=eq." + encodeURIComponent(sAcc) + "&order=created_at.asc")
+    ]).then(function (res) {
+      if (!res[0].length) throw new Error("الحساب غير موجود");
+      var u = mapUser(res[0][0]);
+      var allTx = res[1].map(mapTx);
+      var allInv = res[2].map(function (x) {
+        return { logId: String(x.log_id || ""), accountNumber: String(x.account_number || ""), actionType: String(x.action_type || ""), amount: Number(x.amount) || 0, createdAt: String(x.created_at || "") };
+      });
+      var mTx = allTx.filter(function (t) { return String(t.createdAt || "").slice(0, 7) === month; });
+      var mInv = allInv.filter(function (l) { return String(l.createdAt || "").slice(0, 7) === month; });
+      return { ok: true, user: u, month: month, transactions: mTx, investLogs: mInv };
     });
   }
   if (action === "notifyBalance") {
@@ -2273,6 +2318,7 @@ function renderAcc() {
   return '<div class="hdr row"><h1 style="font-size:1.25rem">الحساب</h1><div class="row" style="gap:6px"><button type="button" onclick="toggleTheme()" class="ibtn">' + themeIcon() + '</button><button type="button" onclick="openSet()" class="ibtn">⚙</button></div></div><div class="p4 col">' +
     '<div class="card"><div class="kv"><span>الاسم</span><b>' + u.fullName + '</b></div><div class="kv"><span>رقم الحساب</span><b class="mono">' + u.accountNumber + '</b></div><div class="kv"><span>الرقم القومي</span><b class="mono">' + u.nationalId + '</b></div><div class="kv"><span>تاريخ الميلاد</span><b>' + fmtBirth(u.birthDate) + '</b></div><div class="kv"><span>الهاتف</span><b class="mono" dir="ltr">' + maskPh(u.phone) + '</b></div><div class="kv"><span>المهنة</span><b>' + u.job + '</b></div></div>' +
     '<button type="button" onclick="openTelegramModal()" class="btn btn-g">🔔 تفعيل إشعارات تيليجرام</button>' +
+    '<button type="button" onclick="openStatementModal()" class="btn btn-l">📄 كشف الحساب الشهري PDF ' + (u.statementSubscribed ? '✅' : '') + '</button>' +
     (function(){ var b = getBioData(); var on = (b && S.user && b.username === S.user.username); return '<button type="button" onclick="openBioModal()" class="btn btn-l">' + (on ? '✅ البصمة مفعلة (إدارة / إلغاء)' : '👆 تفعيل الدخول بالبصمة') + '</button>'; })() +
     '<button type="button" onclick="openSet()" class="btn btn-l">⚙ الإعدادات (الخط والمظهر والرقم السري)</button>' +
     '<button type="button" onclick="S.user=null;S.screen=\'login\';render()" class="btn btn-r">تسجيل الخروج</button></div>';
@@ -3560,6 +3606,200 @@ function renderTxWiz() {
     '<div class="wiz-hdr"><button type="button" class="wiz-back" onclick="wizBack()">→</button><b style="font-size:1.05rem">' + escHtml(title) + '</b><button type="button" class="wiz-back" onclick="closeTxWiz()">✕</button></div>' +
     '<div class="wiz-body">' + body + '</div>';
 }
+
+function getCurrentYm() {
+  var d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+}
+function openStatementModal() {
+  if (!S.user) return;
+  var sub = !!S.user.statementSubscribed;
+  var ym = getCurrentYm();
+  var tgOk = !!(S.user.telegramChatId && String(S.user.telegramChatId).trim());
+  openModal(
+    '<div class="col">' +
+    '  <h3>📄 كشف الحساب الشهري (PDF)</h3>' +
+    '  <div class="soft" style="line-height:1.8">' +
+    '    <div>الحالة: <b style="color:' + (sub ? '#059669' : '#d97706') + '">' + (sub ? '✅ مشترك في الإرسال الشهري التلقائي' : 'غير مشترك حالياً') + '</b></div>' +
+    '    <div style="font-size:0.84rem;margin-top:4px">عند الاشتراك يوصلك تلقائياً على تليجرام آخر كل شهر ملخص حسابك ورابط كشف الحساب جاهز للحفظ كملف <b>PDF</b>.</div>' +
+    (!tgOk ? '<div style="color:#dc2626;font-size:0.82rem;margin-top:6px;font-weight:700">⚠️ اربط حساب تليجرام أولاً لتفعيل الإرسال التلقائي.</div>' : '') +
+    '  </div>' +
+    '  <button type="button" onclick="toggleStatementSub(' + (sub ? 'false' : 'true') + ')" class="btn ' + (sub ? 'btn-r' : 'btn-g') + '">' + (sub ? 'إلغاء الاشتراك في الكشف الشهري' : '✅ اشتراك في الكشف الشهري التلقائي') + '</button>' +
+    '  <div style="border-top:1px solid rgba(148,163,184,0.3);padding-top:10px;margin-top:4px" class="col">' +
+    '    <label class="lbl">عرض وتحميل كشف حساب شهر:</label>' +
+    '    <input id="stmtMonthInp" type="month" class="inp" value="' + ym + '"/>' +
+    '    <div class="grid2">' +
+    '      <button type="button" onclick="closeModal()" class="btn btn-l">إغلاق</button>' +
+    '      <button type="button" onclick="openMyStatementPdf()" class="btn btn-g">📄 فتح / حفظ PDF</button>' +
+    '    </div>' +
+    '  </div>' +
+    '</div>'
+  );
+}
+function toggleStatementSub(nextSub) {
+  if (!S.user) return;
+  loading(true);
+  api("toggleStatementSub", { accountNumber: S.user.accountNumber, subscribed: !!nextSub }).then(function (r) {
+    S.user.statementSubscribed = !!r.subscribed;
+    toast(r.subscribed ? "تم الاشتراك في كشف الحساب الشهري ✓" : "تم إلغاء الاشتراك");
+    openStatementModal();
+  }).catch(function (err) {
+    toast(err.message || "تعذر تحديث الاشتراك", true);
+  }).finally(function () { loading(false); });
+}
+function openMyStatementPdf() {
+  var m = (document.getElementById("stmtMonthInp") && document.getElementById("stmtMonthInp").value) || getCurrentYm();
+  closeModal();
+  renderStatementPdfPage(S.user.accountNumber, m, true);
+}
+function renderStatementPdfPage(acc, month, canGoBack) {
+  loading(true);
+  api("getStatementData", { accountNumber: acc, month: month }).then(function (d) {
+    var u = d.user, txs = d.transactions || [], invs = d.investLogs || [];
+    var depTot = 0, wdTot = 0, yieldTot = 0;
+    var parts = String(d.month || "").split("-");
+    var yr = Number(parts[0]) || new Date().getFullYear();
+    var mo = Number(parts[1]) || (new Date().getMonth() + 1);
+    var lastDay = new Date(yr, mo, 0).getDate();
+    var fromDt = d.month + "-01";
+    var toDt = d.month + "-" + String(lastDay).padStart(2, "0");
+
+    var combined = [];
+    txs.forEach(function (t) {
+      var isDep = t.type === "إيداع";
+      if (t.status === "ناجحة") {
+        if (isDep) depTot += Number(t.netAmount || t.baseAmount || 0);
+        else wdTot += Number(t.baseAmount || 0);
+      }
+      combined.push({
+        dt: String(t.createdAt || "").slice(0, 10) || fromDt,
+        sort: String(t.createdAt || ""),
+        ref: "EB" + String(t.txId || ""),
+        desc: (isDep ? "إيداع نقدي" : "سحب من الرصيد الجاري") + (t.method ? " — " + t.method : ""),
+        debit: isDep ? 0 : Number(t.baseAmount || 0),
+        credit: isDep ? Number(t.netAmount || t.baseAmount || 0) : 0,
+        status: t.status || "",
+        sec: "جاري"
+      });
+    });
+    invs.forEach(function (l) {
+      var tp = String(l.actionType || "");
+      var isSell = tp.indexOf("بيع") >= 0;
+      if (tp.indexOf("عائد") >= 0) yieldTot += Number(l.amount || 0);
+      combined.push({
+        dt: String(l.createdAt || "").slice(0, 10) || fromDt,
+        sort: String(l.createdAt || ""),
+        ref: "IV" + String(l.logId || ""),
+        desc: tp || "حركة صندوق تحويش",
+        debit: isSell ? Number(l.amount || 0) : 0,
+        credit: isSell ? 0 : Number(l.amount || 0),
+        status: "منفّذة",
+        sec: "الصندوق"
+      });
+    });
+    combined.sort(function (a, b) { return a.sort.localeCompare(b.sort); });
+
+    var rowsHtml = combined.length
+      ? combined.map(function (r) {
+          return '<tr>' +
+            '<td class="num" style="text-align:right!important">' + escHtml(r.dt) + '</td>' +
+            '<td class="num" style="text-align:right!important">' + escHtml(r.ref) + '</td>' +
+            '<td>' + escHtml(r.desc) + '</td>' +
+            '<td class="center">' + fmt(r.debit) + '</td>' +
+            '<td class="center">' + fmt(r.credit) + '</td>' +
+            '<td class="center">' + escHtml(r.status) + '</td>' +
+            '<td class="center">' + escHtml(r.sec) + '</td>' +
+          '</tr>';
+        }).join("")
+      : '<tr><td colspan="7" class="center" style="padding:16px;color:#6b7280">لا توجد معاملات خلال هذه الفترة</td></tr>';
+
+    var geoWm = '<svg class="eb-wm-geo" viewBox="0 0 260 200" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 190 V70 H60 V130 H110 V40 H165 V150 H220 V90" stroke="#006738" stroke-width="18" stroke-linejoin="round"/><path d="M40 190 V100 H85 V155 H135 V70 H190 V170" stroke="#006738" stroke-width="10" stroke-linejoin="round"/></svg>';
+
+    var css = '<style>' +
+      '@page{size:A4;margin:0}' +
+      '*{box-sizing:border-box}' +
+      'body{margin:0;padding:18px 10px 28px;background:#e5e7eb;font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;direction:rtl;color:#1f2937;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
+      '.eb-actions{max-width:210mm;margin:0 auto 12px;display:flex;gap:8px}' +
+      '.eb-btn{border:none;border-radius:6px;padding:10px 18px;font-size:0.92rem;font-weight:700;cursor:pointer;font-family:inherit}' +
+      '.eb-btn-pri{background:#006738;color:#fff;flex:2}' +
+      '.eb-btn-sec{background:#fff;color:#006738;border:1px solid #006738;flex:1}' +
+      '.eb-sheet{position:relative;width:100%;max-width:210mm;min-height:290mm;margin:0 auto 18px;background:#fff;padding:20mm 12mm 16mm;box-shadow:0 6px 24px rgba(0,0,0,0.12);display:flex;flex-direction:column;overflow:hidden;page-break-after:always}' +
+      '.eb-sheet:last-of-type{page-break-after:auto}' +
+      '.eb-amber-tab{position:absolute;right:0;top:26mm;width:6mm;height:26mm;background:linear-gradient(180deg,#f3b13b 0%,#e08d1e 100%);border-radius:6px 0 0 6px}' +
+      '.eb-top-title{margin:8mm 0 10mm;padding-right:4mm}' +
+      '.eb-top-title h1{margin:0;font-size:20pt;font-weight:800;color:#006738}' +
+      '.eb-range{margin-top:4px;font-size:10.5pt;font-weight:700;color:#e08d1e}' +
+      '.eb-info-box{border:1.2px solid #e8a449;padding:12px 16px;margin-bottom:18px;background:#fff;font-size:10.5pt;line-height:1.9}' +
+      '.eb-info-box .title{font-weight:800;color:#111827;margin-bottom:2px}' +
+      '.eb-info-box .range-line{color:#e08d1e;font-weight:700;margin-top:2px}' +
+      '.eb-sec-h{font-size:11.5pt;font-weight:800;color:#006738;margin:12px 0 8px}' +
+      'table.eb-tbl{width:100%;border-collapse:collapse;font-size:9pt;background:#fff}' +
+      'table.eb-tbl th{background:#006738;color:#fff;font-weight:700;padding:9px 10px;text-align:right;border:none}' +
+      'table.eb-tbl td{padding:8px 10px;border-bottom:1px solid #eceef0;color:#374151;font-variant-numeric:tabular-nums}' +
+      'table.eb-tbl tbody tr:nth-child(even){background:#f3f4f6}' +
+      'table.eb-tbl tbody tr:nth-child(odd){background:#fff}' +
+      '.num{direction:ltr;text-align:left!important;font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:8.6pt;white-space:nowrap}' +
+      '.center{text-align:center!important}' +
+      '.eb-wm-geo{position:absolute;left:-18mm;bottom:-14mm;width:95mm;height:75mm;opacity:0.06;pointer-events:none}' +
+      '.eb-logo-hdr{display:flex;align-items:center;gap:10px;justify-content:flex-end;margin-bottom:8mm}.eb-logo-txt{text-align:left;line-height:1.15}.eb-logo-txt .ar{font-size:13pt;font-weight:800;color:#006738}.eb-logo-txt .en{font-size:7pt;font-weight:700;color:#e08d1e;letter-spacing:1.2px}.eb-notice{margin-top:auto;margin-bottom:6px;padding:8px 12px;border-top:1.2px solid #e8a449;border-bottom:1px solid #e5e7eb;background:#fffaf2;font-size:8.4pt;line-height:1.65;color:#374151;text-align:right}.eb-notice b{color:#006738}.eb-pg-num{margin-top:0;padding-top:6px;text-align:center;font-size:9.5pt;color:#4b5563;font-weight:600}' +
+      '@media print{body{background:#fff!important;padding:0!important}.eb-actions{display:none!important}.eb-sheet{box-shadow:none!important;margin:0!important;max-width:100%!important;min-height:297mm}}' +
+      '</style>';
+
+    document.body.innerHTML = css +
+      '<div class="eb-actions">' +
+      (canGoBack ? '<button type="button" class="eb-btn eb-btn-sec" onclick="location.href=location.pathname">← الرجوع</button>' : '') +
+      '<button type="button" class="eb-btn eb-btn-pri" onclick="window.print()">🖨️ حفظ / طباعة كـ PDF</button>' +
+      '</div>' +
+      '<section class="eb-sheet">' +
+        '<div class="eb-amber-tab"></div>' +
+        '<div class="eb-logo-hdr"><div class="eb-logo-txt"><div class="ar">إيزي بنك للاستثمار</div><div class="en">EASY BANK INVESTMENT</div></div><svg width="42" height="42" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="44" height="44" rx="10" fill="#006738"/><path d="M12 18 H36 M12 24 H29 M12 30 H36" stroke="#f3b13b" stroke-width="3.6" stroke-linecap="round"/></svg></div>' + '<div class="eb-top-title"><h1>كشف حساب مجمع</h1><div class="eb-range">من ' + escHtml(fromDt) + ' إلى ' + escHtml(toDt) + '</div></div>' +
+        '<div class="eb-info-box">' +
+          '<div>السيد/السيدة : <b>' + escHtml(u.fullName) + '</b></div>' +
+          '<div>رقم العميل : <b style="direction:ltr;unicode-bidi:embed">' + escHtml(u.accountNumber) + '</b></div>' +
+        '</div>' +
+        '<div class="eb-sec-h">الحسابات الجارية وصندوق الاستثمار</div>' +
+        '<table class="eb-tbl"><thead><tr><th style="width:45%">حسابات إيزي بنك</th><th style="width:55%"></th></tr></thead><tbody>' +
+          '<tr><td>نوع الحساب</td><td>حساب جاري + صندوق إيزي بنك تحويش</td></tr>' +
+          '<tr><td>رقم الحساب</td><td class="num" style="text-align:right!important">' + escHtml(u.accountNumber) + '</td></tr>' +
+          '<tr><td>عملة الحساب</td><td>جنيه مصري</td></tr>' +
+          '<tr><td>الرصيد الجاري الحالي</td><td class="num" style="text-align:right!important">' + fmt(u.currentBalance) + '</td></tr>' +
+          '<tr><td>رصيد صندوق تحويش</td><td class="num" style="text-align:right!important">' + fmt(u.fundBalance) + '</td></tr>' +
+          '<tr><td>إجمالي الإيداعات الناجحة</td><td class="num" style="text-align:right!important">' + fmt(depTot) + '</td></tr>' +
+          '<tr><td>إجمالي السحوبات الناجحة</td><td class="num" style="text-align:right!important">' + fmt(wdTot) + '</td></tr>' +
+          '<tr><td>إجمالي العائد اليومي المضاف</td><td class="num" style="text-align:right!important">' + fmt(yieldTot) + '</td></tr>' +
+        '</tbody></table>' +
+        geoWm + '<div class="eb-notice"><b>تنويه:</b> إذا لم يتم الاعتراض على أي عملية من العمليات الواردة في هذا الكشف خلال <b>7 أيام عمل</b> من تاريخ صدوره، يُعد ذلك موافقة من العميل على صحة الكشف وجميع بياناته.</div>' + '<div class="eb-pg-num">1</div>' +
+      '</section>' +
+      '<section class="eb-sheet">' + '<div class="eb-logo-hdr"><div class="eb-logo-txt"><div class="ar">إيزي بنك للاستثمار</div><div class="en">EASY BANK INVESTMENT</div></div><svg width="42" height="42" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="44" height="44" rx="10" fill="#006738"/><path d="M12 18 H36 M12 24 H29 M12 30 H36" stroke="#f3b13b" stroke-width="3.6" stroke-linecap="round"/></svg></div>' +
+        '<div class="eb-info-box">' +
+          '<div class="title">معاملات الحساب</div>' +
+          '<div>رقم الحساب : <b style="direction:ltr;unicode-bidi:embed">' + escHtml(u.accountNumber) + '</b></div>' +
+          '<div>عملة الحساب : جنيه مصري</div>' +
+          '<div>نوع الحساب : حساب جاري + صندوق إيزي بنك تحويش</div>' +
+          '<div class="range-line">من ' + escHtml(fromDt) + ' إلى ' + escHtml(toDt) + '</div>' +
+        '</div>' +
+        '<table class="eb-tbl" style="font-size:8.2pt"><thead><tr>' +
+          '<th style="width:15%">التاريخ</th><th style="width:15%">المرجع</th><th style="width:28%">البيان</th>' +
+          '<th style="width:10%;text-align:center">مدين</th><th style="width:10%;text-align:center">دائن</th>' +
+          '<th style="width:12%;text-align:center">الحالة</th><th style="width:10%;text-align:center">القسم</th>' +
+        '</tr></thead><tbody>' + rowsHtml + '</tbody></table>' +
+        geoWm + '<div class="eb-notice"><b>تنويه:</b> إذا لم يتم الاعتراض على أي عملية من العمليات الواردة في هذا الكشف خلال <b>7 أيام عمل</b> من تاريخ صدوره، يُعد ذلك موافقة من العميل على صحة الكشف وجميع بياناته.</div>' + '<div class="eb-pg-num">2</div>' +
+      '</section>';
+    document.title = "كشف حساب مجمع - إيزي بنك - " + u.accountNumber + " - " + d.month;
+  }).catch(function (err) {
+    alert(err.message || "تعذر تحميل كشف الحساب");
+  }).finally(function () { loading(false); });
+}
+(function checkStmtUrlParam() {
+  try {
+    var sp = new URLSearchParams(location.search || "");
+    var stAcc = sp.get("stmt");
+    if (stAcc) {
+      var stM = sp.get("month") || getCurrentYm();
+      setTimeout(function () { renderStatementPdfPage(stAcc, stM, false); }, 50);
+    }
+  } catch (e) {}
+})();
 </script>
 
 <div id="ebPushBanner" onclick="onPushBannerClick()"><div class="eb-pb-ico">EB</div><div class="eb-pb-body"><div class="eb-pb-top"><span>إيزي بنك للاستثمار</span><span>الآن</span></div><div id="ebPbTitle" class="eb-pb-title"></div><div id="ebPbText" class="eb-pb-text"></div></div></div>
