@@ -2843,27 +2843,43 @@ function escHtml(s) {
 function normAr(s) {
   return String(s || "")
     .toLowerCase()
-    .replace(/[\u064B-\u065F\u0670]/g, "")
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
     .replace(/[أإآٱ]/g, "ا")
     .replace(/ة/g, "ه")
     .replace(/ى/g, "ي")
     .replace(/\s+/g, " ")
     .trim();
 }
+function normNameStrict(s) {
+  return normAr(s)
+    .replace(/عبد\s+/g, "عبد")
+    .replace(/ابو\s+/g, "ابو")
+    .replace(/بن\s+/g, "بن ")
+    .replace(/[^\u0600-\u06FFa-z0-9\s]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
 function normDateInput(s) {
-  var v = String(s || "").trim().replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); });
-  var m1 = v.match(/^(\d{4})[\-\/\.](\d{1,2})[\-\/\.](\d{1,2})$/);
+  var v = String(s || "").trim()
+    .replace(/[\u200e\u200f\u202a-\u202e]/g, "")
+    .replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); })
+    .replace(/[۰-۹]/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); })
+    .replace(/\s+/g, " ");
+  var m1 = v.match(/^(\d{4})[\-\/\.\s]+(\d{1,2})[\-\/\.\s]+(\d{1,2})(?:[T\s].*)?$/);
   if (m1) return m1[1] + "-" + ("0" + m1[2]).slice(-2) + "-" + ("0" + m1[3]).slice(-2);
-  var m2 = v.match(/^(\d{1,2})[\-\/\.](\d{1,2})[\-\/\.](\d{4})$/);
+  var m2 = v.match(/^(\d{1,2})[\-\/\.\s]+(\d{1,2})[\-\/\.\s]+(\d{4})(?:[T\s].*)?$/);
   if (m2) return m2[3] + "-" + ("0" + m2[2]).slice(-2) + "-" + ("0" + m2[1]).slice(-2);
+  var digits = v.replace(/\D/g, "");
+  if (digits.length === 8) {
+    if (digits.slice(0, 4) >= "1900" && digits.slice(0, 4) <= "2100") {
+      return digits.slice(0, 4) + "-" + digits.slice(4, 6) + "-" + digits.slice(6, 8);
+    }
+    return digits.slice(4, 8) + "-" + digits.slice(2, 4) + "-" + digits.slice(0, 2);
+  }
   var d = new Date(v);
   if (!isNaN(d.getTime())) {
-    try {
-      var p = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(d);
-      var mp = {};
-      for (var i = 0; i < p.length; i++) mp[p[i].type] = p[i].value;
-      return mp.year + "-" + mp.month + "-" + mp.day;
-    } catch (e) {}
+    var y = d.getFullYear(), mo = ("0" + (d.getMonth() + 1)).slice(-2), da = ("0" + d.getDate()).slice(-2);
+    return y + "-" + mo + "-" + da;
   }
   return v;
 }
@@ -2933,15 +2949,26 @@ function botAnswer(q) {
     }
     if (v.step === 4) {
       v.birthDate = q.trim();
-      var u = S.user;
-      var okName = normAr(v.fullName) === normAr(u.fullName);
-      var okLast7 = v.last7.length === 7 && String(u.nationalId || "").slice(-7) === v.last7;
-      var okUser = v.username.toLowerCase() === String(u.username || "").trim().toLowerCase();
-      var okDob = normDateInput(v.birthDate) === normDateInput(u.birthDate);
+      var u = S.user || {};
+      var okName = normNameStrict(v.fullName) === normNameStrict(u.fullName);
+      var savedNid = toEnDigits(u.nationalId || "");
+      var inputLast7 = toEnDigits(v.last7 || "");
+      var okLast7 = inputLast7.length === 7 && savedNid.length >= 7 && savedNid.slice(-7) === inputLast7;
+      var inputUser = String(v.username || "").trim().replace(/^@+/, "").toLowerCase();
+      var savedUser = String(u.username || "").trim().replace(/^@+/, "").toLowerCase();
+      var okUser = inputUser === savedUser;
+      var inputDob = normDateInput(v.birthDate);
+      var savedDob = normDateInput(u.birthDate);
+      var okDob = !!inputDob && !!savedDob && inputDob === savedDob;
       var intent = v.intent;
       S.chat.verify = null;
       if (!okName || !okLast7 || !okUser || !okDob) {
-        return "❌ خطأ في البيانات المدخلة!\nواحدة أو أكثر من البيانات غير مطابقة للسجل. تم إلغاء الطلب ولن يتم عرض أي بيانات لحماية حسابك.";
+        var bad = [];
+        if (!okName) bad.push("الاسم بالكامل");
+        if (!okLast7) bad.push("آخر 7 أرقام من الرقم القومي");
+        if (!okUser) bad.push("اسم المستخدم");
+        if (!okDob) bad.push("تاريخ الميلاد");
+        return "❌ خطأ في البيانات المدخلة!\nعدم تطابق في: " + bad.join(" • ") + ".\nتأكد من كتابتها كما هي مسجلة بالحساب وحاول مرة أخرى.";
       }
       return formatVerifiedResponse(intent);
     }
