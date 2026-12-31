@@ -195,93 +195,104 @@
     }
     html.dark .fd-foot { background: #1e293b; border-top-color: #334155; }
 
-    /* === Clean New Year 2027 Festive Theme === */
-    #nySplash {
+    /* === Clean Opening Salawat Splash === */
+    #salawatSplash {
       position: fixed; inset: 0; z-index: 999;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       background:
-        radial-gradient(circle at 20% 22%, rgba(251, 191, 36, 0.22), transparent 36%),
-        radial-gradient(circle at 80% 18%, rgba(244, 114, 182, 0.24), transparent 40%),
-        linear-gradient(180deg, #0f172a 0%, #1e1b4b 48%, #065f46 100%);
-      color: #fff; overflow: hidden; text-align: center; padding: 24px;
-      transition: opacity 0.55s ease, visibility 0.55s ease;
+        radial-gradient(circle at 50% 42%, rgba(217, 169, 64, 0.16) 0%, rgba(217, 169, 64, 0.04) 38%, transparent 65%),
+        linear-gradient(165deg, #022019 0%, #05382c 52%, #064e3b 100%);
+      color: #fff; overflow: hidden; text-align: center; padding: 28px;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
     }
-    #nySplash.ny-hide { opacity: 0; visibility: hidden; pointer-events: none; }
-    #nyCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-    .ny-content { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 10px; }
-    .ny-logo {
-      width: 78px; height: 78px; border-radius: 22px;
-      background: linear-gradient(135deg, #046c4e, #059669);
-      border: 2px solid #f6e05e;
-      box-shadow: 0 0 34px rgba(246, 224, 94, 0.45), 0 12px 28px rgba(0,0,0,0.45);
+    #salawatSplash.sl-hide { opacity: 0; visibility: hidden; pointer-events: none; }
+    .sl-pattern {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; opacity: 0.08;
+    }
+    .sl-content {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+      max-width: 380px; width: 100%;
+    }
+    .sl-logo {
+      width: 68px; height: 68px; border-radius: 20px;
+      background: linear-gradient(145deg, #065f46, #022c22);
+      border: 1.5px solid rgba(234, 197, 102, 0.75);
+      box-shadow: 0 0 28px rgba(234, 197, 102, 0.22), 0 12px 26px rgba(0, 0, 0, 0.35);
       display: flex; align-items: center; justify-content: center;
-      font-size: 1.9rem; font-weight: 900; color: #fef3c7;
-      animation: nyPop 0.7s ease-out both;
+      font-size: 1.55rem; font-weight: 900; color: #f6df98; letter-spacing: 1px;
+      animation: slFadeUp 0.7s ease-out both;
     }
-    .ny-brand { font-size: 1.12rem; font-weight: 800; color: #d1fae5; }
-    .ny-greet {
-      font-size: 1.65rem; font-weight: 900; color: #fff;
-      text-shadow: 0 0 22px rgba(251, 191, 36, 0.7);
-      margin-top: 6px; animation: nyPop 0.85s ease-out both;
+    .sl-brand {
+      font-size: 0.88rem; font-weight: 700; color: rgba(209, 250, 229, 0.88);
+      letter-spacing: 0.3px;
+      animation: slFadeUp 0.85s ease-out both;
     }
-    .ny-year {
-      font-size: 4.4rem; font-weight: 900; line-height: 1; letter-spacing: 4px;
-      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 45%, #f472b6 78%, #ffffff 100%);
+    .sl-card {
+      margin-top: 8px; width: 100%;
+      padding: 26px 20px 22px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(234, 197, 102, 0.32);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+      animation: slFadeUp 0.95s ease-out both;
+    }
+    .sl-bism {
+      font-size: 0.9rem; font-weight: 700; color: #f3d78a; opacity: 0.9;
+      margin-bottom: 10px;
+    }
+    .sl-main {
+      font-size: 1.65rem; font-weight: 900; line-height: 1.65;
+      background: linear-gradient(135deg, #fff8dc 0%, #f5d67b 55%, #ffffff 100%);
       -webkit-background-clip: text; background-clip: text; color: transparent;
-      filter: drop-shadow(0 6px 24px rgba(245, 158, 11, 0.6));
-      animation: nyGlow 1.8s infinite alternate ease-in-out;
+      filter: drop-shadow(0 3px 16px rgba(234, 197, 102, 0.28));
+      animation: slSoftGlow 2.4s ease-in-out infinite alternate;
     }
-    .ny-skip {
-      margin-top: 14px; background: rgba(255,255,255,0.14); color: #fef3c7;
-      border: 1px solid rgba(254, 243, 199, 0.45); border-radius: 999px;
-      padding: 7px 18px; font-size: 0.82rem; font-weight: 800; cursor: pointer;
+    .sl-divider {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      margin: 14px auto 12px; width: 68%;
     }
-    .ny-skyline { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 150px; z-index: 1; opacity: 0.55; pointer-events: none; }
-    .ny-balloon {
-      position: absolute; bottom: -90px; border-radius: 50% 50% 48% 48% / 56% 56% 44% 44%;
-      opacity: 0.92; pointer-events: none; z-index: 1;
-      box-shadow: inset -6px -10px 16px rgba(0,0,0,0.22), inset 6px 6px 12px rgba(255,255,255,0.35);
-      animation: nyRise linear infinite;
+    .sl-divider::before, .sl-divider::after {
+      content: ""; flex: 1; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(234, 197, 102, 0.6), transparent);
     }
-    .ny-balloon::after {
-      content: ""; position: absolute; left: 50%; top: 100%; width: 1.5px; height: 42px;
-      background: rgba(255,255,255,0.45); transform: translateX(-50%);
+    .sl-diamond {
+      width: 7px; height: 7px; background: #e8c266; transform: rotate(45deg);
+      box-shadow: 0 0 10px rgba(232, 194, 102, 0.6);
     }
-    @keyframes nyRise {
-      0% { transform: translateY(0) rotate(-4deg); opacity: 0; }
-      10% { opacity: 0.92; }
-      50% { transform: translateY(-55vh) translateX(14px) rotate(5deg); }
-      90% { opacity: 0.88; }
-      100% { transform: translateY(-118vh) translateX(-10px) rotate(-4deg); opacity: 0; }
+    .sl-sub {
+      font-size: 0.92rem; font-weight: 700; color: rgba(236, 253, 245, 0.88);
     }
-    @keyframes nyPop {
-      from { opacity: 0; transform: scale(0.84) translateY(10px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
+    .sl-progress {
+      width: 140px; height: 3px; border-radius: 99px;
+      background: rgba(255, 255, 255, 0.14); overflow: hidden; margin-top: 14px;
     }
-    @keyframes nyGlow {
-      from { filter: drop-shadow(0 4px 16px rgba(245, 158, 11, 0.45)); transform: scale(1); }
-      to { filter: drop-shadow(0 6px 32px rgba(254, 240, 138, 0.85)); transform: scale(1.04); }
+    .sl-progress > span {
+      display: block; height: 100%; width: 0%;
+      background: linear-gradient(90deg, #d4a644, #fef08a);
+      border-radius: 99px;
+      animation: slBar 2.8s ease-out forwards;
     }
-    /* Vibrant Cairo 2027 backdrop inside header — zero overlapping pills! */
-    .hdr {
-      background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20420%20220%27%20preserveAspectRatio%3D%27xMidYMax%20slice%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27sky%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230f172a%27/%3E%3Cstop%20offset%3D%2742%25%27%20stop-color%3D%27%231e1b4b%27/%3E%3Cstop%20offset%3D%2772%25%27%20stop-color%3D%27%23065f46%27/%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23047857%27/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%27nile%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%2338bdf8%27%20stop-opacity%3D%270.45%27/%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23022c22%27%20stop-opacity%3D%270.88%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27420%27%20height%3D%27220%27%20fill%3D%27url%28%23sky%29%27/%3E%3Cg%20stroke%3D%27%23fde047%27%20stroke-width%3D%272%27%20opacity%3D%270.8%27%3E%3Cline%20x1%3D%2774%27%20y1%3D%2752%27%20x2%3D%2774%27%20y2%3D%2718%27/%3E%3Cline%20x1%3D%2774%27%20y1%3D%2752%27%20x2%3D%27100%27%20y2%3D%2726%27/%3E%3Cline%20x1%3D%2774%27%20y1%3D%2752%27%20x2%3D%27108%27%20y2%3D%2752%27/%3E%3Cline%20x1%3D%2774%27%20y1%3D%2752%27%20x2%3D%2798%27%20y2%3D%2778%27/%3E%3Cline%20x1%3D%2774%27%20y1%3D%2752%27%20x2%3D%2748%27%20y2%3D%2726%27/%3E%3Cline%20x1%3D%2774%27%20y1%3D%2752%27%20x2%3D%2740%27%20y2%3D%2752%27/%3E%3Cline%20x1%3D%2774%27%20y1%3D%2752%27%20x2%3D%2748%27%20y2%3D%2778%27/%3E%3Cline%20x1%3D%2774%27%20y1%3D%2752%27%20x2%3D%2774%27%20y2%3D%2786%27/%3E%3C/g%3E%3Cg%20stroke%3D%27%23f472b6%27%20stroke-width%3D%271.8%27%20opacity%3D%270.78%27%3E%3Cline%20x1%3D%27344%27%20y1%3D%2756%27%20x2%3D%27344%27%20y2%3D%2722%27/%3E%3Cline%20x1%3D%27344%27%20y1%3D%2756%27%20x2%3D%27370%27%20y2%3D%2730%27/%3E%3Cline%20x1%3D%27344%27%20y1%3D%2756%27%20x2%3D%27378%27%20y2%3D%2756%27/%3E%3Cline%20x1%3D%27344%27%20y1%3D%2756%27%20x2%3D%27368%27%20y2%3D%2782%27/%3E%3Cline%20x1%3D%27344%27%20y1%3D%2756%27%20x2%3D%27318%27%20y2%3D%2730%27/%3E%3Cline%20x1%3D%27344%27%20y1%3D%2756%27%20x2%3D%27310%27%20y2%3D%2756%27/%3E%3Cline%20x1%3D%27344%27%20y1%3D%2756%27%20x2%3D%27320%27%20y2%3D%2782%27/%3E%3Cline%20x1%3D%27344%27%20y1%3D%2756%27%20x2%3D%27344%27%20y2%3D%2790%27/%3E%3C/g%3E%3Cg%20stroke%3D%27%2334d399%27%20stroke-width%3D%271.5%27%20opacity%3D%270.7%27%3E%3Cline%20x1%3D%27210%27%20y1%3D%2738%27%20x2%3D%27210%27%20y2%3D%2714%27/%3E%3Cline%20x1%3D%27210%27%20y1%3D%2738%27%20x2%3D%27228%27%20y2%3D%2720%27/%3E%3Cline%20x1%3D%27210%27%20y1%3D%2738%27%20x2%3D%27234%27%20y2%3D%2738%27/%3E%3Cline%20x1%3D%27210%27%20y1%3D%2738%27%20x2%3D%27192%27%20y2%3D%2720%27/%3E%3Cline%20x1%3D%27210%27%20y1%3D%2738%27%20x2%3D%27186%27%20y2%3D%2738%27/%3E%3C/g%3E%3Ccircle%20cx%3D%27142%27%20cy%3D%2728%27%20r%3D%272.2%27%20fill%3D%27%23fef08a%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27286%27%20cy%3D%2726%27%20r%3D%272.2%27%20fill%3D%27%23fbcfe8%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27160%27%20cy%3D%2776%27%20r%3D%271.8%27%20fill%3D%27%23a7f3d0%27%20opacity%3D%270.8%27/%3E%3Ctext%20x%3D%27210%27%20y%3D%27118%27%20text-anchor%3D%27middle%27%20font-family%3D%27system-ui%2CArial%2Csans-serif%27%20font-size%3D%2756%27%20font-weight%3D%27900%27%20fill%3D%27%23fef08a%27%20fill-opacity%3D%270.24%27%20stroke%3D%27%23fde047%27%20stroke-opacity%3D%270.6%27%20stroke-width%3D%271.5%27%20letter-spacing%3D%276%27%3E2027%3C/text%3E%3Cpath%20d%3D%27M240%20176%20L300%20112%20L360%20176%20Z%27%20fill%3D%27%23312e81%27%20opacity%3D%270.78%27%20stroke%3D%27%23f472b6%27%20stroke-opacity%3D%270.45%27%20stroke-width%3D%271.2%27/%3E%3Cpath%20d%3D%27M316%20176%20L360%20128%20L404%20176%20Z%27%20fill%3D%27%231e3a8a%27%20opacity%3D%270.82%27%20stroke%3D%27%23fde047%27%20stroke-opacity%3D%270.4%27%20stroke-width%3D%271%27/%3E%3Crect%20x%3D%2766%27%20y%3D%2788%27%20width%3D%2718%27%20height%3D%2788%27%20rx%3D%277%27%20fill%3D%27%23312e81%27%20stroke%3D%27%23fde047%27%20stroke-opacity%3D%270.65%27%20stroke-width%3D%271.2%27/%3E%3Cellipse%20cx%3D%2775%27%20cy%3D%2788%27%20rx%3D%2722%27%20ry%3D%277%27%20fill%3D%27%23f59e0b%27%20opacity%3D%270.72%27/%3E%3Crect%20x%3D%2774%27%20y%3D%2762%27%20width%3D%272.6%27%20height%3D%2726%27%20fill%3D%27%23fef08a%27/%3E%3Ccircle%20cx%3D%2775.3%27%20cy%3D%2760%27%20r%3D%273%27%20fill%3D%27%23f472b6%27/%3E%3Crect%20x%3D%2714%27%20y%3D%27140%27%20width%3D%2722%27%20height%3D%2736%27%20fill%3D%27%231e1b4b%27%20opacity%3D%270.85%27/%3E%3Crect%20x%3D%2740%27%20y%3D%27132%27%20width%3D%2718%27%20height%3D%2744%27%20fill%3D%27%23312e81%27%20opacity%3D%270.8%27/%3E%3Crect%20x%3D%27118%27%20y%3D%27136%27%20width%3D%2726%27%20height%3D%2740%27%20fill%3D%27%231e1b4b%27%20opacity%3D%270.82%27/%3E%3Crect%20x%3D%27152%27%20y%3D%27146%27%20width%3D%2722%27%20height%3D%2730%27%20fill%3D%27%23312e81%27%20opacity%3D%270.78%27/%3E%3Crect%20x%3D%270%27%20y%3D%27176%27%20width%3D%27420%27%20height%3D%2744%27%20fill%3D%27url%28%23nile%29%27/%3E%3Cpath%20d%3D%27M0%20186%20Q60%20181%20120%20186%20T240%20186%20T360%20186%20T420%20186%27%20fill%3D%27none%27%20stroke%3D%27%23fef08a%27%20stroke-opacity%3D%270.55%27%20stroke-width%3D%271.5%27/%3E%3Cpath%20d%3D%27M0%20198%20Q70%20193%20140%20198%20T280%20198%20T420%20198%27%20fill%3D%27none%27%20stroke%3D%27%23f472b6%27%20stroke-opacity%3D%270.45%27%20stroke-width%3D%271.3%27/%3E%3Cpath%20d%3D%27M0%20210%20Q55%20206%20110%20210%20T220%20210%20T330%20210%20T420%20210%27%20fill%3D%27none%27%20stroke%3D%27%237dd3fc%27%20stroke-opacity%3D%270.5%27%20stroke-width%3D%271.2%27/%3E%3C/svg%3E") center bottom / cover no-repeat, linear-gradient(135deg, #0f172a, #1e1b4b, #065f46) !important;
-      overflow: hidden;
+    .sl-skip {
+      margin-top: 8px; background: rgba(255, 255, 255, 0.09); color: #f6df98;
+      border: 1px solid rgba(234, 197, 102, 0.35); border-radius: 999px;
+      padding: 6px 18px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
     }
-    .hdr > * { position: relative; z-index: 1; }
-    /* Subtle full-page Cairo 2027 tint behind white cards without hurting readability */
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20420%20220%27%20preserveAspectRatio%3D%27xMidYMax%20slice%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27sky%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230f172a%27/%3E%3Cstop%20offset%3D%2742%25%27%20stop-color%3D%27%231e1b4b%27/%3E%3Cstop%20offset%3D%2772%25%27%20stop-color%3D%27%23065f46%27/%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23047857%27/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%27nile%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%2338bdf8%27%20stop-opacity%3D%270.45%27/%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23022c22%27%20stop-opacity%3D%270.88%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27420%27%20height%3D%27220%27%20fill%3D%27url%28%23sky%29%27/%3E%3Cg%20stroke%3D%27%23fde047%27%20stroke-width%3D%272%27%20opacity%3D%270.8%27%3E%3Cline%20x1%3D%2774%27%20y1%3D%2752%27%20x2%3D%2774%27%20y2%3D%2718%27/%3E%3Cline%20x1%3D%2774%27%20y1%3D%2752%27%20x2%3D%27100%27%20y2%3D%2726%27/%3E%3Cline%20x1%3D%2774%27%20y1%3D%2752%27%20x2%3D%27108%27%20y2%3D%2752%27/%3E%3Cline%20x1%3D%2774%27%20y1%3D%2752%27%20x2%3D%2798%27%20y2%3D%2778%27/%3E%3Cline%20x1%3D%2774%27%20y1%3D%2752%27%20x2%3D%2748%27%20y2%3D%2726%27/%3E%3Cline%20x1%3D%2774%27%20y1%3D%2752%27%20x2%3D%2740%27%20y2%3D%2752%27/%3E%3Cline%20x1%3D%2774%27%20y1%3D%2752%27%20x2%3D%2748%27%20y2%3D%2778%27/%3E%3Cline%20x1%3D%2774%27%20y1%3D%2752%27%20x2%3D%2774%27%20y2%3D%2786%27/%3E%3C/g%3E%3Cg%20stroke%3D%27%23f472b6%27%20stroke-width%3D%271.8%27%20opacity%3D%270.78%27%3E%3Cline%20x1%3D%27344%27%20y1%3D%2756%27%20x2%3D%27344%27%20y2%3D%2722%27/%3E%3Cline%20x1%3D%27344%27%20y1%3D%2756%27%20x2%3D%27370%27%20y2%3D%2730%27/%3E%3Cline%20x1%3D%27344%27%20y1%3D%2756%27%20x2%3D%27378%27%20y2%3D%2756%27/%3E%3Cline%20x1%3D%27344%27%20y1%3D%2756%27%20x2%3D%27368%27%20y2%3D%2782%27/%3E%3Cline%20x1%3D%27344%27%20y1%3D%2756%27%20x2%3D%27318%27%20y2%3D%2730%27/%3E%3Cline%20x1%3D%27344%27%20y1%3D%2756%27%20x2%3D%27310%27%20y2%3D%2756%27/%3E%3Cline%20x1%3D%27344%27%20y1%3D%2756%27%20x2%3D%27320%27%20y2%3D%2782%27/%3E%3Cline%20x1%3D%27344%27%20y1%3D%2756%27%20x2%3D%27344%27%20y2%3D%2790%27/%3E%3C/g%3E%3Cg%20stroke%3D%27%2334d399%27%20stroke-width%3D%271.5%27%20opacity%3D%270.7%27%3E%3Cline%20x1%3D%27210%27%20y1%3D%2738%27%20x2%3D%27210%27%20y2%3D%2714%27/%3E%3Cline%20x1%3D%27210%27%20y1%3D%2738%27%20x2%3D%27228%27%20y2%3D%2720%27/%3E%3Cline%20x1%3D%27210%27%20y1%3D%2738%27%20x2%3D%27234%27%20y2%3D%2738%27/%3E%3Cline%20x1%3D%27210%27%20y1%3D%2738%27%20x2%3D%27192%27%20y2%3D%2720%27/%3E%3Cline%20x1%3D%27210%27%20y1%3D%2738%27%20x2%3D%27186%27%20y2%3D%2738%27/%3E%3C/g%3E%3Ccircle%20cx%3D%27142%27%20cy%3D%2728%27%20r%3D%272.2%27%20fill%3D%27%23fef08a%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27286%27%20cy%3D%2726%27%20r%3D%272.2%27%20fill%3D%27%23fbcfe8%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27160%27%20cy%3D%2776%27%20r%3D%271.8%27%20fill%3D%27%23a7f3d0%27%20opacity%3D%270.8%27/%3E%3Ctext%20x%3D%27210%27%20y%3D%27118%27%20text-anchor%3D%27middle%27%20font-family%3D%27system-ui%2CArial%2Csans-serif%27%20font-size%3D%2756%27%20font-weight%3D%27900%27%20fill%3D%27%23fef08a%27%20fill-opacity%3D%270.24%27%20stroke%3D%27%23fde047%27%20stroke-opacity%3D%270.6%27%20stroke-width%3D%271.5%27%20letter-spacing%3D%276%27%3E2027%3C/text%3E%3Cpath%20d%3D%27M240%20176%20L300%20112%20L360%20176%20Z%27%20fill%3D%27%23312e81%27%20opacity%3D%270.78%27%20stroke%3D%27%23f472b6%27%20stroke-opacity%3D%270.45%27%20stroke-width%3D%271.2%27/%3E%3Cpath%20d%3D%27M316%20176%20L360%20128%20L404%20176%20Z%27%20fill%3D%27%231e3a8a%27%20opacity%3D%270.82%27%20stroke%3D%27%23fde047%27%20stroke-opacity%3D%270.4%27%20stroke-width%3D%271%27/%3E%3Crect%20x%3D%2766%27%20y%3D%2788%27%20width%3D%2718%27%20height%3D%2788%27%20rx%3D%277%27%20fill%3D%27%23312e81%27%20stroke%3D%27%23fde047%27%20stroke-opacity%3D%270.65%27%20stroke-width%3D%271.2%27/%3E%3Cellipse%20cx%3D%2775%27%20cy%3D%2788%27%20rx%3D%2722%27%20ry%3D%277%27%20fill%3D%27%23f59e0b%27%20opacity%3D%270.72%27/%3E%3Crect%20x%3D%2774%27%20y%3D%2762%27%20width%3D%272.6%27%20height%3D%2726%27%20fill%3D%27%23fef08a%27/%3E%3Ccircle%20cx%3D%2775.3%27%20cy%3D%2760%27%20r%3D%273%27%20fill%3D%27%23f472b6%27/%3E%3Crect%20x%3D%2714%27%20y%3D%27140%27%20width%3D%2722%27%20height%3D%2736%27%20fill%3D%27%231e1b4b%27%20opacity%3D%270.85%27/%3E%3Crect%20x%3D%2740%27%20y%3D%27132%27%20width%3D%2718%27%20height%3D%2744%27%20fill%3D%27%23312e81%27%20opacity%3D%270.8%27/%3E%3Crect%20x%3D%27118%27%20y%3D%27136%27%20width%3D%2726%27%20height%3D%2740%27%20fill%3D%27%231e1b4b%27%20opacity%3D%270.82%27/%3E%3Crect%20x%3D%27152%27%20y%3D%27146%27%20width%3D%2722%27%20height%3D%2730%27%20fill%3D%27%23312e81%27%20opacity%3D%270.78%27/%3E%3Crect%20x%3D%270%27%20y%3D%27176%27%20width%3D%27420%27%20height%3D%2744%27%20fill%3D%27url%28%23nile%29%27/%3E%3Cpath%20d%3D%27M0%20186%20Q60%20181%20120%20186%20T240%20186%20T360%20186%20T420%20186%27%20fill%3D%27none%27%20stroke%3D%27%23fef08a%27%20stroke-opacity%3D%270.55%27%20stroke-width%3D%271.5%27/%3E%3Cpath%20d%3D%27M0%20198%20Q70%20193%20140%20198%20T280%20198%20T420%20198%27%20fill%3D%27none%27%20stroke%3D%27%23f472b6%27%20stroke-opacity%3D%270.45%27%20stroke-width%3D%271.3%27/%3E%3Cpath%20d%3D%27M0%20210%20Q55%20206%20110%20210%20T220%20210%20T330%20210%20T420%20210%27%20fill%3D%27none%27%20stroke%3D%27%237dd3fc%27%20stroke-opacity%3D%270.5%27%20stroke-width%3D%271.2%27/%3E%3C/svg%3E") center bottom / cover no-repeat;
-      opacity: 0.14;
-      pointer-events: none;
-      z-index: 0;
+    @keyframes slFadeUp {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    html.dark body::after { opacity: 0.24; }
-    .shell, #app, .app, main { position: relative; z-index: 1; background: transparent !important; }
-    .card { background: rgba(255, 255, 255, 0.92) !important; }
-    html.dark .card { background: rgba(11, 28, 23, 0.88) !important; }
+    @keyframes slSoftGlow {
+      from { filter: drop-shadow(0 2px 12px rgba(234, 197, 102, 0.22)); }
+      to { filter: drop-shadow(0 4px 22px rgba(246, 223, 152, 0.45)); }
+    }
+    @keyframes slBar {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
 
     /* === Modern Deposit & Withdraw Flow (Services Hub + Numpad + InstaPay + Success) === */
     .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -524,37 +535,269 @@
     .eb-pb-title { font-size: 0.9rem; font-weight: 800; color: #fff; line-height: 1.3; }
     .eb-pb-text { font-size: 0.8rem; color: #d1e7de; margin-top: 2px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
-</style>
+
+    /* === Spacious Modern Easy Bank UI (Airy Layout + Floating Nav) === */
+    body { background: #eef3f1; }
+    html.dark body { background: #07120e; }
+    .shell { background: #eef3f1; }
+    html.dark .shell { background: #07120e; }
+    .p4 { padding: 14px 16px 20px; }
+    .col { gap: 15px; }
+    .card {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(2, 44, 34, 0.05);
+    }
+    html.dark .card {
+      background: #0f201b;
+      border-color: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Spacious Top Bar */
+    .et-top {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 14px 16px 8px;
+    }
+    .et-user-pill {
+      display: flex; align-items: center; gap: 10px;
+      background: #fff; border: 1px solid rgba(4, 120, 87, 0.12);
+      border-radius: 999px; padding: 7px 14px 7px 12px;
+      box-shadow: 0 4px 14px rgba(2, 44, 34, 0.06);
+      min-width: 0; max-width: 62%;
+    }
+    html.dark .et-user-pill {
+      background: #132822; border-color: rgba(16, 185, 129, 0.2);
+    }
+    .et-avatar {
+      width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, #065f46, #047857);
+      color: #f6df98; font-size: 0.82rem; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .et-user-meta { min-width: 0; text-align: right; line-height: 1.25; }
+    .et-greet {
+      font-size: 0.86rem; font-weight: 900; color: #064e3b;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    html.dark .et-greet { color: #d1fae5; }
+    .et-accno {
+      font-size: 0.68rem; font-weight: 700; color: #64748b;
+      direction: ltr; unicode-bidi: embed;
+    }
+    html.dark .et-accno { color: #94a3b8; }
+    .et-top-acts { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .et-circ {
+      position: relative;
+      width: 40px; height: 40px; border-radius: 50%; border: none;
+      background: #fff; color: #064e3b;
+      border: 1px solid rgba(15, 23, 42, 0.07);
+      box-shadow: 0 4px 12px rgba(2, 44, 34, 0.06);
+      font-size: 1.05rem; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    html.dark .et-circ {
+      background: #132822; color: #e2e8f0; border-color: rgba(255, 255, 255, 0.08);
+    }
+    .et-dot-badge {
+      position: absolute; top: -2px; right: -2px;
+      min-width: 17px; height: 17px; border-radius: 999px;
+      background: #e11d48; color: #fff; font-size: 0.6rem; font-weight: 900;
+      display: flex; align-items: center; justify-content: center; padding: 0 4px;
+      border: 2px solid #fff;
+    }
+
+    /* Quick Actions Horizontal Icon Strip */
+    .et-quick-wrap {
+      background: #fff; border-radius: 24px; padding: 14px 12px;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      box-shadow: 0 8px 22px rgba(2, 44, 34, 0.05);
+      display: flex; gap: 10px; overflow-x: auto;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    }
+    .et-quick-wrap::-webkit-scrollbar { display: none; }
+    html.dark .et-quick-wrap {
+      background: #0f201b; border-color: rgba(255, 255, 255, 0.08);
+    }
+    .et-qitem {
+      flex: 0 0 74px; border: none; background: transparent; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 7px;
+      padding: 2px 0; position: relative;
+    }
+    .et-qico {
+      width: 58px; height: 58px; border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.45rem;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), 0 4px 10px rgba(2, 44, 34, 0.07);
+      transition: transform 0.15s ease;
+    }
+    .et-qitem:active .et-qico { transform: scale(0.93); }
+    .et-qlbl { font-size: 0.72rem; font-weight: 800; color: #0f172a; white-space: nowrap; }
+    html.dark .et-qlbl { color: #e2e8f0; }
+
+    /* Hero Balance Card (Etisalat-inspired spacious centerpiece) */
+    .et-hero {
+      position: relative; overflow: hidden;
+      border-radius: 28px; padding: 18px 18px 16px;
+      background: linear-gradient(155deg, #ffffff 0%, #e6f4ee 60%, #d4ece2 100%);
+      border: 1px solid rgba(4, 120, 87, 0.14);
+      box-shadow: 0 14px 34px rgba(2, 44, 34, 0.09);
+      color: #022c22;
+    }
+    html.dark .et-hero {
+      background: linear-gradient(155deg, #102a22 0%, #091e18 65%, #061611 100%);
+      border-color: rgba(16, 185, 129, 0.22);
+      color: #ecfdf5;
+    }
+    .et-hero-head {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;
+    }
+    .et-hero-title {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.94rem; font-weight: 900; color: #064e3b;
+    }
+    html.dark .et-hero-title { color: #d1fae5; }
+    .et-live-dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: #10b981; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18);
+    }
+    .et-manage-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(255, 255, 255, 0.86); color: #065f46;
+      border: 1px solid rgba(4, 120, 87, 0.18);
+      border-radius: 999px; padding: 6px 13px;
+      font-size: 0.74rem; font-weight: 800; cursor: pointer;
+    }
+    html.dark .et-manage-btn {
+      background: rgba(255, 255, 255, 0.09); color: #a7f3d0;
+      border-color: rgba(16, 185, 129, 0.25);
+    }
+    .et-bal-cols {
+      position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+      padding: 6px 2px 18px;
+    }
+    .et-bal-col { text-align: right; }
+    .et-bal-col + .et-bal-col {
+      border-right: 1px dashed rgba(4, 120, 87, 0.22);
+      padding-right: 14px;
+    }
+    html.dark .et-bal-col + .et-bal-col { border-right-color: rgba(167, 243, 208, 0.2); }
+    .et-bal-lbl { font-size: 0.74rem; font-weight: 700; color: #475569; }
+    html.dark .et-bal-lbl { color: #94a3b8; }
+    .et-bal-val { font-size: 1.24rem; font-weight: 900; color: #022c22; margin-top: 4px; line-height: 1.2; }
+    html.dark .et-bal-val { color: #ffffff; }
+    .et-bal-unit { font-size: 0.7rem; font-weight: 700; color: #059669; margin-top: 2px; }
+    .et-lock-orb {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -62%);
+      width: 40px; height: 40px; border-radius: 50%; border: none;
+      background: rgba(6, 78, 59, 0.86); color: #fef3c7;
+      box-shadow: 0 6px 16px rgba(2, 44, 34, 0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; cursor: pointer; z-index: 2;
+    }
+    .et-hero-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(4, 120, 87, 0.14);
+      border-radius: 999px; padding: 6px 14px 6px 6px;
+    }
+    html.dark .et-hero-bar {
+      background: rgba(0, 0, 0, 0.3); border-color: rgba(16, 185, 129, 0.2);
+    }
+    .et-fund-mini { text-align: right; line-height: 1.2; }
+    .et-fund-mini-lbl { font-size: 0.68rem; font-weight: 700; color: #475569; }
+    html.dark .et-fund-mini-lbl { color: #94a3b8; }
+    .et-fund-mini-val { font-size: 0.92rem; font-weight: 900; color: #047857; }
+    html.dark .et-fund-mini-val { color: #6ee7b7; }
+    .et-cta-pill {
+      display: inline-flex; align-items: center; gap: 8px; border: none;
+      background: linear-gradient(135deg, #065f46 0%, #047857 55%, #022c22 100%);
+      color: #fff; border-radius: 999px; padding: 10px 14px 10px 10px;
+      font-size: 0.84rem; font-weight: 900; cursor: pointer;
+      box-shadow: 0 6px 16px rgba(4, 120, 87, 0.28);
+      white-space: nowrap;
+    }
+    .et-cta-arr {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.85rem;
+    }
+
+    /* Section Title */
+    .et-sec-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 2px 4px 0;
+    }
+    .et-sec-title { font-size: 1rem; font-weight: 900; color: #064e3b; }
+    html.dark .et-sec-title { color: #d1fae5; }
+    .et-sec-link {
+      background: none; border: none; color: #047857;
+      font-size: 0.78rem; font-weight: 800; cursor: pointer;
+    }
+
+    /* Floating Glass Bottom Nav Pill */
+    .nav {
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+      width: calc(100% - 24px) !important;
+      max-width: 436px !important;
+      border-radius: 999px !important;
+      background: rgba(255, 255, 255, 0.88) !important;
+      backdrop-filter: blur(18px) !important;
+      -webkit-backdrop-filter: blur(18px) !important;
+      border: 1px solid rgba(255, 255, 255, 0.9) !important;
+      box-shadow: 0 12px 32px rgba(2, 44, 34, 0.14) !important;
+      padding: 7px 8px !important;
+      gap: 4px !important;
+    }
+    html.dark .nav {
+      background: rgba(15, 32, 27, 0.9) !important;
+      border-color: rgba(16, 185, 129, 0.18) !important;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45) !important;
+    }
+    .nav button {
+      border-radius: 999px !important;
+      padding: 7px 4px !important;
+      transition: background 0.18s ease, color 0.18s ease !important;
+    }
+    .nav button.on {
+      background: rgba(4, 120, 87, 0.12) !important;
+      color: #047857 !important;
+    }
+    html.dark .nav button.on {
+      background: rgba(16, 185, 129, 0.2) !important;
+      color: #6ee7b7 !important;
+    }
+    #main { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important; }
+
+  </style>
 </head>
 <body>
 
-<div id="nySplash" onclick="closeNySplash()">
-  <canvas id="nyCanvas"></canvas>
-  <div class="ny-balloon" style="left:8%;width:38px;height:48px;background:#f59e0b;animation-duration:7.2s;animation-delay:0s"></div>
-  <div class="ny-balloon" style="left:22%;width:32px;height:40px;background:#10b981;animation-duration:6.5s;animation-delay:0.8s"></div>
-  <div class="ny-balloon" style="left:72%;width:42px;height:52px;background:#ec4899;animation-duration:7.8s;animation-delay:0.3s"></div>
-  <div class="ny-balloon" style="left:85%;width:34px;height:44px;background:#eab308;animation-duration:6.8s;animation-delay:1.1s"></div>
-  <div class="ny-balloon" style="left:48%;width:30px;height:38px;background:#a855f7;animation-duration:8.2s;animation-delay:0.5s"></div>
-  <div class="ny-content">
-    <div class="ny-logo">EB</div>
-    <div class="ny-brand">شركة إيزي بنك للاستثمار</div>
-    <div class="ny-greet">سنة جديدة سعيدة</div>
-    <div class="ny-year">2027</div>
-    <button type="button" class="ny-skip" onclick="closeNySplash()">تخطي ←</button>
-  </div>
-  <svg class="ny-skyline" viewBox="0 0 400 140" preserveAspectRatio="none">
-    <rect x="0" y="122" width="400" height="18" fill="#010c09"/>
-    <polygon points="210,122 270,58 330,122" fill="#021f17"/>
-    <polygon points="275,122 320,76 365,122" fill="#03291f"/>
-    <polygon points="325,122 356,92 387,122" fill="#043326"/>
-    <rect x="78" y="42" width="12" height="80" rx="5" fill="#021f17"/>
-    <ellipse cx="84" cy="42" rx="14" ry="5" fill="#03291f"/>
-    <rect x="83" y="24" width="2" height="18" fill="#03291f"/>
-    <rect x="18" y="96" width="22" height="26" fill="#021a14"/>
-    <rect x="44" y="88" width="18" height="34" fill="#03241c"/>
-    <rect x="115" y="90" width="26" height="32" fill="#021a14"/>
-    <rect x="148" y="100" width="20" height="22" fill="#03241c"/>
+<div id="salawatSplash" onclick="closeSalawatSplash()">
+  <svg class="sl-pattern" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <pattern id="ebGeo" width="60" height="60" patternUnits="userSpaceOnUse">
+        <path d="M30 4 L38 22 L56 30 L38 38 L30 56 L22 38 L4 30 L22 22 Z" fill="none" stroke="#eac566" stroke-width="0.9"/>
+        <circle cx="30" cy="30" r="5" fill="none" stroke="#eac566" stroke-width="0.7"/>
+      </pattern>
+    </defs>
+    <rect width="360" height="640" fill="url(#ebGeo)"/>
   </svg>
+  <div class="sl-content">
+    <div class="sl-logo">EB</div>
+    <div class="sl-brand">شركة إيزي بنك للاستثمار</div>
+    <div class="sl-card">
+      <div class="sl-bism">بسم الله الرحمن الرحيم</div>
+      <div class="sl-main">اللهم صلِّ وسلِّم<br>على سيدنا محمد</div>
+      <div class="sl-divider"><span class="sl-diamond"></span></div>
+      <div class="sl-sub">وعلى آله وصحبه أجمعين ﷺ</div>
+    </div>
+    <div class="sl-progress"><span></span></div>
+    <button type="button" class="sl-skip" onclick="event.stopPropagation();closeSalawatSplash()">متابعة ←</button>
+  </div>
 </div>
 <div class="shell">
   <div id="toast" class="hidden"></div>
@@ -572,7 +815,7 @@
     </div>
   </main>
   <nav id="nav" class="nav hidden">
-    <button type="button" onclick="goTab('deposit')" class="on"><span>⇄</span><span>الإيداع والسحب</span></button>
+    <button type="button" onclick="goTab('deposit')" class="on"><span>⌂</span><span>الرئيسية</span></button>
     <button type="button" onclick="goTab('invest')"><span>📈</span><span>الاستثمار</span></button>
     <button type="button" onclick="goTab('transactions')"><span>☰</span><span>العمليات</span></button>
     <button type="button" onclick="goTab('account')"><span>👤</span><span>الحساب</span></button>
@@ -1171,10 +1414,22 @@ document.getElementById("modal").onclick = function (e) { if (e.target.id === "m
 function themeIcon() { return S.theme === "dark" ? "☀️" : "🌙"; }
 
 
-function bioSupported() {
+function isNativeBio() {
+  try {
+    if (!(window.WebToApk && typeof window.WebToApk.authenticateBiometric === "function")) return false;
+    if (typeof window.WebToApk.isBiometricAvailable === "function") {
+      return !!window.WebToApk.isBiometricAvailable();
+    }
+    return true;
+  } catch (e) { return false; }
+}
+function isWebAuthnBio() {
   try {
     return !!(window.PublicKeyCredential && navigator.credentials && navigator.credentials.create && navigator.credentials.get && location.protocol === "https:");
   } catch (e) { return false; }
+}
+function bioSupported() {
+  return isNativeBio() || isWebAuthnBio();
 }
 function getBioData() {
   try {
@@ -1205,7 +1460,95 @@ function bioRandBytes(n) {
   crypto.getRandomValues(a);
   return a;
 }
+window._ebBioPending = window._ebBioPending || {};
+function _ebFinishNativeBio(cbId, result, errMsg) {
+  var item = window._ebBioPending[cbId];
+  if (!item) return;
+  delete window._ebBioPending[cbId];
+  clearTimeout(item.timer);
+  try { delete window[cbId]; } catch (e) { window[cbId] = undefined; }
+  var ok = false;
+  if (result === true || result === 1) ok = true;
+  else if (typeof result === "string") {
+    var low = result.toLowerCase();
+    ok = (low === "true" || low === "ok" || low === "success" || low === "authenticated" || low === "1");
+    if (!ok && low.indexOf("{") === 0) {
+      try {
+        var j = JSON.parse(result);
+        ok = !!(j.success || j.ok || j.authenticated || j.result === true);
+        if (!errMsg && (j.error || j.message)) errMsg = j.error || j.message;
+      } catch (e) {}
+    }
+  } else if (result && typeof result === "object") {
+    ok = !!(result.success || result.ok || result.authenticated || result.result === true);
+    if (!errMsg && (result.error || result.message)) errMsg = result.error || result.message;
+  }
+  if (ok) item.resolve(true);
+  else {
+    var er = new Error(errMsg || "cancelled");
+    er.name = "NotAllowedError";
+    item.reject(er);
+  }
+}
+if (!window.onBiometricResult) {
+  window.onBiometricResult = function (cbId, result, errMsg) {
+    if (window._ebBioPending[cbId]) _ebFinishNativeBio(cbId, result, errMsg);
+  };
+}
+if (!window.webToApkCallback) {
+  window.webToApkCallback = function (cbId, result, errMsg) {
+    if (window._ebBioPending[cbId]) _ebFinishNativeBio(cbId, result, errMsg);
+  };
+}
+if (!window.onWebToApkCallback) {
+  window.onWebToApkCallback = function (cbId, result, errMsg) {
+    if (window._ebBioPending[cbId]) _ebFinishNativeBio(cbId, result, errMsg);
+  };
+}
+if (!window.__ebBioMsgListener) {
+  window.__ebBioMsgListener = true;
+  window.addEventListener("message", function (ev) {
+    var d = ev && ev.data;
+    if (!d) return;
+    if (typeof d === "string" && d.indexOf("{") === 0) {
+      try { d = JSON.parse(d); } catch (e) { return; }
+    }
+    var cid = d && (d.callbackId || d.id);
+    if (cid && window._ebBioPending[cid]) {
+      _ebFinishNativeBio(cid, d.success !== undefined ? d.success : (d.result !== undefined ? d.result : d.status), d.error || d.message);
+    }
+  });
+}
+function runNativeBio(title, subtitle) {
+  return new Promise(function (resolve, reject) {
+    var cbId = "ebBioCb_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+    var timer = setTimeout(function () {
+      var item = window._ebBioPending[cbId];
+      if (!item) return;
+      delete window._ebBioPending[cbId];
+      try { delete window[cbId]; } catch (e) { window[cbId] = undefined; }
+      var er = new Error("timeout");
+      er.name = "TimeoutError";
+      item.reject(er);
+    }, 45000);
+    window._ebBioPending[cbId] = { resolve: resolve, reject: reject, timer: timer };
+    window[cbId] = function (res, err) {
+      _ebFinishNativeBio(cbId, res, err);
+    };
+    try {
+      window.WebToApk.authenticateBiometric(cbId, title || "إيزي بنك", subtitle || "أكد هويتك بالبصمة");
+    } catch (e) {
+      delete window._ebBioPending[cbId];
+      clearTimeout(timer);
+      try { delete window[cbId]; } catch (x) { window[cbId] = undefined; }
+      reject(e);
+    }
+  });
+}
 function bioVerifyAssertion(bio) {
+  if (isNativeBio() || (bio && bio.mode === "native")) {
+    return runNativeBio("إيزي بنك", "المس مستشعر البصمة للمتابعة");
+  }
   return navigator.credentials.get({
     publicKey: {
       challenge: bioRandBytes(32),
@@ -1216,9 +1559,9 @@ function bioVerifyAssertion(bio) {
   });
 }
 function doBioLogin() {
-  if (!bioSupported()) return toast("البصمة غير مدعومة في هذا المتصفح، افتح الرابط من كروم", true);
+  if (!bioSupported()) return toast("البصمة غير مدعومة على هذا الجهاز", true);
   var bio = getBioData();
-  if (!bio || !bio.credId || !bio.username || !bio.pin) return toast("فعّل البصمة الأول من صفحة الحساب", true);
+  if (!bio || (!bio.credId && bio.mode !== "native") || !bio.username || !bio.pin) return toast("فعّل البصمة الأول من صفحة الحساب", true);
   bioVerifyAssertion(bio).then(function () {
     showLoginWave(true, "جاري تسجيل الدخول بالبصمة...");
     return api("login", { username: bio.username, pin: bio.pin }).then(function (r) {
@@ -1253,7 +1596,7 @@ function openBioModal() {
     return openModal(
       '<div class="col">' +
       '  <h3>👆 الدخول بالبصمة</h3>' +
-      '  <div class="soft" style="line-height:1.8">خاصية البصمة تحتاج فتح الرابط مباشرة من متصفح <b>كروم (Chrome)</b> أو Safari على رابط <b>https</b> (ولا تعمل داخل AppCreator24 أو النوافذ المدمجة).</div>' +
+      '  <div class="soft" style="line-height:1.8">خاصية البصمة تحتاج تفعيل إذن البصمة داخل التطبيق (APK) أو فتح الرابط من متصفح <b>كروم (Chrome)</b> على رابط <b>https</b>.</div>' +
       '  <button type="button" onclick="closeModal()" class="btn btn-g">فهمت</button>' +
       '</div>'
     );
@@ -1286,7 +1629,27 @@ function enableBio(e) {
   e.preventDefault();
   var pin = document.getElementById("bioPinInp").value.trim();
   if (!S.user || pin !== String(S.user.pin)) return toast("الرقم السري غير صحيح", true);
-  if (!window.PublicKeyCredential || !navigator.credentials) return toast("المتصفح لا يدعم البصمة", true);
+  if (isNativeBio()) {
+    runNativeBio("تفعيل البصمة — إيزي بنك", "المس مستشعر البصمة لربطها بحسابك").then(function () {
+      var ok = saveBioData({
+        mode: "native",
+        credId: "native_" + String(S.user.accountNumber || S.user.username),
+        username: String(S.user.username),
+        pin: String(S.user.pin),
+        fullName: String(S.user.fullName || S.user.username),
+        enabledAt: new Date().toISOString()
+      });
+      if (!ok) return toast("تعذّر حفظ بيانات البصمة على الجهاز", true);
+      closeModal();
+      toast("تم تفعيل الدخول بالبصمة بنجاح");
+      render();
+    }).catch(function (err) {
+      if (err && err.name === "NotAllowedError") return toast("تم إلغاء تفعيل البصمة", true);
+      toast("تعذّر تفعيل البصمة داخل التطبيق، تأكد إن بصمة الموبايل مفعلة", true);
+    });
+    return;
+  }
+  if (!isWebAuthnBio()) return toast("المتصفح لا يدعم البصمة", true);
   var userIdBytes = new TextEncoder().encode(String(S.user.accountNumber || S.user.username));
   navigator.credentials.create({
     publicKey: {
@@ -1299,6 +1662,7 @@ function enableBio(e) {
     }
   }).then(function (cred) {
     var ok = saveBioData({
+      mode: "webauthn",
       credId: bufToB64u(cred.rawId),
       username: String(S.user.username),
       pin: String(S.user.pin),
@@ -1726,26 +2090,24 @@ function doReg2(e) {
 }
 
 function hdrHtml() {
-  var u = S.user;
-  var resv = reservedBal();
-  var bal = S.balVis ? fmt(availBal()) + " جنيه مصري" : "•••••• جنيه مصري";
-  var resvTxt = S.balVis ? fmt(resv) + " ج.م" : "•••• ج.م";
-  var resvClick = S.balVis ? "toast(\'الرصيد المحجوز لطلبات السحب قيد التنفيذ: " + fmt(resv) + " ج.م\')" : "askBalPin()";
-  return '<div class="hdr">' +
-    '<div class="row"><span style="font-size:0.88rem;font-weight:800;color:#a7f3d0">🏦 شركة إيزي بنك للاستثمار</span><div class="row" style="gap:6px"><button type="button" onclick="toggleTheme()" class="ibtn" title="داكن / فاتح">' + themeIcon() + '</button><button type="button" onclick="refreshData()" class="ibtn" title="تحديث">↻</button></div></div>' +
-    '<div style="font-size:0.8rem;color:#a7f3d0;margin-top:6px">أهلاً بك،</div>' +
-    '<div style="font-size:1.05rem;font-weight:800">' + u.fullName + '</div>' +
-    '<div class="mono" style="font-size:0.74rem;color:#6ee7b7">@' + u.username + ' • ' + u.accountNumber + '</div>' +
-    '<div class="bal-card">' +
-    '  <div style="flex:1"><div style="font-size:0.8rem;color:#d1fae5">الحساب الجاري</div><div style="font-size:1.2rem;font-weight:800;margin-top:3px">' + bal + '</div></div>' +
-    '  <div style="display:flex;align-items:center;gap:8px">' +
-    '    <button type="button" onclick="' + resvClick + '" style="background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);border-radius:10px;padding:6px 10px;color:#fef3c7;text-align:center;cursor:pointer">' +
-    '      <div style="font-size:0.68rem;font-weight:700">🔒 الرصيد المحجوز</div>' +
-    '      <div style="font-size:0.85rem;font-weight:800;margin-top:2px">' + resvTxt + '</div>' +
-    '    </button>' +
-    '    <button type="button" onclick="askBalPin()" class="ibtn">👁</button>' +
+  var u = S.user || {};
+  var initials = (u.fullName || u.username || "EB").trim().charAt(0) || "إ";
+  var unread = (typeof unreadNewsCount === "function") ? unreadNewsCount() : 0;
+  var badgeHtml = unread > 0 ? '<span class="et-dot-badge">' + (unread > 99 ? '99+' : unread) + '</span>' : '';
+  return '<div class="et-top">' +
+    '  <div class="et-user-pill">' +
+    '    <div class="et-avatar">' + escHtml(initials) + '</div>' +
+    '    <div class="et-user-meta">' +
+    '      <div class="et-greet">أهلاً ' + escHtml((u.fullName || u.username || "").split(" ")[0]) + '</div>' +
+    '      <div class="et-accno">' + escHtml(u.accountNumber || "") + '</div>' +
+    '    </div>' +
     '  </div>' +
-    '</div></div>';
+    '  <div class="et-top-acts">' +
+    '    <button type="button" onclick="openNewsListModal()" class="et-circ" title="الأخبار">' + badgeHtml + '🔔</button>' +
+    '    <button type="button" onclick="toggleTheme()" class="et-circ" title="داكن / فاتح">' + themeIcon() + '</button>' +
+    '    <button type="button" onclick="refreshData()" class="et-circ" title="تحديث">↻</button>' +
+    '  </div>' +
+    '</div>';
 }
 
 function askBalPin() {
@@ -1774,35 +2136,87 @@ function refreshData() {
 }
 
 function renderDeposit() {
-  var recent = (S.txs || []).slice(0, 3).map(function (t) {
+  var u = S.user || {};
+  var avail = availBal();
+  var resv = reservedBal();
+  var fund = Number(u.fundBalance || 0);
+  var unread = (typeof unreadNewsCount === "function") ? unreadNewsCount() : 0;
+  var qBadge = unread > 0 ? '<span class="et-dot-badge" style="top:0;right:6px">' + (unread > 99 ? '99+' : unread) + '</span>' : '';
+
+  var recent = (S.txs || []).slice(0, 4).map(function (t) {
     var m = stMeta(t.status);
-    return '<button type="button" onclick="txDet(\'' + t.txId + '\')" class="soft row" style="width:100%;text-align:right;cursor:pointer;border:1px solid var(--border)">' +
-      '<div><b style="font-size:0.9rem">' + escHtml(t.type) + ' #' + escHtml(t.txId) + '</b><div class="muted-txt" style="font-size:0.74rem">' + fmtDt(t.createdAt) + '</div></div>' +
-      '<div style="text-align:left"><b style="font-size:0.92rem">' + fmt(t.baseAmount) + ' ج.م</b><div><span class="badge ' + m.cls + '" style="font-size:0.7rem">' + m.sym + ' ' + m.lbl + '</span></div></div>' +
+    var isDep = String(t.type || "").indexOf("إيداع") !== -1;
+    return '<button type="button" onclick="txDet(\'' + t.txId + '\')" class="row" style="width:100%;text-align:right;cursor:pointer;background:var(--surface-soft,#f8fafc);border:1px solid rgba(15,23,42,0.06);border-radius:18px;padding:12px 14px">' +
+      '<div style="display:flex;align-items:center;gap:10px">' +
+      '  <div style="width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;background:' + (isDep ? '#dcfce7;color:#047857' : '#fef3c7;color:#b45309') + '">' + (isDep ? '↓' : '↑') + '</div>' +
+      '  <div><b style="font-size:0.88rem">' + escHtml(t.type) + ' #' + escHtml(t.txId) + '</b><div class="muted-txt" style="font-size:0.72rem">' + fmtDt(t.createdAt) + '</div></div>' +
+      '</div>' +
+      '<div style="text-align:left"><b style="font-size:0.9rem">' + fmt(t.baseAmount) + ' ج.م</b><div><span class="badge ' + m.cls + '" style="font-size:0.68rem">' + m.sym + ' ' + escHtml(t.status) + '</span></div></div>' +
       '</button>';
   }).join("");
+
   return hdrHtml() + '<div class="p4 col">' +
-    '<div class="card col">' +
-    '  <div class="row"><b style="font-size:1rem">خدمات الحساب الجاري</b><span class="muted-txt" style="font-size:0.76rem">سريع وآمن</span></div>' +
-    '  <div class="svc-grid">' +
-    '    <button type="button" onclick="openTxWiz(\'deposit\')" class="svc-btn">' +
-    '      <div class="svc-ico" style="background:#dcfce7;color:#047857">💰</div>' +
-    '      <span>إيداع</span>' +
-    '    </button>' +
-    '    <button type="button" onclick="openTxWiz(\'withdraw\')" class="svc-btn">' +
-    '      <div class="svc-ico" style="background:#fef3c7;color:#b45309">💸</div>' +
-    '      <span>سحب</span>' +
-    '    </button>' +
-    '    <button type="button" onclick="openNewsListModal()" class="svc-btn">' +
-    (function(){ var u = unreadNewsCount(); return u > 0 ? '<span class="svc-badge">' + (u > 99 ? '99+' : u) + '</span>' : ''; })() +
-    '      <div class="svc-ico" style="background:#e0f2fe;color:#0369a1">📰</div>' +
-    '      <span>صندوق الأخبار</span>' +
+    // Quick Actions Horizontal Icon Strip
+    '<div class="et-quick-wrap">' +
+    '  <button type="button" onclick="openTxWiz(\'deposit\')" class="et-qitem">' +
+    '    <div class="et-qico" style="background:linear-gradient(135deg,#dcfce7,#bbf7d0)">💰</div>' +
+    '    <span class="et-qlbl">إيداع</span>' +
+    '  </button>' +
+    '  <button type="button" onclick="openTxWiz(\'withdraw\')" class="et-qitem">' +
+    '    <div class="et-qico" style="background:linear-gradient(135deg,#fef3c7,#fde68a)">💸</div>' +
+    '    <span class="et-qlbl">سحب</span>' +
+    '  </button>' +
+    '  <button type="button" onclick="goTab(\'invest\')" class="et-qitem">' +
+    '    <div class="et-qico" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe)">📈</div>' +
+    '    <span class="et-qlbl">تحويش</span>' +
+    '  </button>' +
+    '  <button type="button" onclick="openStatementModal()" class="et-qitem">' +
+    '    <div class="et-qico" style="background:linear-gradient(135deg,#e0e7ff,#c7d2fe)">📄</div>' +
+    '    <span class="et-qlbl">كشف PDF</span>' +
+    '  </button>' +
+    '  <button type="button" onclick="openNewsListModal()" class="et-qitem">' + qBadge +
+    '    <div class="et-qico" style="background:linear-gradient(135deg,#fce7f3,#fbcfe8)">📰</div>' +
+    '    <span class="et-qlbl">الأخبار</span>' +
+    '  </button>' +
+    '</div>' +
+
+    // Spacious Hero Balance Card
+    '<div class="et-hero">' +
+    '  <div class="et-hero-head">' +
+    '    <div class="et-hero-title"><span class="et-live-dot"></span><span>حساب إيزي بنك</span></div>' +
+    '    <button type="button" onclick="askBalPin()" class="et-manage-btn">' + (S.balVis ? '🙈 إخفاء الرصيد' : '👁 إظهار الرصيد') + '</button>' +
+    '  </div>' +
+    '  <div class="et-bal-cols">' +
+    '    <div class="et-bal-col">' +
+    '      <div class="et-bal-lbl">الرصيد المتاح</div>' +
+    '      <div class="et-bal-val">' + (S.balVis ? fmt(avail) : '••••••') + '</div>' +
+    '      <div class="et-bal-unit">جنيه مصري</div>' +
+    '    </div>' +
+    '    <div class="et-bal-col" onclick="' + (S.balVis ? "toast('الرصيد المحجوز لطلبات السحب قيد التنفيذ: " + fmt(resv) + " ج.م')" : "askBalPin()") + '" style="cursor:pointer">' +
+    '      <div class="et-bal-lbl">الرصيد المحجوز</div>' +
+    '      <div class="et-bal-val">' + (S.balVis ? fmt(resv) : '••••') + '</div>' +
+    '      <div class="et-bal-unit">لطلبات السحب</div>' +
+    '    </div>' +
+    (!S.balVis ? '    <button type="button" onclick="askBalPin()" class="et-lock-orb" aria-label="إظهار الرصيد">🔒</button>' : '') +
+    '  </div>' +
+    '  <div class="et-hero-bar">' +
+    '    <div class="et-fund-mini">' +
+    '      <div class="et-fund-mini-lbl">صندوق تحويش</div>' +
+    '      <div class="et-fund-mini-val">' + (S.balVis ? fmt(fund) + ' ج.م' : '••••••') + '</div>' +
+    '    </div>' +
+    '    <button type="button" onclick="openTxWiz(\'deposit\')" class="et-cta-pill">' +
+    '      <span>إيداع الآن</span><span class="et-cta-arr">←</span>' +
     '    </button>' +
     '  </div>' +
     '</div>' +
-    '<div class="card col">' +
-    '  <div class="row"><b style="font-size:0.95rem">آخر العمليات</b><button type="button" onclick="S.tab=\'transactions\';render()" style="background:none;border:none;color:#059669;font-weight:800;font-size:0.82rem;cursor:pointer">عرض الكل ←</button></div>' +
-    (recent || '<div class="soft" style="text-align:center;color:var(--muted);font-size:0.86rem">لا توجد عمليات إيداع أو سحب بعد</div>') +
+
+    // Recent Activity Section
+    '<div class="et-sec-head">' +
+    '  <span class="et-sec-title">آخر العمليات</span>' +
+    '  <button type="button" onclick="goTab(\'transactions\')" class="et-sec-link">عرض الكل ←</button>' +
+    '</div>' +
+    '<div class="card col" style="padding:12px;gap:10px">' +
+    (recent || '<div style="text-align:center;color:var(--muted,#64748b);font-size:0.86rem;padding:18px 8px">لا توجد عمليات إيداع أو سحب بعد</div>') +
     '</div>' +
   '</div>';
 }
@@ -3029,55 +3443,20 @@ setInterval(function () {
 </script>
 
 <script>
-function closeNySplash() {
-  var sp = document.getElementById("nySplash");
-  if (!sp || sp.classList.contains("ny-hide")) return;
-  sp.classList.add("ny-hide");
-  window._nyRun = false;
+function closeSalawatSplash() {
+  var sp = document.getElementById("salawatSplash");
+  if (!sp || sp.classList.contains("sl-hide")) return;
+  sp.classList.add("sl-hide");
   setTimeout(function () { if (sp && sp.parentNode) sp.parentNode.removeChild(sp); }, 650);
 }
-(function initNyFireworks() {
-  var cv = document.getElementById("nyCanvas");
-  if (!cv || !cv.getContext) { setTimeout(closeNySplash, 2600); return; }
-  var ctx = cv.getContext("2d");
-  window._nyRun = true;
-  function resize() { cv.width = window.innerWidth; cv.height = window.innerHeight; }
-  resize();
-  window.addEventListener("resize", resize);
-  var colors = ["#fef08a", "#f59e0b", "#34d399", "#f472b6", "#c084fc", "#ffffff"];
-  var parts = [];
-  function burst(x, y) {
-    var col = colors[Math.floor(Math.random() * colors.length)];
-    for (var i = 0; i < 34; i++) {
-      var a = (Math.PI * 2 * i) / 34 + (Math.random() * 0.25);
-      var sp = 1.6 + Math.random() * 3.8;
-      parts.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, col: col, r: 1.8 + Math.random() * 1.8 });
-    }
+(function initSalawatSplash() {
+  var sp = document.getElementById("salawatSplash");
+  if (!sp) return;
+  if (location.search && location.search.indexOf("stmt=") !== -1) {
+    if (sp.parentNode) sp.parentNode.removeChild(sp);
+    return;
   }
-  burst(cv.width * 0.26, cv.height * 0.22);
-  burst(cv.width * 0.74, cv.height * 0.2);
-  var tick = 0;
-  function loop() {
-    if (!window._nyRun) return;
-    tick++;
-    ctx.fillStyle = "rgba(2, 12, 18, 0.22)";
-    ctx.fillRect(0, 0, cv.width, cv.height);
-    if (tick % 36 === 0) burst(cv.width * (0.18 + Math.random() * 0.64), cv.height * (0.12 + Math.random() * 0.34));
-    for (var i = parts.length - 1; i >= 0; i--) {
-      var p = parts[i];
-      p.x += p.vx; p.y += p.vy; p.vy += 0.04; p.life -= 0.018;
-      if (p.life <= 0) { parts.splice(i, 1); continue; }
-      ctx.globalAlpha = p.life;
-      ctx.fillStyle = p.col;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-    requestAnimationFrame(loop);
-  }
-  loop();
-  setTimeout(closeNySplash, 3200);
+  setTimeout(closeSalawatSplash, 2900);
 })();
 </script>
 
@@ -3718,22 +4097,22 @@ function renderStatementPdfPage(acc, month, canGoBack) {
     var css = '<style>' +
       '@page{size:A4;margin:0}' +
       '*{box-sizing:border-box}' +
-      'body{margin:0;padding:18px 10px 28px;background:#e5e7eb;font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;direction:rtl;color:#1f2937;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
+      'html,body{overflow-x:auto!important;overflow-y:auto!important;overscroll-behavior:auto!important}body{margin:0;padding:16px 8px 34px;background:#e5e7eb;font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;direction:rtl;color:#1f2937;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
       '.eb-actions{max-width:210mm;margin:0 auto 12px;display:flex;gap:8px}' +
       '.eb-btn{border:none;border-radius:6px;padding:10px 18px;font-size:0.92rem;font-weight:700;cursor:pointer;font-family:inherit}' +
       '.eb-btn-pri{background:#006738;color:#fff;flex:2}' +
       '.eb-btn-sec{background:#fff;color:#006738;border:1px solid #006738;flex:1}' +
-      '.eb-sheet{position:relative;width:100%;max-width:210mm;min-height:290mm;margin:0 auto 18px;background:#fff;padding:20mm 12mm 16mm;box-shadow:0 6px 24px rgba(0,0,0,0.12);display:flex;flex-direction:column;overflow:hidden;page-break-after:always}' +
+      '.eb-sheet{position:relative;width:100%;max-width:210mm;min-height:290mm;margin:0 auto 18px;background:#fff;padding:18mm 10mm 14mm;box-shadow:0 6px 24px rgba(0,0,0,0.12);display:flex;flex-direction:column;overflow:visible;page-break-after:always}.eb-tbl-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;display:block;border-radius:4px}.eb-hint{max-width:210mm;margin:0 auto 10px;text-align:center;font-size:0.78rem;font-weight:700;color:#065f46;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;padding:6px 10px}@media (min-width:760px){.eb-hint{display:none}}' +
       '.eb-sheet:last-of-type{page-break-after:auto}' +
       '.eb-amber-tab{position:absolute;right:0;top:26mm;width:6mm;height:26mm;background:linear-gradient(180deg,#f3b13b 0%,#e08d1e 100%);border-radius:6px 0 0 6px}' +
       '.eb-top-title{margin:8mm 0 10mm;padding-right:4mm}' +
       '.eb-top-title h1{margin:0;font-size:20pt;font-weight:800;color:#006738}' +
-      '.eb-range{margin-top:4px;font-size:10.5pt;font-weight:700;color:#e08d1e}' +
+      '.eb-range{margin-top:4px;font-size:10pt;font-weight:700;color:#e08d1e;white-space:nowrap}' +
       '.eb-info-box{border:1.2px solid #e8a449;padding:12px 16px;margin-bottom:18px;background:#fff;font-size:10.5pt;line-height:1.9}' +
       '.eb-info-box .title{font-weight:800;color:#111827;margin-bottom:2px}' +
-      '.eb-info-box .range-line{color:#e08d1e;font-weight:700;margin-top:2px}' +
+      '.eb-info-box .range-line{color:#e08d1e;font-weight:700;margin-top:2px;font-size:9pt;white-space:nowrap}' +
       '.eb-sec-h{font-size:11.5pt;font-weight:800;color:#006738;margin:12px 0 8px}' +
-      'table.eb-tbl{width:100%;border-collapse:collapse;font-size:9pt;background:#fff}' +
+      'table.eb-tbl{width:100%;min-width:560px;border-collapse:collapse;font-size:8.6pt;background:#fff}table.eb-tbl th{white-space:nowrap}table.eb-tbl td.num,table.eb-tbl td.center{white-space:nowrap}' +
       'table.eb-tbl th{background:#006738;color:#fff;font-weight:700;padding:9px 10px;text-align:right;border:none}' +
       'table.eb-tbl td{padding:8px 10px;border-bottom:1px solid #eceef0;color:#374151;font-variant-numeric:tabular-nums}' +
       'table.eb-tbl tbody tr:nth-child(even){background:#f3f4f6}' +
@@ -3742,7 +4121,7 @@ function renderStatementPdfPage(acc, month, canGoBack) {
       '.center{text-align:center!important}' +
       '.eb-wm-geo{position:absolute;left:-18mm;bottom:-14mm;width:95mm;height:75mm;opacity:0.06;pointer-events:none}' +
       '.eb-logo-hdr{display:flex;align-items:center;gap:10px;justify-content:flex-end;margin-bottom:8mm}.eb-logo-txt{text-align:left;line-height:1.15}.eb-logo-txt .ar{font-size:13pt;font-weight:800;color:#006738}.eb-logo-txt .en{font-size:7pt;font-weight:700;color:#e08d1e;letter-spacing:1.2px}.eb-notice{margin-top:auto;margin-bottom:6px;padding:8px 12px;border-top:1.2px solid #e8a449;border-bottom:1px solid #e5e7eb;background:#fffaf2;font-size:8.4pt;line-height:1.65;color:#374151;text-align:right}.eb-notice b{color:#006738}.eb-pg-num{margin-top:0;padding-top:6px;text-align:center;font-size:9.5pt;color:#4b5563;font-weight:600}' +
-      '@media print{body{background:#fff!important;padding:0!important}.eb-actions{display:none!important}.eb-sheet{box-shadow:none!important;margin:0!important;max-width:100%!important;min-height:297mm}}' +
+      '@media print{body{background:#fff!important;padding:0!important}.eb-actions,.eb-hint{display:none!important}.eb-tbl-scroll{overflow:visible!important}table.eb-tbl{min-width:0!important;width:100%!important}.eb-sheet{box-shadow:none!important;margin:0!important;max-width:100%!important;min-height:297mm;overflow:hidden!important}}' +
       '</style>';
 
     document.body.innerHTML = css +
@@ -3750,6 +4129,7 @@ function renderStatementPdfPage(acc, month, canGoBack) {
       (canGoBack ? '<button type="button" class="eb-btn eb-btn-sec" onclick="location.href=location.pathname">← الرجوع</button>' : '') +
       '<button type="button" class="eb-btn eb-btn-pri" onclick="window.print()">🖨️ حفظ / طباعة كـ PDF</button>' +
       '</div>' +
+      '<div class="eb-hint">↔ اسحب الجدول يمين أو شمال لعرض باقي الأعمدة</div>' +
       '<section class="eb-sheet">' +
         '<div class="eb-amber-tab"></div>' +
         '<div class="eb-logo-hdr"><div class="eb-logo-txt"><div class="ar">إيزي بنك للاستثمار</div><div class="en">EASY BANK INVESTMENT</div></div><svg width="42" height="42" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="44" height="44" rx="10" fill="#006738"/><path d="M12 18 H36 M12 24 H29 M12 30 H36" stroke="#f3b13b" stroke-width="3.6" stroke-linecap="round"/></svg></div>' + '<div class="eb-top-title"><h1>كشف حساب مجمع</h1><div class="eb-range">من ' + escHtml(fromDt) + ' إلى ' + escHtml(toDt) + '</div></div>' +
@@ -3758,7 +4138,7 @@ function renderStatementPdfPage(acc, month, canGoBack) {
           '<div>رقم العميل : <b style="direction:ltr;unicode-bidi:embed">' + escHtml(u.accountNumber) + '</b></div>' +
         '</div>' +
         '<div class="eb-sec-h">الحسابات الجارية وصندوق الاستثمار</div>' +
-        '<table class="eb-tbl"><thead><tr><th style="width:45%">حسابات إيزي بنك</th><th style="width:55%"></th></tr></thead><tbody>' +
+        '<div class="eb-tbl-scroll"><table class="eb-tbl" style="min-width:320px"><thead><tr><th style="width:45%">حسابات إيزي بنك</th><th style="width:55%"></th></tr></thead><tbody>' +
           '<tr><td>نوع الحساب</td><td>حساب جاري + صندوق إيزي بنك تحويش</td></tr>' +
           '<tr><td>رقم الحساب</td><td class="num" style="text-align:right!important">' + escHtml(u.accountNumber) + '</td></tr>' +
           '<tr><td>عملة الحساب</td><td>جنيه مصري</td></tr>' +
@@ -3767,7 +4147,7 @@ function renderStatementPdfPage(acc, month, canGoBack) {
           '<tr><td>إجمالي الإيداعات الناجحة</td><td class="num" style="text-align:right!important">' + fmt(depTot) + '</td></tr>' +
           '<tr><td>إجمالي السحوبات الناجحة</td><td class="num" style="text-align:right!important">' + fmt(wdTot) + '</td></tr>' +
           '<tr><td>إجمالي العائد اليومي المضاف</td><td class="num" style="text-align:right!important">' + fmt(yieldTot) + '</td></tr>' +
-        '</tbody></table>' +
+        '</tbody></table></div>' +
         geoWm + '<div class="eb-notice"><b>تنويه:</b> إذا لم يتم الاعتراض على أي عملية من العمليات الواردة في هذا الكشف خلال <b>7 أيام عمل</b> من تاريخ صدوره، يُعد ذلك موافقة من العميل على صحة الكشف وجميع بياناته.</div>' + '<div class="eb-pg-num">1</div>' +
       '</section>' +
       '<section class="eb-sheet">' + '<div class="eb-logo-hdr"><div class="eb-logo-txt"><div class="ar">إيزي بنك للاستثمار</div><div class="en">EASY BANK INVESTMENT</div></div><svg width="42" height="42" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="44" height="44" rx="10" fill="#006738"/><path d="M12 18 H36 M12 24 H29 M12 30 H36" stroke="#f3b13b" stroke-width="3.6" stroke-linecap="round"/></svg></div>' +
@@ -3778,11 +4158,11 @@ function renderStatementPdfPage(acc, month, canGoBack) {
           '<div>نوع الحساب : حساب جاري + صندوق إيزي بنك تحويش</div>' +
           '<div class="range-line">من ' + escHtml(fromDt) + ' إلى ' + escHtml(toDt) + '</div>' +
         '</div>' +
-        '<table class="eb-tbl" style="font-size:8.2pt"><thead><tr>' +
+        '<div class="eb-tbl-scroll"><table class="eb-tbl" style="font-size:8.2pt"><thead><tr>' +
           '<th style="width:15%">التاريخ</th><th style="width:15%">المرجع</th><th style="width:28%">البيان</th>' +
           '<th style="width:10%;text-align:center">مدين</th><th style="width:10%;text-align:center">دائن</th>' +
           '<th style="width:12%;text-align:center">الحالة</th><th style="width:10%;text-align:center">القسم</th>' +
-        '</tr></thead><tbody>' + rowsHtml + '</tbody></table>' +
+        '</tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' +
         geoWm + '<div class="eb-notice"><b>تنويه:</b> إذا لم يتم الاعتراض على أي عملية من العمليات الواردة في هذا الكشف خلال <b>7 أيام عمل</b> من تاريخ صدوره، يُعد ذلك موافقة من العميل على صحة الكشف وجميع بياناته.</div>' + '<div class="eb-pg-num">2</div>' +
       '</section>';
     document.title = "كشف حساب مجمع - إيزي بنك - " + u.accountNumber + " - " + d.month;
