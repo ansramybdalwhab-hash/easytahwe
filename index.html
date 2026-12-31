@@ -1472,6 +1472,7 @@ function _ebFinishNativeBio(cbId, result, errMsg) {
   delete window._ebBioPending[targetId];
   clearTimeout(item.timer);
   try { delete window[targetId]; } catch (e) { window[targetId] = undefined; }
+  try { if (window.__webToApkAuth) delete window.__webToApkAuth[targetId]; } catch (e) {}
   var ok = false;
   if (result === true || result === 1) ok = true;
   else if (typeof result === "string") {
@@ -1522,6 +1523,7 @@ function _ebFinishNativeBio(cbId, result, errMsg) {
     window[fnName] = function (cbId, msg) { _ebFinishNativeBio(cbId, false, msg || "cancelled"); };
   }
 });
+window.__webToApkAuth = window.__webToApkAuth || {};
 window.WebToApkCallbacks = window.WebToApkCallbacks || {};
 if (!window.__ebBioMsgListener) {
   window.__ebBioMsgListener = true;
@@ -1557,9 +1559,11 @@ function runNativeBio(title, subtitle) {
       item.reject(er);
     }, 25000);
     window._ebBioPending[cbId] = { resolve: resolve, reject: reject, timer: timer };
+    window.__webToApkAuth = window.__webToApkAuth || {};
     window[cbId] = function (res, err) {
       _ebFinishNativeBio(cbId, res, err);
     };
+    window.__webToApkAuth[cbId] = window[cbId];
     window.WebToApkCallbacks[cbId] = window[cbId];
     try {
       var syncRes = window.WebToApk.authenticateBiometric(cbId, title || "إيزي بنك", subtitle || "أكد هويتك بالبصمة");
