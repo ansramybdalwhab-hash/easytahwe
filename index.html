@@ -195,103 +195,84 @@
     }
     html.dark .fd-foot { background: #1e293b; border-top-color: #334155; }
 
-    /* === Clean Opening Salawat Splash === */
-    #salawatSplash {
+    /* === Easy Bank Sleek Wave Opening Splash === */
+    #ebIntroSplash {
       position: fixed; inset: 0; z-index: 999;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       background:
-        radial-gradient(circle at 50% 42%, rgba(217, 169, 64, 0.16) 0%, rgba(217, 169, 64, 0.04) 38%, transparent 65%),
-        linear-gradient(165deg, #022019 0%, #05382c 52%, #064e3b 100%);
-      color: #fff; overflow: hidden; text-align: center; padding: 28px;
-      transition: opacity 0.6s ease, visibility 0.6s ease;
+        radial-gradient(circle at 50% 32%, #FFE548 0%, #FFC800 48%, #E5A000 100%);
+      color: #fff; overflow: hidden; text-align: center;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
     }
-    #salawatSplash.sl-hide { opacity: 0; visibility: hidden; pointer-events: none; }
-    .sl-pattern {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      pointer-events: none; opacity: 0.08;
+    #ebIntroSplash.eb-hide { opacity: 0; visibility: hidden; pointer-events: none; }
+    .ebi-center {
+      position: relative; z-index: 3;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transform: translateY(-28px);
     }
-    .sl-content {
-      position: relative; z-index: 2;
-      display: flex; flex-direction: column; align-items: center; gap: 12px;
-      max-width: 380px; width: 100%;
-    }
-    .sl-logo {
-      width: 68px; height: 68px; border-radius: 20px;
-      background: linear-gradient(145deg, #065f46, #022c22);
-      border: 1.5px solid rgba(234, 197, 102, 0.75);
-      box-shadow: 0 0 28px rgba(234, 197, 102, 0.22), 0 12px 26px rgba(0, 0, 0, 0.35);
+    .ebi-mark {
+      width: 96px; height: 96px;
       display: flex; align-items: center; justify-content: center;
-      font-size: 1.55rem; font-weight: 900; color: #f6df98; letter-spacing: 1px;
-      animation: slFadeUp 0.7s ease-out both;
+      animation: ebiMarkIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+      filter: drop-shadow(0 10px 22px rgba(0, 75, 141, 0.22));
     }
-    .sl-brand {
-      font-size: 0.88rem; font-weight: 700; color: rgba(209, 250, 229, 0.88);
-      letter-spacing: 0.3px;
-      animation: slFadeUp 0.85s ease-out both;
+    .ebi-mark svg path.ebi-stroke {
+      stroke-dasharray: 220;
+      stroke-dashoffset: 220;
+      animation: ebiDraw 0.9s ease-out 0.15s forwards;
     }
-    .sl-card {
-      margin-top: 8px; width: 100%;
-      padding: 26px 20px 22px;
-      border-radius: 24px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(234, 197, 102, 0.32);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
-      animation: slFadeUp 0.95s ease-out both;
+    .ebi-word-ar {
+      margin-top: 8px;
+      font-size: 2.35rem; font-weight: 900; letter-spacing: 0.5px; color: #004B8D;
+      opacity: 0; transform: translateY(16px) scale(0.96);
+      animation: ebiWordIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+      text-shadow: 0 4px 18px rgba(255, 255, 255, 0.55);
     }
-    .sl-bism {
-      font-size: 0.9rem; font-weight: 700; color: #f3d78a; opacity: 0.9;
-      margin-bottom: 10px;
+    .ebi-word-en {
+      margin-top: 2px;
+      font-size: 0.82rem; font-weight: 800; letter-spacing: 4.5px;
+      color: #005AA7;
+      opacity: 0; transform: translateY(10px);
+      animation: ebiWordIn 0.65s ease-out 0.85s forwards;
     }
-    .sl-main {
-      font-size: 1.65rem; font-weight: 900; line-height: 1.65;
-      background: linear-gradient(135deg, #fff8dc 0%, #f5d67b 55%, #ffffff 100%);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-      filter: drop-shadow(0 3px 16px rgba(234, 197, 102, 0.28));
-      animation: slSoftGlow 2.4s ease-in-out infinite alternate;
+    .ebi-waves {
+      position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 260px;
+      z-index: 1; pointer-events: none;
     }
-    .sl-divider {
-      display: flex; align-items: center; justify-content: center; gap: 10px;
-      margin: 14px auto 12px; width: 68%;
+    .ebi-wave-group {
+      transform-origin: center bottom;
+      animation: ebiWaveFloat 4.8s ease-in-out infinite alternate;
     }
-    .sl-divider::before, .sl-divider::after {
-      content: ""; flex: 1; height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(234, 197, 102, 0.6), transparent);
+    .ebi-dots {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      z-index: 2; pointer-events: none; overflow: hidden;
     }
-    .sl-diamond {
-      width: 7px; height: 7px; background: #e8c266; transform: rotate(45deg);
-      box-shadow: 0 0 10px rgba(232, 194, 102, 0.6);
+    .ebi-dot {
+      position: absolute; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85);
+      animation: ebiDotRise linear infinite;
     }
-    .sl-sub {
-      font-size: 0.92rem; font-weight: 700; color: rgba(236, 253, 245, 0.88);
+    .ebi-dot.gold { background: rgba(0, 75, 141, 0.35); }
+    @keyframes ebiMarkIn {
+      0% { opacity: 0; transform: scale(0.55) rotate(-8deg); }
+      65% { opacity: 1; transform: scale(1.06) rotate(1deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
     }
-    .sl-progress {
-      width: 140px; height: 3px; border-radius: 99px;
-      background: rgba(255, 255, 255, 0.14); overflow: hidden; margin-top: 14px;
+    @keyframes ebiDraw {
+      to { stroke-dashoffset: 0; }
     }
-    .sl-progress > span {
-      display: block; height: 100%; width: 0%;
-      background: linear-gradient(90deg, #d4a644, #fef08a);
-      border-radius: 99px;
-      animation: slBar 2.8s ease-out forwards;
-    }
-    .sl-skip {
-      margin-top: 8px; background: rgba(255, 255, 255, 0.09); color: #f6df98;
-      border: 1px solid rgba(234, 197, 102, 0.35); border-radius: 999px;
-      padding: 6px 18px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
-    }
-    @keyframes slFadeUp {
-      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+    @keyframes ebiWordIn {
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    @keyframes slSoftGlow {
-      from { filter: drop-shadow(0 2px 12px rgba(234, 197, 102, 0.22)); }
-      to { filter: drop-shadow(0 4px 22px rgba(246, 223, 152, 0.45)); }
+    @keyframes ebiWaveFloat {
+      0% { transform: translateX(-14px) translateY(0px); }
+      100% { transform: translateX(14px) translateY(-10px); }
     }
-    @keyframes slBar {
-      from { width: 0%; }
-      to { width: 100%; }
+    @keyframes ebiDotRise {
+      0% { opacity: 0; transform: translateY(18px) scale(0.6); }
+      25% { opacity: 0.85; }
+      80% { opacity: 0.6; }
+      100% { opacity: 0; transform: translateY(-75px) scale(1.05); }
     }
 
     /* === Modern Deposit & Withdraw Flow (Services Hub + Numpad + InstaPay + Success) === */
@@ -772,42 +753,339 @@
     }
     #main { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important; }
 
+  
+    /* === Full Easy Bank Fawry Yellow & Deep Blue Theme === */
+    :root {
+      --fw-yellow: #FFC800;
+      --fw-yellow-bright: #FFE033;
+      --fw-yellow-dark: #E5A000;
+      --fw-yellow-soft: #FFF7D6;
+      --fw-blue: #004B8D;
+      --fw-blue-dark: #003566;
+      --fw-blue-soft: #E6F0FA;
+    }
+    body, .shell { background: #FFFBF0 !important; }
+    html.dark body, html.dark .shell { background: #0C1524 !important; }
+
+    /* Buttons */
+    .btn-g {
+      background: linear-gradient(135deg, #FFC800 0%, #FFB700 100%) !important;
+      color: #003566 !important;
+      font-weight: 900 !important;
+      box-shadow: 0 6px 16px rgba(255, 184, 0, 0.28) !important;
+    }
+    .btn-d { background: #004B8D !important; color: #fff !important; }
+    .seg button.on { background: #FFC800 !important; color: #003566 !important; }
+    .inp:focus { border-color: #FFC800 !important; box-shadow: 0 0 0 3px rgba(255, 200, 0, 0.22); }
+    .up { border-color: #FFC800 !important; background: #FFF8DB !important; color: #004B8D !important; }
+    .green-box { background: #FFF8DB !important; border-color: #FFE066 !important; color: #003566 !important; }
+
+    /* Header & Top Bar */
+    .hdr { background: linear-gradient(135deg, #FFC800 0%, #FFB000 100%) !important; color: #003566 !important; }
+    .bal-card { background: linear-gradient(135deg, #004B8D 0%, #0066B8 100%) !important; color: #fff !important; }
+    .et-user-pill { border-color: rgba(255, 200, 0, 0.55) !important; background: #fff !important; }
+    html.dark .et-user-pill { background: #132238 !important; border-color: rgba(255, 200, 0, 0.35) !important; }
+    .et-avatar {
+      background: linear-gradient(135deg, #FFE033, #FFB700) !important;
+      color: #003566 !important;
+      box-shadow: 0 3px 10px rgba(255, 190, 0, 0.35);
+    }
+    .et-greet { color: #004B8D !important; }
+    html.dark .et-greet { color: #FFE066 !important; }
+    .et-circ { color: #004B8D !important; border-color: rgba(0, 75, 141, 0.12) !important; }
+    html.dark .et-circ { background: #132238 !important; color: #FFE066 !important; }
+
+    /* Quick Actions Strip */
+    .et-quick-wrap {
+      background: #fff !important;
+      border-color: rgba(255, 200, 0, 0.3) !important;
+      box-shadow: 0 8px 22px rgba(0, 75, 141, 0.06) !important;
+    }
+    html.dark .et-quick-wrap { background: #132238 !important; border-color: rgba(255, 200, 0, 0.18) !important; }
+
+    /* Hero Balance Card */
+    .et-hero {
+      background: linear-gradient(145deg, #FFE548 0%, #FFC800 58%, #F2B100 100%) !important;
+      border: 1px solid rgba(0, 75, 141, 0.12) !important;
+      box-shadow: 0 14px 34px rgba(242, 177, 0, 0.28) !important;
+      color: #003566 !important;
+    }
+    html.dark .et-hero {
+      background: linear-gradient(145deg, #163052 0%, #0E223D 70%, #09172A 100%) !important;
+      border-color: rgba(255, 200, 0, 0.35) !important;
+      color: #FFF8DB !important;
+    }
+    .et-hero-title { color: #003566 !important; }
+    html.dark .et-hero-title { color: #FFE066 !important; }
+    .et-live-dot {
+      background: #004B8D !important;
+      box-shadow: 0 0 0 4px rgba(0, 75, 141, 0.2) !important;
+    }
+    html.dark .et-live-dot {
+      background: #FFC800 !important;
+      box-shadow: 0 0 0 4px rgba(255, 200, 0, 0.22) !important;
+    }
+    .et-manage-btn {
+      background: rgba(255, 255, 255, 0.92) !important;
+      color: #004B8D !important;
+      border-color: rgba(0, 75, 141, 0.18) !important;
+    }
+    html.dark .et-manage-btn {
+      background: rgba(255, 200, 0, 0.14) !important;
+      color: #FFE066 !important;
+      border-color: rgba(255, 200, 0, 0.32) !important;
+    }
+    .et-bal-col + .et-bal-col { border-right-color: rgba(0, 53, 102, 0.24) !important; }
+    html.dark .et-bal-col + .et-bal-col { border-right-color: rgba(255, 224, 102, 0.25) !important; }
+    .et-bal-lbl { color: #004B8D !important; opacity: 0.85; }
+    html.dark .et-bal-lbl { color: #cbd5e1 !important; }
+    .et-bal-val { color: #00274D !important; }
+    html.dark .et-bal-val { color: #FFE066 !important; }
+    .et-bal-unit { color: #004B8D !important; }
+    html.dark .et-bal-unit { color: #93c5fd !important; }
+    .et-lock-orb {
+      background: #004B8D !important;
+      color: #FFE033 !important;
+      box-shadow: 0 6px 16px rgba(0, 53, 102, 0.3) !important;
+    }
+    .et-hero-bar {
+      background: rgba(255, 255, 255, 0.92) !important;
+      border-color: rgba(0, 75, 141, 0.12) !important;
+    }
+    html.dark .et-hero-bar { background: rgba(0, 0, 0, 0.35) !important; border-color: rgba(255, 200, 0, 0.22) !important; }
+    .et-fund-mini-lbl { color: #475569 !important; }
+    .et-fund-mini-val { color: #004B8D !important; }
+    html.dark .et-fund-mini-val { color: #FFE066 !important; }
+    .et-cta-pill {
+      background: linear-gradient(135deg, #004B8D 0%, #003566 100%) !important;
+      color: #FFE033 !important;
+      box-shadow: 0 6px 16px rgba(0, 53, 102, 0.3) !important;
+    }
+    .et-cta-arr { background: rgba(255, 224, 51, 0.22) !important; color: #FFE033 !important; }
+
+    /* Section Headings */
+    .et-sec-title { color: #004B8D !important; }
+    html.dark .et-sec-title { color: #FFE066 !important; }
+    .et-sec-link { color: #004B8D !important; }
+    html.dark .et-sec-link { color: #FFC800 !important; }
+
+    /* Cards & Soft Surfaces in Dark Mode */
+    html.dark .card { background: #132238 !important; border-color: rgba(255, 200, 0, 0.14) !important; }
+
+    /* Floating Glass Bottom Nav Pill */
+    .nav {
+      background: rgba(255, 255, 255, 0.92) !important;
+      border: 1px solid rgba(255, 200, 0, 0.45) !important;
+      box-shadow: 0 12px 32px rgba(0, 75, 141, 0.14) !important;
+    }
+    html.dark .nav {
+      background: rgba(14, 34, 61, 0.92) !important;
+      border-color: rgba(255, 200, 0, 0.28) !important;
+    }
+    .nav button.on {
+      background: #FFF3B8 !important;
+      color: #004B8D !important;
+      font-weight: 900 !important;
+    }
+    html.dark .nav button.on {
+      background: rgba(255, 200, 0, 0.22) !important;
+      color: #FFE066 !important;
+    }
+
+    /* Chat FAB & Bubbles */
+    #chatFab { border-color: #FFC800 !important; background: #004B8D !important; }
+    #chatFab svg { stroke: #FFE033 !important; }
+    .msg-u { background: #004B8D !important; color: #fff !important; }
+    .msg-b { border-color: rgba(255, 200, 0, 0.6) !important; }
+    .bot-ava { border-color: #FFC800 !important; }
+    .bot-ava svg { stroke: #004B8D !important; }
+
+    /* Login / Reg Header Gradient */
+    .eb-login-bg {
+      background: linear-gradient(170deg, #FFE548 0%, #FFC800 50%, #E5A000 100%) !important;
+      color: #003566 !important;
+    }
+
+  
+    /* === Complete Fawry Yellow Polish: Light + Dark Mode High Contrast === */
+    :root {
+      --primary: #FFC800 !important;
+      --primary-dark: #E5A000 !important;
+      --accent: #004B8D !important;
+      --surface: #FFFFFF !important;
+      --surface-soft: #FFF8DC !important;
+      --border: #F2DC86 !important;
+      --text: #00274D !important;
+      --muted: #4A5A6E !important;
+    }
+    html.dark {
+      --primary: #FFD000 !important;
+      --primary-dark: #E5B000 !important;
+      --accent: #FFE066 !important;
+      --surface: #132238 !important;
+      --surface-soft: #1B2F4B !important;
+      --border: #334E73 !important;
+      --text: #FFFFFF !important;
+      --muted: #CBD5E1 !important;
+    }
+
+    /* Global readable text & surfaces */
+    body, .shell, .page-bg { color: #00274D !important; }
+    html.dark body, html.dark .shell, html.dark .page-bg { color: #F8FAFC !important; background: #0A1320 !important; }
+    html.dark #main { color: #F8FAFC !important; }
+
+    /* Cards & Soft Containers */
+    .card {
+      background: #FFFFFF !important;
+      border: 1.5px solid #F3E19C !important;
+      color: #00274D !important;
+    }
+    .soft {
+      background: #FFF9E2 !important;
+      border: 1.2px solid #F3DC82 !important;
+      color: #00274D !important;
+    }
+    html.dark .card {
+      background: #132238 !important;
+      border: 1.5px solid rgba(255, 208, 0, 0.24) !important;
+      color: #FFFFFF !important;
+    }
+    html.dark .soft {
+      background: #1B2F4B !important;
+      border: 1.2px solid rgba(255, 208, 0, 0.28) !important;
+      color: #F8FAFC !important;
+    }
+    html.dark .green-box {
+      background: rgba(255, 208, 0, 0.14) !important;
+      border: 1.2px solid rgba(255, 208, 0, 0.48) !important;
+      color: #FFE885 !important;
+    }
+
+    /* Form Labels & Input Fields (crystal-clear in BOTH light & dark) */
+    .lbl { color: #003566 !important; font-weight: 800 !important; }
+    html.dark .lbl { color: #FFE066 !important; font-weight: 800 !important; }
+    .inp, select.inp, textarea.inp {
+      background: #FFFBF0 !important;
+      border: 1.8px solid #E6C74D !important;
+      color: #00274D !important;
+    }
+    .inp::placeholder { color: #64748B !important; }
+    .inp:focus {
+      background: #FFFFFF !important;
+      border-color: #004B8D !important;
+      box-shadow: 0 0 0 3px rgba(255, 200, 0, 0.35) !important;
+    }
+    .inp[readonly] { background: #FFF4CC !important; color: #003566 !important; }
+    html.dark .inp, html.dark select.inp, html.dark textarea.inp {
+      background: #0F1D30 !important;
+      border: 1.8px solid rgba(255, 208, 0, 0.5) !important;
+      color: #FFFFFF !important;
+    }
+    html.dark .inp::placeholder { color: #94A3B8 !important; }
+    html.dark .inp:focus {
+      background: #162840 !important;
+      border-color: #FFD000 !important;
+      box-shadow: 0 0 0 3px rgba(255, 208, 0, 0.25) !important;
+    }
+    html.dark .inp[readonly] { background: #1B2F4B !important; color: #FFE066 !important; }
+
+    /* Buttons & Segments */
+    .btn-g {
+      background: linear-gradient(135deg, #FFD60A 0%, #FFC300 100%) !important;
+      color: #00274D !important;
+      font-weight: 900 !important;
+    }
+    .btn-l {
+      background: #FFF4C7 !important;
+      color: #003566 !important;
+      border: 1.2px solid #E6C74D !important;
+    }
+    html.dark .btn-l {
+      background: #1B2F4B !important;
+      color: #FFE066 !important;
+      border: 1.2px solid rgba(255, 208, 0, 0.35) !important;
+    }
+    .seg {
+      background: #FFF4C7 !important;
+      border: 1px solid #E6C74D !important;
+    }
+    .seg button { color: #003566 !important; }
+    html.dark .seg { background: #0F1D30 !important; border-color: rgba(255, 208, 0, 0.28) !important; }
+    html.dark .seg button { color: #CBD5E1 !important; }
+    html.dark .seg button.on { background: #FFD000 !important; color: #00274D !important; }
+
+    /* Key-value rows, modals, muted text, badges */
+    .kv { color: #00274D !important; border-bottom-color: rgba(230, 199, 77, 0.55) !important; }
+    html.dark .kv { color: #F8FAFC !important; border-bottom-color: rgba(255, 208, 0, 0.22) !important; }
+    html.dark .kv b { color: #FFE066 !important; }
+    .muted-txt { color: #4A5A6E !important; }
+    html.dark .muted-txt { color: #CBD5E1 !important; }
+    html.dark #modalBox { background: #132238 !important; color: #FFFFFF !important; border: 1.5px solid rgba(255, 208, 0, 0.35) !important; }
+    html.dark #modalBox h3, html.dark #modalBox h2, html.dark #modalBox b { color: #FFE066 !important; }
+    html.dark .up { background: rgba(255, 208, 0, 0.12) !important; border-color: #FFD000 !important; color: #FFE066 !important; }
+
+    /* Deposit/Withdraw Wizard & Service Hub */
+    .svc-btn { background: #FFF9E2 !important; border-color: #F2DC86 !important; color: #00274D !important; }
+    html.dark .svc-btn { background: #1B2F4B !important; border-color: rgba(255, 208, 0, 0.28) !important; color: #FFFFFF !important; }
+    html.dark .cf-hdr { background: #0F1D30 !important; border-bottom-color: rgba(255, 208, 0, 0.25) !important; color: #FFE066 !important; }
+    html.dark .msg-b { background: #1B2F4B !important; color: #FFFFFF !important; border-color: rgba(255, 208, 0, 0.35) !important; }
+    html.dark .msg-a { background: #1E3A5F !important; color: #FFFFFF !important; border-color: #60A5FA !important; }
+    .nav button { color: #475569 !important; }
+    html.dark .nav button { color: #CBD5E1 !important; }
+    html.dark .et-qlbl { color: #FFE885 !important; }
+    html.dark .et-accno { color: #CBD5E1 !important; }
+
   </style>
 </head>
 <body>
 
-<div id="salawatSplash" onclick="closeSalawatSplash()">
-  <svg class="sl-pattern" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-      <pattern id="ebGeo" width="60" height="60" patternUnits="userSpaceOnUse">
-        <path d="M30 4 L38 22 L56 30 L38 38 L30 56 L22 38 L4 30 L22 22 Z" fill="none" stroke="#eac566" stroke-width="0.9"/>
-        <circle cx="30" cy="30" r="5" fill="none" stroke="#eac566" stroke-width="0.7"/>
-      </pattern>
-    </defs>
-    <rect width="360" height="640" fill="url(#ebGeo)"/>
-  </svg>
-  <div class="sl-content">
-    <div class="sl-logo">EB</div>
-    <div class="sl-brand">شركة إيزي بنك للاستثمار</div>
-    <div class="sl-card">
-      <div class="sl-bism">بسم الله الرحمن الرحيم</div>
-      <div class="sl-main">اللهم صلِّ وسلِّم<br>على سيدنا محمد</div>
-      <div class="sl-divider"><span class="sl-diamond"></span></div>
-      <div class="sl-sub">وعلى آله وصحبه أجمعين ﷺ</div>
-    </div>
-    <div class="sl-progress"><span></span></div>
-    <button type="button" class="sl-skip" onclick="event.stopPropagation();closeSalawatSplash()">متابعة ←</button>
+<div id="ebIntroSplash" onclick="closeEbIntro()">
+  <div class="ebi-dots" aria-hidden="true">
+    <span class="ebi-dot" style="left:8%;bottom:8%;width:5px;height:5px;animation-duration:3.2s;animation-delay:0.1s"></span>
+    <span class="ebi-dot gold" style="left:16%;bottom:14%;width:4px;height:4px;animation-duration:2.9s;animation-delay:0.5s"></span>
+    <span class="ebi-dot" style="left:24%;bottom:6%;width:6px;height:6px;animation-duration:3.5s;animation-delay:0.3s"></span>
+    <span class="ebi-dot" style="left:33%;bottom:12%;width:3px;height:3px;animation-duration:2.7s;animation-delay:0.8s"></span>
+    <span class="ebi-dot gold" style="left:42%;bottom:5%;width:5px;height:5px;animation-duration:3.4s;animation-delay:0.2s"></span>
+    <span class="ebi-dot" style="left:60%;bottom:10%;width:4px;height:4px;animation-duration:3.1s;animation-delay:0.6s"></span>
+    <span class="ebi-dot gold" style="left:72%;bottom:16%;width:6px;height:6px;animation-duration:2.8s;animation-delay:0.4s"></span>
+    <span class="ebi-dot" style="left:80%;bottom:9%;width:4px;height:4px;animation-duration:3.3s;animation-delay:0.7s"></span>
+    <span class="ebi-dot gold" style="left:88%;bottom:20%;width:5px;height:5px;animation-duration:3s;animation-delay:0.2s"></span>
+    <span class="ebi-dot" style="left:92%;bottom:11%;width:3px;height:3px;animation-duration:2.6s;animation-delay:0.9s"></span>
+    <span class="ebi-dot" style="left:12%;bottom:24%;width:3px;height:3px;animation-duration:3.4s;animation-delay:0.4s"></span>
+    <span class="ebi-dot gold" style="left:84%;bottom:29%;width:4px;height:4px;animation-duration:3.2s;animation-delay:0.1s"></span>
   </div>
+  <div class="ebi-center">
+    <div class="ebi-mark">
+      <svg width="88" height="88" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="ebi-stroke" d="M22 30 C44 12, 76 18, 70 36 C65 49, 42 50, 22 48" stroke="#004B8D" stroke-width="7.5" stroke-linecap="round"/>
+        <path class="ebi-stroke" d="M28 60 C46 72, 68 68, 76 56" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M22 48 C40 44, 58 38, 68 30" stroke="rgba(0,90,167,0.4)" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="ebi-word-ar">إيزي بنك</div>
+    <div class="ebi-word-en">EASY BANK</div>
+  </div>
+  <svg class="ebi-waves" viewBox="0 0 420 260" preserveAspectRatio="none" aria-hidden="true">
+    <g class="ebi-wave-group">
+      <path d="M-40 165 C60 225, 170 230, 260 175 C330 132, 395 120, 460 155" stroke="rgba(255,255,255,0.72)" stroke-width="2.2" fill="none"/>
+      <path d="M-40 177 C65 235, 175 238, 268 182 C338 139, 400 128, 460 162" stroke="rgba(0,75,141,0.38)" stroke-width="1.6" fill="none"/>
+      <path d="M-40 189 C70 245, 180 246, 276 189 C345 146, 405 136, 460 170" stroke="rgba(255,255,255,0.58)" stroke-width="1.5" fill="none"/>
+      <path d="M-40 201 C75 253, 185 254, 284 196 C352 153, 410 144, 460 178" stroke="rgba(0,75,141,0.26)" stroke-width="1.3" fill="none"/>
+      <path d="M-40 213 C80 260, 190 262, 292 203 C360 160, 415 152, 460 186" stroke="rgba(255,255,255,0.44)" stroke-width="1.2" fill="none"/>
+      <path d="M-40 225 C85 267, 195 269, 300 210 C366 168, 420 160, 460 194" stroke="rgba(0,75,141,0.18)" stroke-width="1.1" fill="none"/>
+      <path d="M-40 237 C90 274, 200 275, 308 218 C372 176, 425 168, 460 202" stroke="rgba(255,255,255,0.32)" stroke-width="1" fill="none"/>
+    </g>
+  </svg>
 </div>
 <div class="shell">
   <div id="toast" class="hidden"></div>
   <div id="loader" class="hidden"><div class="bar-track"><div class="bar-fill"></div></div><div class="loader-pill"><span class="spin"></span><span>جاري التحميل...</span></div></div>
   <main id="main" style="flex:1;display:flex;flex-direction:column">
-    <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:24px;background:linear-gradient(180deg,#022c22,#064e3b);color:#fff">
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:24px;background:linear-gradient(170deg,#FFE548 0%,#FFC800 55%,#E5A000 100%);color:#003566">
       <div style="text-align:center;padding-top:20px"><div style="font-size:36px">🏦</div><h1 style="font-size:1.3rem;font-weight:800;margin-top:8px">شركة إيزي بنك للاستثمار</h1></div>
       <form onsubmit="doLogin(event)" class="card col">
         <h2 style="text-align:center;font-size:1.1rem">تسجيل الدخول</h2>
-        <div><label class="lbl">اسم المستخدم</label><input id="lUser" class="inp" required /><div style="text-align:right;margin-top:6px"><button type="button" onclick="startForgotFlow()" style="background:none;border:none;color:#059669;font-weight:700;font-size:.88rem;cursor:pointer;padding:0;text-decoration:underline">نسيت اسم المستخدم أو كلمة السر</button></div></div>
+        <div><label class="lbl">اسم المستخدم</label><input id="lUser" class="inp" required /><div style="text-align:right;margin-top:6px"><button type="button" onclick="startForgotFlow()" style="background:none;border:none;color:#004B8D;font-weight:700;font-size:.88rem;cursor:pointer;padding:0;text-decoration:underline">نسيت اسم المستخدم أو كلمة السر</button></div></div>
         <div><label class="lbl">الرقم السري (4 أرقام)</label><input id="lPin" type="password" inputmode="numeric" maxlength="4" class="inp pin" required placeholder="••••" /></div>
         <button type="submit" class="btn btn-g">دخول</button>
       </form>
@@ -821,7 +1099,7 @@
     <button type="button" onclick="goTab('account')"><span>👤</span><span>الحساب</span></button>
   </nav>
   <button id="chatFab" type="button" class="hidden" aria-label="الدعم الفني">
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#004B8D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
   </button>
   <div id="chatFull" class="hidden"></div>
   <div id="fundDetail" class="hidden"></div>
@@ -1718,16 +1996,16 @@ function disableBio() {
 }
 
 function renderLogin() {
-  return '<div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:24px;background:linear-gradient(180deg,#022c22,#064e3b);color:#fff">' +
+  return '<div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:24px;background:linear-gradient(170deg,#FFE548 0%,#FFC800 55%,#E5A000 100%);color:#003566">' +
     '<div class="row" style="justify-content:flex-end"><button type="button" onclick="toggleTheme()" class="ibtn" title="داكن / فاتح">' + themeIcon() + '</button><button type="button" onclick="openAppearanceModal()" class="ibtn" title="حجم الخط">أ</button></div>' +
     '<div style="text-align:center"><div style="font-size:36px">🏦</div><h1 style="font-size:1.3rem;font-weight:800;margin-top:8px">شركة إيزي بنك للاستثمار</h1></div>' +
     '<form onsubmit="doLogin(event)" class="card col">' +
     '  <h2 style="text-align:center;font-size:1.1rem">تسجيل الدخول</h2>' +
     '  <div><label class="lbl">اسم المستخدم</label><input id="lUser" class="inp" required />' +
-    '<div style="text-align:right;margin-top:8px"><button type="button" onclick="startForgotFlow()" style="background:none;border:none;color:#059669;font-weight:800;font-size:.92rem;cursor:pointer;padding:2px 0;text-decoration:underline">نسيت اسم المستخدم أو كلمة السر</button></div></div>' +
+    '<div style="text-align:right;margin-top:8px"><button type="button" onclick="startForgotFlow()" style="background:none;border:none;color:#004B8D;font-weight:800;font-size:.92rem;cursor:pointer;padding:2px 0;text-decoration:underline">نسيت اسم المستخدم أو كلمة السر</button></div></div>' +
     '  <div><label class="lbl">الرقم السري (4 أرقام)</label><input id="lPin" type="password" inputmode="numeric" maxlength="4" class="inp pin" required placeholder="••••" /></div>' +
     '  <button type="submit" class="btn btn-g">دخول</button>' +
-    ((getBioData() && bioSupported()) ? '  <button type="button" onclick="doBioLogin()" class="btn" style="background:#ecfdf5;color:#047857;border:2px solid #059669;font-weight:800">👆 الدخول بالبصمة</button>' : '') +
+    ((getBioData() && bioSupported()) ? '  <button type="button" onclick="doBioLogin()" class="btn" style="background:#FFF8DB;color:#004B8D;border:2px solid #FFC800;font-weight:800">👆 الدخول بالبصمة</button>' : '') +
     '</form>' +
     '<div class="col" style="gap:8px">' +
     '  <button type="button" onclick="S.screen=\'reg1\';render()" class="btn" style="background:rgba(255,255,255,0.14);color:#fff;border:1px solid rgba(255,255,255,0.25)">تسجيل حساب جديد</button>' +
@@ -2146,7 +2424,7 @@ function askBalPin() {
   if (S.balVis) { S.balVis = false; return render(); }
   var _bio = getBioData();
   var _bioBtn = (_bio && bioSupported() && S.user && _bio.username === S.user.username)
-    ? '<button type="button" onclick="chkBalBio()" class="btn" style="background:#ecfdf5;color:#047857;border:2px solid #059669;font-weight:800">👆 فتح بالبصمة</button>'
+    ? '<button type="button" onclick="chkBalBio()" class="btn" style="background:#FFF8DB;color:#004B8D;border:2px solid #FFC800;font-weight:800">👆 فتح بالبصمة</button>'
     : '';
   openModal('<div class="col" style="text-align:center"><h3>أدخل الرقم السري لإظهار الرصيد</h3><input id="bPin" type="password" inputmode="numeric" maxlength="4" class="inp pin" placeholder="••••"/>' + _bioBtn + '<div class="grid2"><button type="button" onclick="closeModal()" class="btn btn-l">إلغاء</button><button type="button" onclick="chkBalPin()" class="btn btn-g">تأكيد</button></div></div>');
 }
@@ -2180,7 +2458,7 @@ function renderDeposit() {
     var isDep = String(t.type || "").indexOf("إيداع") !== -1;
     return '<button type="button" onclick="txDet(\'' + t.txId + '\')" class="row" style="width:100%;text-align:right;cursor:pointer;background:var(--surface-soft,#f8fafc);border:1px solid rgba(15,23,42,0.06);border-radius:18px;padding:12px 14px">' +
       '<div style="display:flex;align-items:center;gap:10px">' +
-      '  <div style="width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;background:' + (isDep ? '#dcfce7;color:#047857' : '#fef3c7;color:#b45309') + '">' + (isDep ? '↓' : '↑') + '</div>' +
+      '  <div style="width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;background:' + (isDep ? '#dcfce7;color:#004B8D' : '#fef3c7;color:#b45309') + '">' + (isDep ? '↓' : '↑') + '</div>' +
       '  <div><b style="font-size:0.88rem">' + escHtml(t.type) + ' #' + escHtml(t.txId) + '</b><div class="muted-txt" style="font-size:0.72rem">' + fmtDt(t.createdAt) + '</div></div>' +
       '</div>' +
       '<div style="text-align:left"><b style="font-size:0.9rem">' + fmt(t.baseAmount) + ' ج.م</b><div><span class="badge ' + m.cls + '" style="font-size:0.68rem">' + m.sym + ' ' + escHtml(t.status) + '</span></div></div>' +
@@ -2191,11 +2469,11 @@ function renderDeposit() {
     // Quick Actions Horizontal Icon Strip
     '<div class="et-quick-wrap">' +
     '  <button type="button" onclick="openTxWiz(\'deposit\')" class="et-qitem">' +
-    '    <div class="et-qico" style="background:linear-gradient(135deg,#dcfce7,#bbf7d0)">💰</div>' +
+    '    <div class="et-qico" style="background:linear-gradient(135deg,#FFE875,#FFC800)">💰</div>' +
     '    <span class="et-qlbl">إيداع</span>' +
     '  </button>' +
     '  <button type="button" onclick="openTxWiz(\'withdraw\')" class="et-qitem">' +
-    '    <div class="et-qico" style="background:linear-gradient(135deg,#fef3c7,#fde68a)">💸</div>' +
+    '    <div class="et-qico" style="background:linear-gradient(135deg,#DBEAFE,#93C5FD)">💸</div>' +
     '    <span class="et-qlbl">سحب</span>' +
     '  </button>' +
     '  <button type="button" onclick="goTab(\'invest\')" class="et-qitem">' +
@@ -2289,8 +2567,8 @@ function showRcpt(tx) {
   window._rcpt = tx;
   openModal('<div style="border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;background:#fff;color:#0f172a">' +
     '<div style="background:' + m.hdr + ';color:#fff;padding:14px;text-align:center"><div style="font-size:0.8rem">شركة إيزي بنك للاستثمار</div><div style="font-size:1.1rem;font-weight:800">إيصال ' + tx.type + '</div><span class="badge ' + m.cls + '" style="margin-top:6px">' + m.sym + ' ' + m.lbl + '</span></div>' +
-    '<div class="p4"><div class="kv"><span>رقم العملية</span><b class="mono">#' + tx.txId + '</b></div><div class="kv"><span>التاريخ</span><b>' + fmtDt(tx.createdAt) + '</b></div><div class="kv"><span>العميل</span><b>' + tx.clientName + '</b></div><div class="kv"><span>المبلغ</span><b>' + fmt(tx.baseAmount) + ' ج.م</b></div><div class="kv"><span>الرسوم</span><b>' + fmt(tx.fee) + ' ج.م</b></div><div class="kv"><span>الصافي</span><b style="color:#047857">' + fmt(tx.netAmount) + ' ج.م</b></div></div>' +
-    '<div class="row" style="background:#f8fafc;padding:10px 14px"><span style="font-size:0.74rem;color:#64748b">ختم إلكتروني</span><b style="font-size:0.8rem;color:#065f46">EasyPay | إيزي باي</b></div></div>' +
+    '<div class="p4"><div class="kv"><span>رقم العملية</span><b class="mono">#' + tx.txId + '</b></div><div class="kv"><span>التاريخ</span><b>' + fmtDt(tx.createdAt) + '</b></div><div class="kv"><span>العميل</span><b>' + tx.clientName + '</b></div><div class="kv"><span>المبلغ</span><b>' + fmt(tx.baseAmount) + ' ج.م</b></div><div class="kv"><span>الرسوم</span><b>' + fmt(tx.fee) + ' ج.م</b></div><div class="kv"><span>الصافي</span><b style="color:#004B8D">' + fmt(tx.netAmount) + ' ج.م</b></div></div>' +
+    '<div class="row" style="background:#f8fafc;padding:10px 14px"><span style="font-size:0.74rem;color:#64748b">ختم إلكتروني</span><b style="font-size:0.8rem;color:#003566">EasyPay | إيزي باي</b></div></div>' +
     '<div class="grid2" style="margin-top:12px"><button type="button" onclick="shareRcpt()" class="btn btn-l">مشاركة</button><button type="button" onclick="saveRcpt()" class="btn btn-g">حفظ على الهاتف</button></div>' +
     (tx.type === "سحب" ? '<button type="button" onclick="openWithdrawComplaint(\'' + tx.txId + '\')" class="btn btn-r" style="margin-top:8px">⚠️ الإبلاغ عن شكوى</button>' : '') +
     '<button type="button" onclick="closeModal()" class="btn btn-l" style="margin-top:8px">إغلاق</button>');
@@ -2475,8 +2753,8 @@ function renderFundDetail() {
     '    <h3 style="font-size:1rem;font-weight:900">نبذة عن الصندوق</h3>' +
     '    <p style="font-size:0.94rem;line-height:1.75;font-weight:700">يستثمر في أدوات الدخل الثابت و السندات الحكومية آمن وموثوق وبدون مخاطرة عالية</p>' +
     '    <div class="soft" style="margin-top:4px">' +
-    '      <div class="kv"><span>رصيدك الحالي بالصندوق</span><b style="color:#047857">' + fmt(S.user.fundBalance) + ' ج.م</b></div>' +
-    '      <div class="kv"><span>العائد اليومي (10 ص)</span><b style="color:#047857">+' + fmt(dly) + ' ج.م</b></div>' +
+    '      <div class="kv"><span>رصيدك الحالي بالصندوق</span><b style="color:#004B8D">' + fmt(S.user.fundBalance) + ' ج.م</b></div>' +
+    '      <div class="kv"><span>العائد اليومي (10 ص)</span><b style="color:#004B8D">+' + fmt(dly) + ' ج.م</b></div>' +
     '      <div class="kv"><span>العائد السنوي المتوقع</span><b>' + ann.toFixed(2) + '%</b></div>' +
     '      <div class="kv"><span>درجة المخاطرة</span><span class="badge st-s">آمن • منخفضة جداً</span></div>' +
     '    </div>' +
@@ -2659,7 +2937,7 @@ function openNewsListModal() {
         var unread = isNewsUnread(n.newsId);
         var thumb = n.imageUrl
           ? '<img src="' + escHtml(n.imageUrl) + '" style="width:52px;height:52px;object-fit:cover;border-radius:10px;flex-shrink:0;border:1px solid var(--border)" />'
-          : '<div style="width:52px;height:52px;border-radius:10px;background:#ecfdf5;color:#047857;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0">📰</div>';
+          : '<div style="width:52px;height:52px;border-radius:10px;background:#FFF8DC;color:#004B8D;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0">📰</div>';
         var dot = unread ? '<span style="width:10px;height:10px;border-radius:999px;background:#dc2626;flex-shrink:0;display:inline-block"></span>' : '';
         return '<button type="button" onclick="openNewsPost(\'' + escHtml(n.newsId) + '\')" class="soft row" style="width:100%;text-align:right;gap:10px;cursor:pointer;border:' + (unread ? '1.5px solid #dc2626' : '1px solid var(--border)') + ';align-items:center;flex-wrap:nowrap">' +
           thumb +
@@ -2695,7 +2973,7 @@ function renderNewsBox() {
     '<div style="display:flex;align-items:center;gap:6px"><b>📰 صندوق الأخبار والنشرات</b>' +
     (u > 0 ? '<span style="background:#dc2626;color:#fff;font-size:0.7rem;font-weight:900;border-radius:999px;padding:2px 8px">' + u + ' جديد</span>' : '') +
     '</div>' +
-    '<button type="button" onclick="openNewsListModal()" style="background:none;border:none;color:#059669;font-weight:800;font-size:0.82rem;cursor:pointer">عرض الكل ←</button>' +
+    '<button type="button" onclick="openNewsListModal()" style="background:none;border:none;color:#004B8D;font-weight:800;font-size:0.82rem;cursor:pointer">عرض الكل ←</button>' +
     '</div>';
   if (!list.length) {
     return '<div class="card col">' + header +
@@ -2705,7 +2983,7 @@ function renderNewsBox() {
     var unread = isNewsUnread(n.newsId);
     var thumb = n.imageUrl
       ? '<img src="' + escHtml(n.imageUrl) + '" style="width:58px;height:58px;object-fit:cover;border-radius:12px;flex-shrink:0;border:1px solid var(--border)" />'
-      : '<div style="width:58px;height:58px;border-radius:12px;background:#ecfdf5;color:#047857;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0">📰</div>';
+      : '<div style="width:58px;height:58px;border-radius:12px;background:#FFF8DC;color:#004B8D;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0">📰</div>';
     var dot = unread ? '<span title="غير مقروء" style="width:10px;height:10px;border-radius:999px;background:#dc2626;flex-shrink:0;display:inline-block;box-shadow:0 0 0 3px rgba(220,38,38,0.18)"></span>' : '';
     var exc = String(n.body || "").replace(/\s+/g, " ").slice(0, 68);
     if (String(n.body || "").length > 68) exc += "...";
@@ -2725,8 +3003,8 @@ function renderInvest() {
   return '<div class="hdr row"><h1 style="font-size:1.25rem">الاستثمار</h1><div class="row" style="gap:6px">' + newsBellBtn() + '<button type="button" onclick="toggleTheme()" class="ibtn">' + themeIcon() + '</button><button type="button" onclick="refreshData()" class="ibtn">↻</button></div></div><div class="p4 col">' +
     '<div class="card col" onclick="openFundDetail()" style="cursor:pointer">' +
     '  <div class="row"><b>صندوق إيزي بنك للاستثمار</b><span class="badge st-s">' + ann.toFixed(2) + '% سنوياً ↗</span></div>' +
-    '  <div class="grid2 soft"><div><div class="muted-txt" style="font-size:0.74rem">رصيد الصندوق</div><b>' + fmt(S.user.fundBalance) + ' ج.م</b></div><div><div class="muted-txt" style="font-size:0.74rem">العائد اليومي (10 ص)</div><b style="color:#047857">+' + fmt(dly) + ' ج.م</b></div></div>' +
-    '  <div style="text-align:center;font-size:0.82rem;font-weight:800;color:#047857">اضغط لعرض التفاصيل والمخطط ←</div>' +
+    '  <div class="grid2 soft"><div><div class="muted-txt" style="font-size:0.74rem">رصيد الصندوق</div><b>' + fmt(S.user.fundBalance) + ' ج.م</b></div><div><div class="muted-txt" style="font-size:0.74rem">العائد اليومي (10 ص)</div><b style="color:#004B8D">+' + fmt(dly) + ' ج.م</b></div></div>' +
+    '  <div style="text-align:center;font-size:0.82rem;font-weight:800;color:#004B8D">اضغط لعرض التفاصيل والمخطط ←</div>' +
     '  <div class="grid2" onclick="event.stopPropagation()"><button type="button" onclick="invModal(\'buyFund\')" class="btn btn-g">شراء</button><button type="button" onclick="invModal(\'sellFund\')" class="btn btn-d">بيع</button></div>' +
     '</div>' + renderNewsBox() + '</div>';
 }
@@ -2777,8 +3055,8 @@ function openTelegramModal() {
     '<form onsubmit="saveTelegramId(event)" class="col">' +
     '  <h3>🔔 تفعيل إشعارات تيليجرام</h3>' +
     '  <div class="soft" style="line-height:1.8">' +
-    '    <div>1) افتح بوت <a href="https://t.me/EasyNotify26_bot" target="_blank" style="color:#059669;font-weight:700">@EasyNotify26_bot</a> واضغط <b>Start (ابدأ)</b>.</div>' +
-    '    <div>2) افتح <a href="https://t.me/userinfobot" target="_blank" style="color:#059669;font-weight:700">@userinfobot</a> وانسخ رقم <b>Id</b> بتاعك.</div>' +
+    '    <div>1) افتح بوت <a href="https://t.me/EasyNotify26_bot" target="_blank" style="color:#004B8D;font-weight:700">@EasyNotify26_bot</a> واضغط <b>Start (ابدأ)</b>.</div>' +
+    '    <div>2) افتح <a href="https://t.me/userinfobot" target="_blank" style="color:#004B8D;font-weight:700">@userinfobot</a> وانسخ رقم <b>Id</b> بتاعك.</div>' +
     '    <div>3) الصق الرقم تحت واضغط حفظ وربط.</div>' +
     '  </div>' +
     '  <div><label class="lbl">رقم تيليجرام (Chat ID)</label><input id="tgChatInp" class="inp mono" inputmode="numeric" required placeholder="مثال: 929600964" value="' + escHtml(cur) + '"/></div>' +
@@ -3082,7 +3360,7 @@ function scrollChatBottom() {
 }
 function buildClientChatMsgsHtml() {
   var c = S.chat;
-  var headIcon = '<span class="bot-ava"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></span>';
+  var headIcon = '<span class="bot-ava"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#004B8D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></span>';
   var msgsHtml = c.msgs.map(function (m) {
     if (m.sender === "system") {
       return '<div class="msg msg-s">' + escHtml(m.text) + '</div>';
@@ -3184,7 +3462,7 @@ function renderChatFull() {
   else if (c.status === "مغلقة") stBadge = '<span class="badge st-f">مغلقة</span>';
   else stBadge = '<span class="badge st-s">🤖 إيزي بوت</span>';
 
-  var headIcon = '<span class="bot-ava"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></span>';
+  var headIcon = '<span class="bot-ava"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#004B8D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></span>';
 
   var msgsHtml = c.msgs.map(function (m) {
     if (m.sender === "system") {
@@ -3502,20 +3780,20 @@ setInterval(function () {
 </script>
 
 <script>
-function closeSalawatSplash() {
-  var sp = document.getElementById("salawatSplash");
-  if (!sp || sp.classList.contains("sl-hide")) return;
-  sp.classList.add("sl-hide");
-  setTimeout(function () { if (sp && sp.parentNode) sp.parentNode.removeChild(sp); }, 650);
+function closeEbIntro() {
+  var sp = document.getElementById("ebIntroSplash");
+  if (!sp || sp.classList.contains("eb-hide")) return;
+  sp.classList.add("eb-hide");
+  setTimeout(function () { if (sp && sp.parentNode) sp.parentNode.removeChild(sp); }, 600);
 }
-(function initSalawatSplash() {
-  var sp = document.getElementById("salawatSplash");
+(function initEbIntro() {
+  var sp = document.getElementById("ebIntroSplash");
   if (!sp) return;
   if (location.search && location.search.indexOf("stmt=") !== -1) {
     if (sp.parentNode) sp.parentNode.removeChild(sp);
     return;
   }
-  setTimeout(closeSalawatSplash, 2900);
+  setTimeout(closeEbIntro, 2600);
 })();
 </script>
 
@@ -3895,7 +4173,7 @@ function renderTxWiz() {
   if (W.step === "amount") {
     var v = wizAmtVal();
     var feeInfo = W.type === "withdraw"
-      ? '<div class="soft" style="text-align:center;color:#047857;font-weight:800;font-size:0.88rem">رسوم السحب: مجاناً (0 ج.م) • المتاح: ' + fmt(availBal()) + ' ج.م</div>'
+      ? '<div class="soft" style="text-align:center;color:#004B8D;font-weight:800;font-size:0.88rem">رسوم السحب: مجاناً (0 ج.م) • المتاح: ' + fmt(availBal()) + ' ج.م</div>'
       : '';
     var keys = ["1","2","3","4","5","6","7","8","9",".","0","del"];
     var kp = keys.map(function (k) {
@@ -3905,7 +4183,7 @@ function renderTxWiz() {
     body =
       '<div class="amt-display">' +
       '  <div class="muted-txt" style="font-size:0.82rem;font-weight:700">المبلغ بالجنيه المصري (أقل مبلغ 10 ج.م)</div>' +
-      '  <div class="amt-num">' + (W.amtStr || "0") + ' <span style="font-size:1.2rem;color:#059669">ج.م</span></div>' +
+      '  <div class="amt-num">' + (W.amtStr || "0") + ' <span style="font-size:1.2rem;color:#004B8D">ج.م</span></div>' +
       '</div>' +
       feeInfo +
       '<button type="button" class="btn btn-g" style="width:100%;font-size:1.05rem;border-radius:16px" onclick="wizAmtNext()">التالي ←</button>' +
@@ -3915,7 +4193,7 @@ function renderTxWiz() {
     title = W.type === "deposit" ? "طريقة الإيداع" : "طريقة السحب";
     if (W.type === "deposit") {
       body =
-        '<div class="soft" style="text-align:center">المبلغ المختار: <b style="color:#047857;font-size:1.1rem">' + fmt(wizAmtVal()) + ' ج.م</b></div>' +
+        '<div class="soft" style="text-align:center">المبلغ المختار: <b style="color:#004B8D;font-size:1.1rem">' + fmt(wizAmtVal()) + ' ج.م</b></div>' +
         '<button type="button" onclick="wizPickMethod(\'instapay\')" class="card row" style="width:100%;cursor:pointer;text-align:right">' +
         '  <div><b style="font-size:1.02rem">⚡ إنستاباي (InstaPay)</b><div class="muted-txt" style="font-size:0.8rem">الرسوم: 1% • يصلك ' + fmt(wizAmtVal() * 0.99) + ' ج.م</div></div>' +
         '  <span style="font-size:1.2rem">←</span>' +
@@ -3926,7 +4204,7 @@ function renderTxWiz() {
         '</button>';
     } else {
       body =
-        '<div class="soft" style="text-align:center">المبلغ: <b style="color:#047857;font-size:1.1rem">' + fmt(wizAmtVal()) + ' ج.م</b> • رسوم السحب: <b>مجاناً</b></div>' +
+        '<div class="soft" style="text-align:center">المبلغ: <b style="color:#004B8D;font-size:1.1rem">' + fmt(wizAmtVal()) + ' ج.م</b> • رسوم السحب: <b>مجاناً</b></div>' +
         '<button type="button" onclick="wizPickMethod(\'bank\')" class="card row" style="width:100%;cursor:pointer;text-align:right">' +
         '  <div><b style="font-size:1.02rem">🏦 حساب بنكي</b><div class="muted-txt" style="font-size:0.8rem">السحب مجاناً (0 ج.م) لجميع البنوك المصرية</div></div>' +
         '  <span style="font-size:1.2rem">←</span>' +
@@ -3947,7 +4225,7 @@ function renderTxWiz() {
       '  <div class="copy-row"><div><div class="muted-txt" style="font-size:0.76rem">رقم الحساب</div><b class="mono" dir="ltr">6035081897561100019</b></div><button type="button" class="copy-btn" onclick="copyTxt(\'6035081897561100019\')">📋</button></div>' +
       '  <div class="copy-row"><div><div class="muted-txt" style="font-size:0.76rem">اسم المستفيد</div><b>محمد رامي عبدالوهاب سعيد</b></div><button type="button" class="copy-btn" onclick="copyTxt(\'محمد رامي عبدالوهاب سعيد\')">📋</button></div>' +
       '</div>' +
-      '<div class="soft"><div class="kv"><span>المبلغ المحول</span><b>' + fmt(wizAmtVal()) + ' ج.م</b></div><div class="kv"><span>الرسوم (1%)</span><b style="color:#b91c1c">' + fmt(wizFeeVal()) + ' ج.م</b></div><div class="kv"><span>هيوصلك في حسابك</span><b style="color:#047857">' + fmt(wizNetVal()) + ' ج.م</b></div></div>' +
+      '<div class="soft"><div class="kv"><span>المبلغ المحول</span><b>' + fmt(wizAmtVal()) + ' ج.م</b></div><div class="kv"><span>الرسوم (1%)</span><b style="color:#b91c1c">' + fmt(wizFeeVal()) + ' ج.م</b></div><div class="kv"><span>هيوصلك في حسابك</span><b style="color:#004B8D">' + fmt(wizNetVal()) + ' ج.م</b></div></div>' +
       '<div style="color:#dc2626;font-size:0.84rem;font-weight:800;text-align:center;line-height:1.6">يجب استخدام رقم الحساب للتحويل وليس عنوان الدفع<br>يجب أن تكون التحويلات من حساب بنكي باسمك</div>' +
       '<button type="button" class="wiz-black-btn" onclick="W.step=\'ipUpload\';renderTxWiz()">تأكيد الإيداع / التالي</button>';
   }
@@ -3958,7 +4236,7 @@ function renderTxWiz() {
       '  <div class="card col">' +
       '    <div><label class="lbl">إرفاق إيصال التحويل</label><label class="up"><span>🖼 ' + (W.rcptName || "اضغط لاختيار صورة الإيصال") + '</span><span>المعرض</span><input type="file" accept="image/*" class="hidden" onchange="wizUpRcpt(event)" /></label>' + (W.rcptB64 ? '<img src="' + W.rcptB64 + '" class="prev"/>' : '') + '</div>' +
       '    <div><label class="lbl">رقم هاتف انستاباي</label><input id="ipSenderPh" type="tel" inputmode="numeric" maxlength="11" class="inp mono" required placeholder="01xxxxxxxxx" /></div>' +
-      '    <div class="soft"><div class="kv"><span>المبلغ</span><b>' + fmt(wizAmtVal()) + ' ج.م</b></div><div class="kv"><span>الصافي (بعد خصم 1%)</span><b style="color:#047857">' + fmt(wizNetVal()) + ' ج.م</b></div></div>' +
+      '    <div class="soft"><div class="kv"><span>المبلغ</span><b>' + fmt(wizAmtVal()) + ' ج.م</b></div><div class="kv"><span>الصافي (بعد خصم 1%)</span><b style="color:#004B8D">' + fmt(wizNetVal()) + ' ج.م</b></div></div>' +
       '    <button type="submit" class="wiz-black-btn">التالي / تقديم الطلب</button>' +
       '  </div>' +
       '</form>';
@@ -3971,7 +4249,7 @@ function renderTxWiz() {
       : wallets.map(function (w, i) {
           var sel = W.selWalletIdx === i;
           return '<div class="card row" style="cursor:pointer;border:' + (sel ? '2px solid #059669' : '1px solid var(--border)') + '" onclick="pickSavedWallet(' + i + ')">' +
-            '<div><b>📱 ' + escHtml(w.provider) + '</b><div class="mono" style="font-size:0.86rem;color:#047857" dir="ltr">' + escHtml(w.phone) + '</div><div class="muted-txt" style="font-size:0.78rem">' + escHtml(w.name) + '</div></div>' +
+            '<div><b>📱 ' + escHtml(w.provider) + '</b><div class="mono" style="font-size:0.86rem;color:#004B8D" dir="ltr">' + escHtml(w.phone) + '</div><div class="muted-txt" style="font-size:0.78rem">' + escHtml(w.name) + '</div></div>' +
             '<button type="button" class="btn btn-sm btn-r" onclick="delSavedWallet(' + i + ',event)">🗑️</button>' +
             '</div>';
         }).join("");
@@ -3999,7 +4277,7 @@ function renderTxWiz() {
       '<div class="card col" style="text-align:center">' +
       '  <div class="muted-txt">قم بالتحويل على رقم المحفظة:</div>' +
       '  <div class="green-box row" style="justify-content:space-between"><b class="mono" style="font-size:1.3rem" dir="ltr">01031138436</b><button type="button" class="btn btn-g btn-sm" onclick="copyTxt(\'01031138436\')">نسخ</button></div>' +
-      '  <div class="soft"><div class="kv"><span>المبلغ المحول</span><b>' + fmt(wizAmtVal()) + ' ج.م</b></div><div class="kv"><span>الرسوم (1.5%)</span><b style="color:#b91c1c">' + fmt(wizFeeVal()) + ' ج.م</b></div><div class="kv"><span>هيوصلك في حسابك</span><b style="color:#047857">' + fmt(wizNetVal()) + ' ج.م</b></div></div>' +
+      '  <div class="soft"><div class="kv"><span>المبلغ المحول</span><b>' + fmt(wizAmtVal()) + ' ج.م</b></div><div class="kv"><span>الرسوم (1.5%)</span><b style="color:#b91c1c">' + fmt(wizFeeVal()) + ' ج.م</b></div><div class="kv"><span>هيوصلك في حسابك</span><b style="color:#004B8D">' + fmt(wizNetVal()) + ' ج.م</b></div></div>' +
       '  <button type="button" class="wiz-black-btn" onclick="W.step=\'wUpload\';renderTxWiz()">تأكيد</button>' +
       '</div>';
   }
@@ -4009,7 +4287,7 @@ function renderTxWiz() {
       '<form onsubmit="submitWalletDeposit(event)" class="card col">' +
       '  <div><label class="lbl">إرفاق الإيصال</label><label class="up"><span>🖼 ' + (W.rcptName || "اضغط لاختيار صورة الإيصال") + '</span><span>المعرض</span><input type="file" accept="image/*" class="hidden" onchange="wizUpRcpt(event)" /></label>' + (W.rcptB64 ? '<img src="' + W.rcptB64 + '" class="prev"/>' : '') + '</div>' +
       '  <div><label class="lbl">اسمك</label><input id="wdSenderName" class="inp" required value="' + escHtml((S.user && S.user.fullName) || "") + '" /></div>' +
-      '  <div class="soft"><div class="kv"><span>المبلغ</span><b>' + fmt(wizAmtVal()) + ' ج.م</b></div><div class="kv"><span>الصافي (بعد خصم 1.5%)</span><b style="color:#047857">' + fmt(wizNetVal()) + ' ج.م</b></div></div>' +
+      '  <div class="soft"><div class="kv"><span>المبلغ</span><b>' + fmt(wizAmtVal()) + ' ج.م</b></div><div class="kv"><span>الصافي (بعد خصم 1.5%)</span><b style="color:#004B8D">' + fmt(wizNetVal()) + ' ج.م</b></div></div>' +
       '  <button type="submit" class="wiz-black-btn">إرسال</button>' +
       '</form>';
   }
@@ -4021,7 +4299,7 @@ function renderTxWiz() {
       : banks.map(function (b, i) {
           var sel = W.selBankIdx === i;
           return '<div class="card row" style="cursor:pointer;border:' + (sel ? '2px solid #059669' : '1px solid var(--border)') + '" onclick="W.selBankIdx=' + i + ';renderTxWiz()">' +
-            '<div><b>🏦 ' + escHtml(b.bank) + '</b><div class="mono" style="font-size:0.84rem;color:#047857" dir="ltr">' + escHtml(b.accNo) + '</div><div class="muted-txt" style="font-size:0.78rem">' + escHtml(b.holder) + '</div></div>' +
+            '<div><b>🏦 ' + escHtml(b.bank) + '</b><div class="mono" style="font-size:0.84rem;color:#004B8D" dir="ltr">' + escHtml(b.accNo) + '</div><div class="muted-txt" style="font-size:0.78rem">' + escHtml(b.holder) + '</div></div>' +
             '<button type="button" class="btn btn-sm btn-r" onclick="delSavedBank(' + i + ',event)">🗑️</button>' +
             '</div>';
         }).join("");
