@@ -1461,26 +1461,31 @@ function bioRandBytes(n) {
   return a;
 }
 window._ebBioPending = window._ebBioPending || {};
+function _ebLatestBioId() {
+  var keys = Object.keys(window._ebBioPending || {});
+  return keys.length ? keys[keys.length - 1] : null;
+}
 function _ebFinishNativeBio(cbId, result, errMsg) {
-  var item = window._ebBioPending[cbId];
+  var targetId = (cbId && window._ebBioPending[cbId]) ? cbId : _ebLatestBioId();
+  var item = targetId ? window._ebBioPending[targetId] : null;
   if (!item) return;
-  delete window._ebBioPending[cbId];
+  delete window._ebBioPending[targetId];
   clearTimeout(item.timer);
-  try { delete window[cbId]; } catch (e) { window[cbId] = undefined; }
+  try { delete window[targetId]; } catch (e) { window[targetId] = undefined; }
   var ok = false;
   if (result === true || result === 1) ok = true;
   else if (typeof result === "string") {
-    var low = result.toLowerCase();
-    ok = (low === "true" || low === "ok" || low === "success" || low === "authenticated" || low === "1");
+    var low = result.trim().toLowerCase();
+    ok = (low === "true" || low === "ok" || low === "success" || low === "authenticated" || low === "1" || low === "verified");
     if (!ok && low.indexOf("{") === 0) {
       try {
         var j = JSON.parse(result);
-        ok = !!(j.success || j.ok || j.authenticated || j.result === true);
+        ok = !!(j.success || j.ok || j.authenticated || j.verified || j.result === true);
         if (!errMsg && (j.error || j.message)) errMsg = j.error || j.message;
       } catch (e) {}
     }
   } else if (result && typeof result === "object") {
-    ok = !!(result.success || result.ok || result.authenticated || result.result === true);
+    ok = !!(result.success || result.ok || result.authenticated || result.verified || result.result === true);
     if (!errMsg && (result.error || result.message)) errMsg = result.error || result.message;
   }
   if (ok) item.resolve(true);
@@ -1490,33 +1495,53 @@ function _ebFinishNativeBio(cbId, result, errMsg) {
     item.reject(er);
   }
 }
-if (!window.onBiometricResult) {
-  window.onBiometricResult = function (cbId, result, errMsg) {
-    if (window._ebBioPending[cbId]) _ebFinishNativeBio(cbId, result, errMsg);
-  };
-}
-if (!window.webToApkCallback) {
-  window.webToApkCallback = function (cbId, result, errMsg) {
-    if (window._ebBioPending[cbId]) _ebFinishNativeBio(cbId, result, errMsg);
-  };
-}
-if (!window.onWebToApkCallback) {
-  window.onWebToApkCallback = function (cbId, result, errMsg) {
-    if (window._ebBioPending[cbId]) _ebFinishNativeBio(cbId, result, errMsg);
-  };
-}
+[
+  "onBiometricResult", "onBiometricAuthResult", "onBiometricComplete",
+  "webToApkCallback", "onWebToApkCallback", "__webToApkCallback",
+  "WebToApkCallback", "handleBiometricResult", "onNativeCallback",
+  "webToApkBiometricCallback", "AppMintCallback", "onAppMintCallback",
+  "__onWebToApkResult"
+].forEach(function (fnName) {
+  if (!window[fnName]) {
+    window[fnName] = function (a, b, c) {
+      if (typeof a === "string" && window._ebBioPending[a]) {
+        _ebFinishNativeBio(a, b, c);
+      } else {
+        _ebFinishNativeBio(null, a, b);
+      }
+    };
+  }
+});
+["onBiometricSuccess", "onBiometricAuthenticated", "onAuthSuccess"].forEach(function (fnName) {
+  if (!window[fnName]) {
+    window[fnName] = function (cbId) { _ebFinishNativeBio(cbId, true); };
+  }
+});
+["onBiometricError", "onBiometricFailure", "onBiometricCancel", "onBiometricCancelled", "onAuthError"].forEach(function (fnName) {
+  if (!window[fnName]) {
+    window[fnName] = function (cbId, msg) { _ebFinishNativeBio(cbId, false, msg || "cancelled"); };
+  }
+});
+window.WebToApkCallbacks = window.WebToApkCallbacks || {};
 if (!window.__ebBioMsgListener) {
   window.__ebBioMsgListener = true;
-  window.addEventListener("message", function (ev) {
-    var d = ev && ev.data;
-    if (!d) return;
-    if (typeof d === "string" && d.indexOf("{") === 0) {
-      try { d = JSON.parse(d); } catch (e) { return; }
-    }
-    var cid = d && (d.callbackId || d.id);
-    if (cid && window._ebBioPending[cid]) {
-      _ebFinishNativeBio(cid, d.success !== undefined ? d.success : (d.result !== undefined ? d.result : d.status), d.error || d.message);
-    }
+  ["message", "biometricResult", "webtoapk:biometric", "webToApkBiometric", "biometric"].forEach(function (evName) {
+    window.addEventListener(evName, function (ev) {
+      var d = (ev && (ev.data !== undefined ? ev.data : ev.detail));
+      if (!d) return;
+      if (typeof d === "string" && d.indexOf("{") === 0) {
+        try { d = JSON.parse(d); } catch (e) { return; }
+      }
+      if (typeof d === "object") {
+        var cid = d.callbackId || d.id || null;
+        var res = d.success !== undefined ? d.success : (d.result !== undefined ? d.result : (d.status !== undefined ? d.status : d.authenticated));
+        if (cid && window._ebBioPending[cid]) {
+          _ebFinishNativeBio(cid, res, d.error || d.message);
+        } else if (res !== undefined && _ebLatestBioId()) {
+          _ebFinishNativeBio(null, res, d.error || d.message);
+        }
+      }
+    });
   });
 }
 function runNativeBio(title, subtitle) {
@@ -1530,13 +1555,15 @@ function runNativeBio(title, subtitle) {
       var er = new Error("timeout");
       er.name = "TimeoutError";
       item.reject(er);
-    }, 45000);
+    }, 25000);
     window._ebBioPending[cbId] = { resolve: resolve, reject: reject, timer: timer };
     window[cbId] = function (res, err) {
       _ebFinishNativeBio(cbId, res, err);
     };
+    window.WebToApkCallbacks[cbId] = window[cbId];
     try {
-      window.WebToApk.authenticateBiometric(cbId, title || "إيزي بنك", subtitle || "أكد هويتك بالبصمة");
+      var syncRes = window.WebToApk.authenticateBiometric(cbId, title || "إيزي بنك", subtitle || "أكد هويتك بالبصمة");
+      if (syncRes === true) _ebFinishNativeBio(cbId, true);
     } catch (e) {
       delete window._ebBioPending[cbId];
       clearTimeout(timer);
@@ -1645,7 +1672,8 @@ function enableBio(e) {
       render();
     }).catch(function (err) {
       if (err && err.name === "NotAllowedError") return toast("تم إلغاء تفعيل البصمة", true);
-      toast("تعذّر تفعيل البصمة داخل التطبيق، تأكد إن بصمة الموبايل مفعلة", true);
+      if (err && err.name === "TimeoutError") return toast("لم يصل رد البصمة من التطبيق — افتح إذن البصمة في AppMint أو شارك مثال الكود", true);
+      toast("تعذّر تفعيل البصمة: " + ((err && err.message) || "خطأ غير معروف"), true);
     });
     return;
   }
